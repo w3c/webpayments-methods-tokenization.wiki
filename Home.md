@@ -4,7 +4,7 @@ The task force meets weekly; see the [tokenization task force call information](
 
 # Mission
 
-**STATUS**: This is a draft mission statement.
+**STATUS**: This is a draft mission statement. Questions? Ian Jacobs <ij@w3.org>
 
 To reduce fraud and merchant liability (PCI/DSS), there is interest in reducing or eliminating the exposure of card holder PANs in payment flows and replacing them with opaque tokens. Tokens in use today include:
 
