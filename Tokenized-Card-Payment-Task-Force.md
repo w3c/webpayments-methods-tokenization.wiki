@@ -27,6 +27,7 @@ The Task Force expects to produce a Tokenized Card Payment Method specification 
 * Merchants: This is expected to reduce fraud and PCI/DSS exposure and increase competition among Payment Service Providers.
 * Payment Service Providers: This is expected to reduce fraud and make it easier to interact with more merchants.
 * Card Networks: This will reduce fraud.
+* Banks: Issuing banks should be able to participate in this ecosystem at lower cost because they will not need to establish bilateral relationships with different merchants.
 
 Note that for end users there will be little to know affect on user experience compared to basic card payments.
 
