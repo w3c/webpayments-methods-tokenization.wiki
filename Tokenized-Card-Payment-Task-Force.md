@@ -1,11 +1,11 @@
 # Background
 
-In order to reduce fraud and merchant liability (PCI/DSS), there is interest in reducing or eliminating the exposure of card holder PANs in payment flows and replacing them with opaque tokens. Tokens in use today include:
+To reduce fraud and merchant liability (PCI/DSS), there is interest in reducing or eliminating the exposure of card holder PANs in payment flows and replacing them with opaque tokens. Tokens in use today include:
 
-* Before payment authorization:
+* Tokens issued before payment authorization:
   * Tokens stored in physical cards that are communicated via point of sale devices.
   * Tokens stored or generated in user devices and returned by native mobile payment apps. 
-* After payment authorization
+* Tokens issued after payment authorization
   * After the merchant (or their PSP) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities (e.g., customer tracking).
 
 While these mechanisms increase security, there are a number of limitations in today's ecosystem:
