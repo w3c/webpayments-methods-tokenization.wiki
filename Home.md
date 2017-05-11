@@ -2,7 +2,7 @@ This is the home of the tokenization task force of the Web Payments Working Grou
 
 The task force meets weekly; see the [tokenization task force call information](https://www.w3.org/2017/04/tokenization-tf.ics). The task force meets on #wpwg on irc.w3.org.
 
-# Background
+# Mission
 
 To reduce fraud and merchant liability (PCI/DSS), there is interest in reducing or eliminating the exposure of card holder PANs in payment flows and replacing them with opaque tokens. Tokens in use today include:
 
