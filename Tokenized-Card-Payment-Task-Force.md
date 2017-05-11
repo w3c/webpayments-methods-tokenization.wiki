@@ -32,3 +32,7 @@ The Task Force expects to produce a Tokenized Card Payment Method specification 
 Note that for end users there will be little to know affect on user experience compared to basic card payments.
 
 # Related Conversations
+
+## Card Present Rates on the Web
+
+Beyond reducing merchant PCI/DSS burden, there is some interest in achieving "card present rates" on the Web. This will involve strong authentication technologies, such as the work of the [Web Authentication Working Group](https://www.w3.org/Webauthn/). The task force may continue to discuss how to make use of a payment method specification to enable merchants to favor payments by systems that can demonstrate they have performed strong authentication of the user.
