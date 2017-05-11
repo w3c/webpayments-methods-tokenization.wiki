@@ -22,7 +22,7 @@ The Web Payments Working Group has made clear its goal of supporting basic card 
 * Enable pre-authorization tokenization by vault services. If credentials are captured on the user side and only tokens returned through Payment Request API, the merchant would have no exposure to PANs.
 * Harmonize how all upstream tokens are communicated to the merchant (or their PSP) through Payment Request API.
 
-The Task Force expects to produce a Tokenized Card Payment Method specification enabling these benefits, thus making it easier to use tokenization technologies on the Web.
+The Task Force expects to produce a Tokenized Card Payment Method specification enabling these benefits by making it easier to use tokenization technologies on the Web.
 
 # Who Benefits from this Effort
 
