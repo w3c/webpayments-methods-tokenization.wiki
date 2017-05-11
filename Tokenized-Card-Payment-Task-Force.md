@@ -11,7 +11,7 @@ In order to reduce fraud and merchant liability (PCI/DSS), there is interest in 
 While these mechanisms increase security, there are a number of limitations in today's ecosystem:
 
 * Tokens stored on physical cards or proprietary mobile apps are not readily available for commerce on the Web
-* Vault services require bilateral arrangements with merchants. This imposes costs on merchants who engage in commerce in many countries and who often require multiple PSPs. In addition, merchants may want to use multiple PSPs (for service resiliency), further increasing costs. Finally, without a standard way to communicate with PSPs, there is a high cost to switching vault service providers.
+* Vault services require bilateral arrangements with merchants. Diversity of these APIs can increase integration costs, especially for those merchants those who engage in commerce in many countries or who wish to make use of multiple PSPs within any given country (for resiliency). Without a standard way to communicate with PSPs, there is also a high cost to switching vault service providers.
 
 Although Payment Request API supports the flow of basic card (thus PAN) information, the Web Payments Working Group has made clear its goal of increasing the security of card payments. Because Payment Request API effectively moves credential management "upstream" to the user environment (via the user's payment apps), there are several opportunities:
 
