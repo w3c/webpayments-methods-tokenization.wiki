@@ -20,6 +20,14 @@ Although Payment Request API supports the flow of basic card (thus PAN) informat
 
 This is the focus of the Tokenization Task Force. 
 
-The Task Force expects to produce a Tokenized Card Payment Method specification that enables merchants (or their PSPs) to indicate what token types they accept. 
+The Task Force expects to produce a Tokenized Card Payment Method specification that enables merchants (or their PSPs) to indicate what token types they accept.
+
+# Who Benefits from this Effort
+
+* Merchants: This is expected to reduce fraud and PCI/DSS exposure and increase competition among Payment Service Providers.
+* Payment Service Providers: This is expected to reduce fraud and make it easier to interact with more merchants.
+* Card Networks: This will reduce fraud.
+
+Note that for end users there will be little to know affect on user experience compared to basic card payments.
 
 # Related Conversations
