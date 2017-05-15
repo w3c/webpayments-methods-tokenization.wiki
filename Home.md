@@ -43,3 +43,7 @@ Beyond reducing merchant PCI/DSS burden, there is some interest in fostering str
 ## 3DS in Payment Apps
 
 The task force has also mused about whether Payment Request API could enable 3DS authentication on the user side, from a user's payment app. 
+
+## Relation to PCI
+
+As a starting point, see [Additional Security Requirements for Token Service Providers (EMV Payment Tokens](https://www.pcisecuritystandards.org/documents/FAQs_for_TSP_Requirements_v1.pdf)
