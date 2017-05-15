@@ -20,7 +20,7 @@ While these mechanisms increase security, there are a number of limitations in t
 The Web Payments Working Group has made clear its goal of supporting basic card payments in the short term, but also "deprecating" them in favor of more secure card payments. Because Payment Request API moves credential management "upstream" to the user environment (via the user's payment apps), there are several opportunities:
 
 * Pass tokens generated through payment apps (e.g., by vault services) and authorized by users to the merchant (or PSP) to eliminate PCI-DSS compliance issues (by eliminating merchant exposure to PANs).
-* In addition, tokens resulting from strong authentication (e.g., biometrics on devices) could result in liability shifts.
+* Enable liability shifts by making it easier to circulate tokens that result from strong authentication (e.g., mobile device-enabled biometrics).
 * Harmonize how tokens are communicated to the merchant (through the Payment Request API) so that it is easier for PSPs integrated with the merchant to use the token to process a payment.
 
 The Task Force expects to produce a Tokenized Card Payment Method specification enabling these benefits by making it easier to use tokenization technologies on the Web.
