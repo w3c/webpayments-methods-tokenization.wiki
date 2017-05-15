@@ -46,4 +46,4 @@ The task force has also mused about whether Payment Request API could enable 3DS
 
 ## Relation to PCI
 
-As a starting point, see [Additional Security Requirements for Token Service Providers (EMV Payment Tokens](https://www.pcisecuritystandards.org/documents/FAQs_for_TSP_Requirements_v1.pdf)
+As a starting point, see [Additional Security Requirements for Token Service Providers (EMV Payment Tokens](https://www.pcisecuritystandards.org/documents/FAQs_for_TSP_Requirements_v1.pdf).
