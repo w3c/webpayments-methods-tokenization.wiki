@@ -17,10 +17,11 @@ While these mechanisms increase security, there are a number of limitations in t
 * Tokens stored on physical cards or proprietary mobile apps are not readily available for commerce on the Web
 * Vault services require bilateral arrangements with merchants. Small merchants may not be willing to invest in these services. Diversity of these APIs can increase integration costs, especially for those merchants those who engage in commerce in many countries or who wish to make use of multiple PSPs within any given country (for resiliency). Without a standard way to communicate with PSPs, there is also a high cost to switching vault service providers.
 
-The Web Payments Working Group has made clear its goal of supporting basic card payments, but also "deprecating" them in favor of more secure card payments. Because Payment Request API moves credential management "upstream" to the user environment (via the user's payment apps), there are several opportunities:
+The Web Payments Working Group has made clear its goal of supporting basic card payments in the short term, but also "deprecating" them in favor of more secure card payments. Because Payment Request API moves credential management "upstream" to the user environment (via the user's payment apps), there are several opportunities:
 
-* Enable user-side tokenization by vault services. If credentials are captured on the user side and only tokens returned through Payment Request API, the merchant would have no exposure to PANs.
-* Harmonize how all upstream tokens are communicated to the merchant (or their PSP) through Payment Request API.
+* Pass tokens generated through payment apps (e.g., by vault services) and authorized by users to the merchant (or PSP) to eliminate PCI-DSS compliance issues (by eliminating merchant exposure to PANs).
+* In addition, tokens resulting from strong authentication (e.g., biometrics on devices) could result in liability shifts.
+* Harmonize how tokens are communicated to the merchant (through the Payment Request API) so that it is easier for PSPs integrated with the merchant to use the token to process a payment.
 
 The Task Force expects to produce a Tokenized Card Payment Method specification enabling these benefits by making it easier to use tokenization technologies on the Web.
 
