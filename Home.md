@@ -51,6 +51,10 @@ Note that for end users there will be little to know affect on user experience c
 
 # FAQ
 
+## Does this work mean merchants will not need business relationships with PSPs?
+
+No, we expect merchants will still have business relationships with PSPs and need to manage backend integration. This task force seeks to make it easier for merchants and PSPs to work together by reducing the friction of communicating tokens on the Web.
+
 ## What is the relationship to EMVCo standards?
 
 This task force is focused making it easier to bring tokenization to the Web, including EMV tokens. This task force does not plan to define a token format.
