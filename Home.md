@@ -45,9 +45,10 @@ Note that for end users there will be little to know affect on user experience c
 
 ## Scope
 
-* Focus on tokenization for card payments only, or for other payment methods as well?
 * Focus on PSP tokens only, or a mix of PSP/network/issuer?
+* Focus on tokenization for card payments only, or for other payment methods as well?
 * Network tokens v. Issuer tokens. Is there a need to treat them differently?
+* Is there any need to treat "virtual cards" specially?
 
 ## When to use Basic Card
 
