@@ -51,7 +51,7 @@ Note that for end users there will be little to know affect on user experience c
 
 ## When to use Basic Card
 
-* Some tokenization schemes create data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry). Should payment apps that provide this sort of data just use Basic Card? Is there a need for an additional signal to the merchant or their PSP?
+* When a tokenization scheme (such as network tokenization) results in data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry), should a payment app that provides this sort of data label it Basic Card? Or is there a need for an additional signal to the merchant or their PSP?
 
 # FAQ
 
