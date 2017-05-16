@@ -49,6 +49,10 @@ Note that for end users there will be little to know affect on user experience c
 * Focus on PSP tokens only, or a mix of PSP/network/issuer?
 * Network tokens v. Issuer tokens. Is there a need to treat them differently?
 
+## When to use Basic Card
+
+* Some tokenization schemes create data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry). Should payment apps that provide this sort of data just use Basic Card? Is there a need for an additional signal to the merchant or their PSP?
+
 # FAQ
 
 ## Does this work mean merchants will not need business relationships with PSPs?
