@@ -54,6 +54,10 @@ Note that for end users there will be little to know affect on user experience c
 
 * When a tokenization scheme (such as network tokenization) results in data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry), should a payment app that provides this sort of data label it Basic Card? Or is there a need for an additional signal to the merchant or their PSP?
 
+## Request Data Requirements
+
+* What request data do we expect to be required to enable a payment app to respond with a token?
+
 # FAQ
 
 ## Does this work mean merchants will not need business relationships with PSPs?
