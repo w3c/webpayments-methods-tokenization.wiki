@@ -88,7 +88,7 @@ The task force has also mused about whether Payment Request API could enable 3DS
 * [Tokenized Card Payment draft](https://w3c.github.io/webpayments-methods-tokenization/index.html)
 * [Spreadsheet comparing tokenization methods](https://docs.google.com/spreadsheets/d/1v1BPvR7Z7apBrxSNgTF-ifYJAvLEECYh7tHW-cpSUq4/edit#gid=0)
 
-# Meeting
+# Meetings
 
 * [30 May on gateway tokens](https://www.w3.org/2017/05/30-wpwg-minutes)
 * [23 May](https://www.w3.org/2017/05/23-wpwg-minutes.html)
