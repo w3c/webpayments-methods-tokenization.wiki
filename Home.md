@@ -54,9 +54,12 @@ Note that for end users there will be little to know affect on user experience c
 
 * When a tokenization scheme (such as network tokenization) results in data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry), should a payment app that provides this sort of data label it Basic Card? Or is there a need for an additional signal to the merchant or their PSP?
 
-## Request Data Requirements
+## Gateway tokens
 
-* What request data do we expect to be required to enable a payment app to respond with a token?
+* Additional benefits specific to gateway tokens?
+* Scope of work: just make it easier to get a token? or also reusable token across gateways?
+* What are common needs across different gateway token providers?
+* What metadata is required in response data to enable party that receives token to route it or use it?
 
 # FAQ
 
