@@ -56,7 +56,7 @@ Note that for end users there will be little to know affect on user experience c
 
 ## Gateway tokens
 
-* Additional benefits specific to gateway tokens?
+* Value proposition of gateway tokens.
 * Scope of work: just make it easier to get a token? or also reusable token across gateways?
 * What are common needs across different gateway token providers?
 * What metadata is required in response data to enable party that receives token to route it or use it?
