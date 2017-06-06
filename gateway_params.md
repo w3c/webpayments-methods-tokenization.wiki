@@ -19,6 +19,29 @@ These parameters contain information in addition to what's specified in [`basic-
 
 An example gateway tokenized payment method specification which would be given to the payment request API:
 
+```webidl
+enum CardType {
+    "credit",
+    "debit",
+    "prepaid"
+};
+
+dictionary GatewayParameters {
+    DOMString     merchantId;
+    DOMString     publicKey;
+    DOMString     gatewayURL;
+    DOMString     environment;
+};
+
+dictionary GatewayTokenizedCardRequest {
+             sequence<DOMString>       supportedNetworks;
+             sequence<CardType>        supportedTypes;
+             GatewayParameters         gatewayParameters;
+};
+```
+
+This will materialize in Javascript as follows:
+
 ```javascript
 var supportedInstruments = [
   {
@@ -51,7 +74,7 @@ Following steps 3, 4 and 5, assuming the user chooses a gateway tokenized paymen
 The browser will send a request to `gatewayURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
 
 It would look something like:
-```javascript
+```webidl
 dictionary TokenizationRequest {
     required DOMString       merchantId;
              DOMString       environment;
@@ -61,7 +84,7 @@ dictionary TokenizationRequest {
 
 Where cardData is a base-64 encoded string of encrypted data of the following data structure:
 
-```javascript
+```webidl
 dictionary TokenizedCard {
              DOMString       cardholderName;
     required DOMString       cardNumber;
@@ -78,7 +101,7 @@ This section describes steps 7, and 8.
 
 The gateway responds with a single parameter: a `nonce`. The implementation of the generation of this `nonce` is left to the gateways.
 
-```javascript
+```webidl
 dictionary GatewayResponse {
              DOMString       nonce;
 }
@@ -97,7 +120,7 @@ This section describes steps 9, 10, 11, 12 and 13 in the diagram.
 
 After the `nonce` is obtained and the `gateway-merchant-identifier` generated, the payment request API returns data similar to what would be returned by `basic-card`.
 
-```javascript
+```webidl
 dictionary GatewayTokenizedCardResponse {
              DOMString       cardholderName;
     required DOMString       tokenizedCardId;
