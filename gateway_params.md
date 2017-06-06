@@ -36,7 +36,7 @@ dictionary GatewayParameters {
 dictionary GatewayTokenizedCardRequest {
              sequence<DOMString>       supportedNetworks;
              sequence<CardType>        supportedTypes;
-             dictionary                gatewayParameters;
+             object                    gatewayParameters;
 };
 ```
 
@@ -77,7 +77,7 @@ It would look something like:
 ```webidl
 dictionary TokenizationRequest {
     required DOMString       merchantId;
-             DOMString       environment;
+             DOMString?      environment;
     required DOMString       cardData;
 }
 ```
