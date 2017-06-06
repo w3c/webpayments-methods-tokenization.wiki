@@ -84,7 +84,7 @@ Beyond reducing merchant PCI/DSS burden, there is some interest in fostering str
 
 ## 3DS in Payment Apps
 
-The task force has also mused about whether Payment Request API could enable 3DS authentication on the user side, from a user's payment app. 
+The task force has also mused about the relationship of Payment Request API to 3DS authentication, e.g., via strong authentication in Payment Apps.
 
 # Resources
 
