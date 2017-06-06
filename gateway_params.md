@@ -6,7 +6,7 @@ The following diagram demonstrates a sequence of client and server-side interact
 
 ![gateway tokenization requests 1](https://cloud.githubusercontent.com/assets/9365/26812915/8dcef2bc-4a2f-11e7-98c3-eea00ea5b178.png)
 
-# Payment Method Declaration
+## Payment Method Declaration
 
 In step 2 of the diagram, the merchant's backend responds to a user request with a checkout page containing gateway parameters.
 
@@ -43,4 +43,33 @@ var payment = new PaymentRequest(
 );
 ```
 
-# Response params
+## Tokenization
+
+### Request
+Following steps 3, 4 and 5, assuming the user chooses a gateway tokenized payment method, the browser will contact the gateway with the parameters provided in the payment method declaration configuring the gateway.
+
+The browser will send a request to `gatewayURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
+
+It would look something like:
+```javascript
+dictionary TokenizationRequest {
+    required DOMString       merchantId;
+             DOMString       environment;
+    required DOMString       cardData;
+}
+```
+
+Where cardData is a base-64 encoded string of encrypted data of the following data structure:
+
+```javascript
+dictionary TokenizedCard {
+             DOMString       cardholderName;
+    required DOMString       cardNumber;
+             DOMString       expiryMonth;
+             DOMString       expiryYear;
+             DOMString       cardSecurityCode;
+
+             PaymentAddress? billingAddress;
+};
+```
+### Response
