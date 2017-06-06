@@ -95,6 +95,7 @@ The task force has also mused about the relationship of Payment Request API to 3
 
 # Meetings
 
+* [6 June](https://www.w3.org/2017/06/06-wpwg-minutes)
 * [30 May on gateway tokens](https://www.w3.org/2017/05/30-wpwg-minutes)
 * [23 May](https://www.w3.org/2017/05/23-wpwg-minutes.html)
 * [16 May](https://www.w3.org/2017/05/16-wpwg-minutes.html)
