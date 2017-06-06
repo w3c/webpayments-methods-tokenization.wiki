@@ -41,7 +41,7 @@ dictionary GatewayParameters {
 dictionary GatewayTokenizedCardRequest {
              sequence<DOMString>       supportedNetworks;
              sequence<CardType>        supportedTypes;
-    required object                    gatewayParameters;
+    required GatewayParameters         gatewayParameters;
 };
 ```
 
