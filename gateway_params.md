@@ -29,7 +29,7 @@ enum CardType {
 enum GatewayEnvironment {
     "test",
     "production"
-}
+};
 
 dictionary GatewayParameters {
     required DOMString                merchantId;
@@ -63,7 +63,7 @@ var supportedInstruments = [
     }
   },
   ...,
-]
+];
 var payment = new PaymentRequest(
   supportedInstruments,
   details,
@@ -84,7 +84,7 @@ dictionary TokenizationRequest {
     required DOMString                merchantId;
     optional GatewayEnvironment       environment;
     required DOMString                cardData;
-}
+};
 ```
 
 Where cardData is a base-64 encoded string of encrypted data of the following data structure:
@@ -109,7 +109,7 @@ The gateway responds with a single parameter: a `nonce`. The implementation of t
 ```webidl
 dictionary GatewayResponse {
              DOMString       nonce;
-}
+};
 ```
 
 Upon receiving this `nonce`, the browser should generate and store a `gateway-merchant-identifier` for the combination of the:
