@@ -26,17 +26,22 @@ enum CardType {
     "prepaid"
 };
 
+enum GatewayEnvironment {
+    "test",
+    "production"
+}
+
 dictionary GatewayParameters {
-    DOMString     merchantId;
-    DOMString     publicKey;
-    DOMString     gatewayURL;
-    DOMString     environment;
+    required DOMString                merchantId;
+    required DOMString                publicKey;
+    required DOMString                gatewayURL;
+    optional GatewayEnvironment       environment;
 };
 
 dictionary GatewayTokenizedCardRequest {
              sequence<DOMString>       supportedNetworks;
              sequence<CardType>        supportedTypes;
-             object                    gatewayParameters;
+    required object                    gatewayParameters;
 };
 ```
 
@@ -76,9 +81,9 @@ The browser will send a request to `gatewayURL`, passing the parameters `merchan
 It would look something like:
 ```webidl
 dictionary TokenizationRequest {
-    required DOMString       merchantId;
-             DOMString?      environment;
-    required DOMString       cardData;
+    required DOMString                merchantId;
+    optional GatewayEnvironment       environment;
+    required DOMString                cardData;
 }
 ```
 
@@ -124,9 +129,9 @@ After the `nonce` is obtained and the `gateway-merchant-identifier` generated, t
 dictionary GatewayTokenizedCardResponse {
              DOMString       cardholderName;
     required DOMString       tokenizedCardId;
-             DOMString       bankIdentificationNumber;
-             DOMString       gatewayNonce;
-             DOMString       gatewayURL;
+    optional DOMString       bankIdentificationNumber;
+    optional DOMString       gatewayNonce;
+    required DOMString       gatewayURL;
              PaymentAddress? billingAddress;
 };
 ```
