@@ -57,7 +57,8 @@ Note that for end users there will be little to know affect on user experience c
 ## Gateway tokens
 
 * Value proposition of gateway tokens.
-* Scope of work: just make it easier to get a token? or also reusable token across gateways?
+* In scope: make it easier to get a token
+* Out of scope (initially): (1) reusable tokens across gateways (2) merchant to gateway back end communication protocol.
 * What are common needs across different gateway token providers?
 * What metadata is required in response data to enable party that receives token to route it or use it?
 
