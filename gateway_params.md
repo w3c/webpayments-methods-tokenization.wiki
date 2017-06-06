@@ -73,3 +73,22 @@ dictionary TokenizedCard {
 };
 ```
 ### Response
+
+This section describes steps 7, and 8.
+
+The gateway responds with a single parameter: a `nonce`. The implementation of the generation of this `nonce` is left to the gateways.
+
+```javascript
+dictionary GatewayResponse {
+             DOMString       nonce;
+}
+```
+
+Upon receiving this `nonce`, the browser should generate and store a `gateway-merchant-identifier` for the combination of the:
+* card
+* gateway
+* merchant checkout page origin
+
+This `gateway-merchant-identifier` will be persisted for subsequent use.
+
+## Payment Request Response
