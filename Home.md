@@ -33,21 +33,22 @@ The Task Force expects to produce a Tokenized Card Payment Method specification 
 
 # Who Benefits from this Effort
 
-* Merchants: This is expected to reduce fraud and PCI/DSS exposure and increase competition among Payment Service Providers.
-* Payment Service Providers: This is expected to reduce fraud and make it easier to interact with more merchants.
-* Card Networks: This will reduce fraud.
-* Banks: Banks should find new opportunities to provide vault services. They will not need to establish bilateral relationships with different merchants.
+* Consumers: Consumers will benefit from reduced fraud and increased protection of their PII.
+* Merchants: This is expected to reduce fraud and PCI DSS scope and increase competition among Payment Service Providers.
+* Payment Service Providers: This is expected to reduce fraud by expanding the use and access to tokenization solutions and scale business by making it easier to interact with more merchants.
+* Payment Systems/Payment Networks: Broader adoption of tokenization solutions may help reduce fraud 
+* Issuers: Issuers may benefit from the reduced fraud from the broader adoption of tokenization solutions 
 
-Note that for end users there will be little to know affect on user experience compared to basic card payments.
+Note that for end users there will limited effect on user experience compared to traditional payments processes.
 
 # Discussion Topics
 
 ## Scope
 
-* Focus on PSP tokens only, or a mix of PSP/network/issuer?
-* Focus on tokenization for card payments only, or for other payment methods as well?
-* Network tokens v. Issuer tokens. Is there a need to treat them differently?
-* Is there any need to treat "virtual cards" specially?
+* Focus on Security Tokens only, or a mix of Security Tokens /EMVCo Payment Tokens?
+* Focus on EMVCo Payment Tokens only? 
+* Is there any need to treat "virtual cards" in a special way?
+
 
 ## When to use Basic Card
 
