@@ -14,12 +14,12 @@ While these mechanisms increase security, there are a number of limitations in t
 * Tokens stored on physical cards or proprietary mobile apps are not readily available for commerce on the Web
 * Security Tokens offered by PSPs for tokenization require bilateral arrangements with merchants. Small merchants may not be willing to invest in these services. Diversity of these APIs can increase integration costs, especially for those merchants those who engage in commerce in many countries or who wish to make use of multiple PSPs within any given country. Without a standard way to communicate with PSPs, there is also a high cost to switching Security Token providers.
 
+# Goals
 
+As per today the Web Payments Working Group is only supporting basic card payments, the longer term goal is to provide more secure payment options to merchants. The Tokenisation Taskforce aims to achieve this by 
+* Eliminating the exposure of cardholder PANs in payment flows (replacing them with opaque tokens) to reduce fraud and reduce the scope of merchant PCI DSS compliance.
+* Leveraging existing tokenisation solutions and supported by networks, merchants, issuers, acquirers and PSPs, and make it easier for merchants and PSPs to process payments using these existing solutions.
 
-The Web Payments Working Group has made clear its goal of supporting basic card payments in the short term, but also "deprecating" them in favor of more secure card payments. The mission of this task force is to:
-
-* Eliminate the exposure of cardholder PANs in payment flows (replacing them with opaque tokens) to reduce fraud and merchant PCI/DSS liability.
-* Leverage existing token schemes supported by networks, issuers, and PSPs, and make it easier for merchants and PSPs to process payments using these existing schemes.
 
 # Opportunities
 
