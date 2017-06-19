@@ -59,7 +59,7 @@ Note that for end users there will limited effect on user experience compared to
 
 ## Gateway tokens
 
-* Value proposition of gateway tokens.
+Value proposition of gateway tokens.
 * In scope: make it easier to get a token
 * Out of scope (initially): (1) reusable tokens across gateways (2) merchant to gateway back end communication protocol.
 * What are common needs across different gateway token providers?
@@ -87,11 +87,11 @@ See: Additional Security Requirements for Token Service Providers (EMV Payment T
 
 ## Strong Authentication
 
-Beyond reducing merchant PCI/DSS burden, there is some interest in fostering strong authentication to achieve "card present rates" on the Web. This will involve strong authentication technologies, such as the work of the [Web Authentication Working Group](https://www.w3.org/Webauthn/). The task force may continue to discuss how to make use of a payment method specification to enable merchants to favor payments by systems that can demonstrate they have performed strong authentication of the user.
+Beyond reducing merchant PCI DSS scope, there is some interest in fostering strong authentication to achieve transaction approval rates on the Web similar to "card present rates". This will involve strong authentication technologies, such as the work of the Web Authentication Working Group. The task force may continue to discuss how to make use of a payment method specification to enable merchants to favor payments by systems that can demonstrate they have performed strong authentication of the user.
 
 ## 3DS in Payment Apps
 
-The task force has also mused about the relationship of Payment Request API to 3DS authentication. What can we accomplish via PR API if a payment app does strong authentication? Manash to look into this.
+The task force has also mused about whether Payment Request API could enable 3-D Secure (“3DS”) authentication on the user side, from a user's payment app. 
 
 # Resources
 
