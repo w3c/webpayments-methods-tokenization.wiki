@@ -49,10 +49,13 @@ Note that for end users there will limited effect on user experience compared to
 * Focus on EMVCo Payment Tokens only? 
 * Is there any need to treat "virtual cards" in a special way?
 
+## Out of Scope
+
+* Tokens that represent anything other than payment credentials.
 
 ## When to use Basic Card
 
-* When a tokenization scheme (such as network tokenization) results in data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry), should a payment app that provides this sort of data label it Basic Card? Or is there a need for an additional signal to the merchant or their PSP?
+* When a tokenization scheme (such as network tokenization) results in data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry, format of the token = format of a card number), should a payment app that provides this sort of data label it Basic Card? Or is there a need for an additional signal to the merchant or their PSP?
 
 ## Gateway tokens
 
@@ -70,12 +73,15 @@ No, we expect merchants will still have business relationships with PSPs and nee
 
 ## What is the relationship to EMVCo standards?
 
-This task force is focused making it easier to bring tokenization to the Web, including EMV tokens. This task force does not plan to define a token format.
+This task force is focused on making it easier to bring tokenization for payments to the Web, including EMV Payment Tokens. This task force does not plan to define a token format and takes into account the EMVCo Payment Tokensiation Specification – Technical Framework (see: https://www.emvco.com/specifications.aspx?id=263 ).
+A payment token based upon EMVCo Specifications is a reversible token generated at the issuer level. This means that the reversible token can be securely mapped back to its original card account number by the provider of the payment token and authorised entities only. It is used as part of the payment chain and, when submitted in a transaction to the payment system, would cause a payment to occur.
+
+The tokenisation process happens in the background in a manner that is typically invisible to the consumer and transacting merchant. Such tokens could be used by merchants or digital wallet operators, and can be stored in EMV chip cards, NFC devices and on cloud. The payment tokens may be restricted to specific domains. For example, a token may be usable only within the e-commerce acceptance channel at a specific merchant. An additional payment token capability is the ability to unlink the token from the original card account number in case that token is either no longer needed, or a mobile device or card has been reported as lost or stolen. Payment tokens will be of particular value in card-not-present transactions, as well as in mobile devices and other form factors.
+
 
 ## What is the relationship to PCI?
 
-See:
-  * [Additional Security Requirements for Token Service Providers (EMV Payment Tokens)](https://www.pcisecuritystandards.org/documents/FAQs_for_TSP_Requirements_v1.pdf).
+See: Additional Security Requirements for Token Service Providers (EMV Payment Tokens) at https://www.pcisecuritystandards.org/documents/FAQs_for_TSP_Requirements_v1.pdf .
 
 # Related Conversations
 
