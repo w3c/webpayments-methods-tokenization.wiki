@@ -8,10 +8,12 @@ The task force meets weekly; see the [tokenization task force call information](
 
 Tokens in use for card payments today include:
 •       Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens in the Payments Industry (also known as Merchant Tokens or Acquirer Tokens)
-•	Payment Tokens as defined by the EMVCo Payment Tokenisation Specification – Technical Framework.
-While these mechanisms increase security, there are a number of limitations in today's ecosystem:
-•	Tokens stored on physical cards or proprietary mobile apps are not readily available for commerce on the Web
-•	Security Tokens offered by PSPs for tokenization require bilateral arrangements with merchants. Small merchants may not be willing to invest in these services. Diversity of these APIs can increase integration costs, especially for those merchants those who engage in commerce in many countries or who wish to make use of multiple PSPs within any given country. Without a standard way to communicate with PSPs, there is also a high cost to switching Security Token providers.
+* Payment Tokens as defined by the EMVCo Payment Tokenisation Specification – Technical Framework. While these mechanisms increase security, there are a number of limitations in today's ecosystem:
+* Tokens stored on physical cards or proprietary mobile apps are not readily available for commerce on the Web
+* Security Tokens offered by PSPs for tokenization require bilateral arrangements with merchants. Small merchants may not be willing to invest in these services. Diversity of these APIs can increase integration costs, especially for those merchants those who engage in commerce in many countries or who wish to make use of multiple PSPs within any given country. Without a standard way to communicate with PSPs, there is also a high cost to switching Security Token providers.
+
+
+
 The Web Payments Working Group has made clear its goal of supporting basic card payments in the short term, but also "deprecating" them in favor of more secure card payments. The mission of this task force is to:
 
 * Eliminate the exposure of cardholder PANs in payment flows (replacing them with opaque tokens) to reduce fraud and merchant PCI/DSS liability.
