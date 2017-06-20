@@ -4,7 +4,7 @@ Merchants often choose to use token providers such as gateways to handle credit 
 
 The following diagram demonstrates a sequence of client and server-side interactions leading to the generation and storage of tokens on first time use.
 
-![tokenization provider requests](https://user-images.githubusercontent.com/9365/27319381-08ab04c8-5546-11e7-886f-a8d82dca917d.png)
+![provider tokenization requests](https://user-images.githubusercontent.com/9365/27319876-79b031d2-5548-11e7-835c-bae3144bdda2.png)
 
 ## Payment Method Declaration
 
@@ -121,7 +121,7 @@ This `token-provider-merchant-identifier` will be persisted for subsequent use.
 
 ## Payment Request Response
 
-This section describes steps 9, 10, 11, 12 and 13 in the diagram.
+This section describes steps 9, 10, 11, 12, 13 and 14 in the diagram.
 
 After the `instrumentToken` is obtained and the `token-provider-merchant-identifier` generated, the payment request API returns data similar to what would be returned by `basic-card`.
 
@@ -147,7 +147,7 @@ When the `Payment Handler` finds the same card, token provider and merchant orig
 
 In which case, the interactions will manifest as follows:
 
-![tokenization provider subsequent requests](https://user-images.githubusercontent.com/9365/27319382-0a76fd8e-5546-11e7-8faa-0d9f8900a534.png)
+![tokenization provider subsequent requests](https://user-images.githubusercontent.com/9365/27319913-aa8da4ba-5548-11e7-83cc-3b7412fe8f58.png)
 
 ## Exceptions
 
