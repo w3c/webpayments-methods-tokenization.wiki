@@ -186,7 +186,7 @@ This behavior is entirely up to the merchant and the token provider. A `token-pr
 
 This saves one roundtrip by the merchant to the token provider, at the cost of security, but gaining in convenience.
 
-### Token Providers and Payment Processors
+### Token Providers and Payment Processors are different parties
 
 There is a use-case where token providers and payment processors will be different entities. Note that the spec is unchanged. It allows for this use-case and the following diagram illustrates how this could be implemented.
 
