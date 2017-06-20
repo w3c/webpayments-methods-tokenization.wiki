@@ -133,6 +133,8 @@ This section describes steps 9, 10, 11, 12, 13 and 14 in the diagram, where 11-1
 
 After the `instrumentToken` is obtained, if `oneTimeUse` is `false`, the `token-provider-merchant-identifier` is generated and stored.
 
+If `oneTimeUse` is true, the `Payment Handler` will not store this id.
+
 Afterwards, the payment request API returns data similar to what would be returned by `basic-card`.
 
 ```webidl
