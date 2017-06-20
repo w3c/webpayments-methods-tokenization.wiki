@@ -4,7 +4,8 @@ Merchants often choose to use token providers such as gateways to handle credit 
 
 The following diagram demonstrates a sequence of client and server-side interactions leading to the generation and storage of tokens on first time use.
 
-![provider tokenization requests](https://user-images.githubusercontent.com/9365/27319876-79b031d2-5548-11e7-835c-bae3144bdda2.png)
+![provider tokenization requests](https://user-images.githubusercontent.com/9365/27319956-dc476a9a-5548-11e7-8b9e-5f726fd4c126.png)
+
 
 ## Payment Method Declaration
 
