@@ -1,23 +1,23 @@
-# Provider Tokenization
+# Tokenization using Token Providers
 
-Merchants often choose to use gateways and other providers to handle credit card payments. This increases security for end users, merchants and allows for multiple payment models for when the card is not present, as token providers often allow re-use of those cards.
+Merchants often choose to use token providers such as gateways to handle credit card payments. This increases security for end users, merchants and allows for multiple payment models for when the card is not present, as token providers often allow re-use of those cards.
 
 The following diagram demonstrates a sequence of client and server-side interactions leading to the generation and storage of tokens on first time use.
 
-
+![tokenization provider requests](https://user-images.githubusercontent.com/9365/27319381-08ab04c8-5546-11e7-886f-a8d82dca917d.png)
 
 ## Payment Method Declaration
 
-In step 2 of the diagram, the merchant's backend responds to a user request with a checkout page containing gateway parameters.
+In step 2 of the diagram, the merchant's backend responds to a user request with a checkout page containing token provider parameters.
 
 These parameters contain information in addition to what's specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
 
-* `merchantId`, required. Serves to identify the merchant at the gateway
-* `gatewayURL`, required. API endpoint which will be invoked in order to obtain data to be returned to the merchant
-* `publicKey`, required. A public key that will be used to encrypt card data sent to the gateway
-* `environment`, optional. An optional parameter sent to the gateway used to denote a sandbox or live environment
+* `merchantId`, required. Serves to identify the merchant at the token provider
+* `tokenProviderURL`, required. API endpoint which will be invoked in order to obtain data to be returned to the merchant
+* `publicKey`, required. A public key that will be used to encrypt card data sent to the token provider
+* `environment`, optional. An optional parameter sent to the token provider used to denote a sandbox or live environment
 
-An example gateway tokenized payment method specification which would be given to the payment request API:
+An example token provider tokenized payment method specification which would be given to the payment request API:
 
 ```webidl
 enum CardType {
@@ -26,22 +26,22 @@ enum CardType {
     "prepaid"
 };
 
-enum GatewayEnvironment {
+enum TokenProviderEnvironment {
     "test",
     "production"
 };
 
-dictionary GatewayParameters {
-    required DOMString                merchantId;
-    required DOMString                publicKey;
-    required DOMString                gatewayURL;
-    optional GatewayEnvironment       environment;
+dictionary TokenProviderParameters {
+    required DOMString                    merchantId;
+    required DOMString                    publicKey;
+    required DOMString                    tokenProviderURL;
+    optional TokenProviderEnvironment     environment;
 };
 
-dictionary GatewayTokenizedCardRequest {
+dictionary ProviderTokenizedCardRequest {
              sequence<DOMString>       supportedNetworks;
              sequence<CardType>        supportedTypes;
-    required GatewayParameters         gatewayParameters;
+    required TokenProviderParameters   tokenProviderParameters;
 };
 ```
 
@@ -50,14 +50,14 @@ This will materialize in Javascript as follows:
 ```javascript
 var supportedInstruments = [
   {
-    supportedMethods: ['gateway-tokenized-card']
+    supportedMethods: ['provider-tokenized-card']
     data: {
       supportedNetworks: ['amex', 'discover','mastercard','visa'],
       supportedTypes: ['credit', 'debit'],
-      gatewayParameters: {
+      tokenProviderParameters: {
         merchantId: 'ZWMQtaTEyVDb8]FKdNaVmVj2yy;rNG',
         publicKey: 'live_DmF7xVDZKAUpkY]sxjidtRg@6dVPLt',
-        gatewayURL: 'https://my.payment-gateway.com/webpayment/tokenize',
+        tokenProviderURL: 'https://my.payment-gateway.com/webpayment/tokenize',
         environment: 'test'
       }
     }
@@ -74,16 +74,16 @@ var payment = new PaymentRequest(
 ## Tokenization
 
 ### Request
-Following steps 3, 4 and 5, assuming the user chooses a gateway tokenized payment method, the browser will contact the gateway with the parameters provided in the payment method declaration configuring the gateway.
+Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payment method, the browser will contact the token provider with the parameters provided in the payment method declaration configuring the token provider.
 
-The browser will send a request to `gatewayURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
+The browser will send a request to `tokenProviderURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
 
 It would look something like:
 ```webidl
 dictionary TokenizationRequest {
-    required DOMString                merchantId;
-    optional GatewayEnvironment       environment;
-    required DOMString                cardData;
+    required DOMString                      merchantId;
+    optional TokenProviderEnvironment       environment;
+    required DOMString                      cardData;
 };
 ```
 
@@ -104,53 +104,53 @@ dictionary TokenizedCard {
 
 This section describes steps 7, and 8.
 
-The gateway responds with a single parameter: a `nonce`. The implementation of the generation of this `nonce` is left to the gateways.
+The token provider responds with a single parameter: a `nonce`. The implementation of the generation of this `nonce` is left to the token providers.
 
 ```webidl
-dictionary GatewayResponse {
+dictionary TokenProviderResponse {
              DOMString       nonce;
 };
 ```
 
-Upon receiving this `nonce`, the browser should generate and store a `gateway-merchant-identifier` for the combination of the:
+Upon receiving this `nonce`, the browser should generate and store a `token-provider-merchant-identifier` for the combination of the:
 * card
-* gateway
+* token provider
 * merchant checkout page origin
 
-This `gateway-merchant-identifier` will be persisted for subsequent use.
+This `token-provider-merchant-identifier` will be persisted for subsequent use.
 
 ## Payment Request Response
 
 This section describes steps 9, 10, 11, 12 and 13 in the diagram.
 
-After the `nonce` is obtained and the `gateway-merchant-identifier` generated, the payment request API returns data similar to what would be returned by `basic-card`.
+After the `nonce` is obtained and the `token-provider-merchant-identifier` generated, the payment request API returns data similar to what would be returned by `basic-card`.
 
 ```webidl
-dictionary GatewayTokenizedCardResponse {
+dictionary ProvifrtTokenizedCardResponse {
              DOMString       cardholderName;
     required DOMString       tokenizedCardId;
     optional DOMString       bankIdentificationNumber;
-    optional DOMString       gatewayNonce;
-    required DOMString       gatewayURL;
+    optional DOMString       instrumentToken;
+    required DOMString       tokenProviderURL;
              PaymentAddress? billingAddress;
 };
 ```
 
-The merchant will then use the nonce to obtain the token generated by the gateway via server to server interaction.
+The merchant will then use the nonce to obtain the token generated by the token provider via server to server interaction.
 
 A response code will be sent to the merchant checkout page indicating success or failure, as per the Payment Request API.
 
 ## Subsequent card usage
 
-When the browser finds the same card, gateway and merchant origin combination, it no longer needs to obtain a nonce from the gateway.
+When the browser finds the same card, token provider and merchant origin combination, it no longer needs to obtain a nonce from the token provider.
 
 In which case, the interactions will manifest as follows:
 
-![gateway tokenization subsequent requests](https://cloud.githubusercontent.com/assets/9365/26814371/fbc0892a-4a39-11e7-8dac-06bed65bff7f.png)
+![tokenization provider subsequent requests](https://user-images.githubusercontent.com/9365/27319382-0a76fd8e-5546-11e7-8faa-0d9f8900a534.png)
 
 ## Exceptions
 
-In case either the gateway or the merchant encounter exceptions, they should be handled as one entity.
+In case either the token provider or the merchant encounter exceptions, they should be handled as one entity.
 
 i.e. the error handling should be no different than the current implementation in Payment Request when there was only one network entity to be reached.
 
