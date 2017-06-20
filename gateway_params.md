@@ -74,9 +74,9 @@ var payment = new PaymentRequest(
 ## Tokenization
 
 ### Request
-Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payment method, the browser will contact the token provider with the parameters provided in the payment method declaration configuring the token provider.
+Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payment method, the `Payment Handler` will contact the token provider with the parameters provided in the payment method declaration configuring the token provider.
 
-The browser will send a request to `tokenProviderURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
+The `Payment Handler` will send a request to `tokenProviderURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
 
 It would look something like:
 ```webidl
@@ -112,7 +112,7 @@ dictionary TokenProviderResponse {
 };
 ```
 
-Upon receiving this `nonce`, the browser should generate and store a `token-provider-merchant-identifier` for the combination of the:
+Upon receiving this `nonce`, the `Payment Handler` should generate and store a `token-provider-merchant-identifier` for the combination of the:
 * card
 * token provider
 * merchant checkout page origin
@@ -142,7 +142,7 @@ A response code will be sent to the merchant checkout page indicating success or
 
 ## Subsequent card usage
 
-When the browser finds the same card, token provider and merchant origin combination, it no longer needs to obtain a nonce from the token provider.
+When the `Payment Handler` finds the same card, token provider and merchant origin combination, it no longer needs to obtain a nonce from the token provider.
 
 In which case, the interactions will manifest as follows:
 
