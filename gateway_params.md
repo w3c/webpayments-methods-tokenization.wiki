@@ -59,7 +59,8 @@ var supportedInstruments = [
         merchantId: 'ZWMQtaTEyVDb8]FKdNaVmVj2yy;rNG',
         publicKey: 'live_DmF7xVDZKAUpkY]sxjidtRg@6dVPLt',
         tokenProviderURL: 'https://my.payment-gateway.com/webpayment/tokenize',
-        environment: 'test'
+        environment: 'test',
+        oneTimeUse: false
       }
     }
   },
@@ -79,12 +80,15 @@ Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payme
 
 The `Payment Handler` will send a request to `tokenProviderURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
 
+Optionally, the merchant could provide a `oneTimeUse` parameter, which signals to the payment app that this payment method is not to be saved for subsequent use.
+
 It would look something like:
 ```webidl
 dictionary TokenizationRequest {
     required DOMString                      merchantId;
     optional TokenProviderEnvironment       environment;
     required DOMString                      cardData;
+    optional Boolean                        oneTimeUse;
 };
 ```
 
@@ -105,11 +109,14 @@ dictionary TokenizedCard {
 
 This section describes steps 7, and 8.
 
-The token provider responds with a single parameter: an `instrumentToken`. The implementation of the generation of this `instrumentToken` is left to the token providers.
+The token provider responds with two parameters:
+1. `instrumentToken`: The implementation of the generation of this `instrumentToken` is left to the token providers
+2. `oneTimeUse`: this gives the opportunity for the tokenization provider to possibly override the preference submitted in the request and describes to the `Payment Handler` how to handle the token
 
 ```webidl
 dictionary TokenProviderResponse {
              DOMString       instrumentToken;
+             Boolean         oneTimeUse;
 };
 ```
 
@@ -122,17 +129,20 @@ This `token-provider-merchant-identifier` will be persisted for subsequent use.
 
 ## Payment Request Response
 
-This section describes steps 9, 10, 11, 12, 13 and 14 in the diagram.
+This section describes steps 9, 10, 11, 12, 13 and 14 in the diagram, where 11-14 are outside of the scope of the specs described.
 
-After the `instrumentToken` is obtained and the `token-provider-merchant-identifier` generated, the payment request API returns data similar to what would be returned by `basic-card`.
+After the `instrumentToken` is obtained, if `oneTimeUse` is `false`, the `token-provider-merchant-identifier` is generated and stored.
+
+Afterwards, the payment request API returns data similar to what would be returned by `basic-card`.
 
 ```webidl
-dictionary ProvifrtTokenizedCardResponse {
+dictionary ProviderTokenizedCardResponse {
              DOMString       cardholderName;
-    required DOMString       tokenizedCardId;
+             DOMString       tokenizedCardId;
     optional DOMString       bankIdentificationNumber;
     optional DOMString       instrumentToken;
     required DOMString       tokenProviderURL;
+
              PaymentAddress? billingAddress;
 };
 ```
@@ -157,3 +167,17 @@ In case either the token provider or the merchant encounter exceptions, they sho
 i.e. the error handling should be no different than the current implementation in Payment Request when there was only one network entity to be reached.
 
 This will minimize UX issues
+
+## Use-cases
+
+### Nonce passing
+
+One of the use-cases of this is with Payment Gateways such as Braintree or Stripe.
+
+Those gateways currently send a `nonce` as instrument token to the client. The token that will be long-lived is only exchanged server-to-server.
+
+### Token Providers and Payment Processors
+
+There is a use-case where token providers and payment processors will be different entities. Note that the spec is unchanged. It allows for this use-case and the following diagram illustrates how this could be implemented.
+
+![provider tokenization and payment processor requests](https://user-images.githubusercontent.com/9365/27320550-a3a3b5e2-554b-11e7-96d0-fac18d599304.png)
