@@ -172,11 +172,19 @@ This will minimize UX issues
 
 ## Use-cases
 
-### Nonce passing
+### Nonce Passing
 
 One of the use-cases of this is with Payment Gateways such as Braintree or Stripe.
 
 Those gateways currently send a `nonce` as instrument token to the client. The token that will be long-lived is only exchanged server-to-server.
+
+### Direct Token Passing
+
+Another possible implementation is exactly the same as the Nonce Passing, except for providing the actual token to the client, which is then passed to the merchant.
+
+This behavior is entirely up to the merchant and the token provider. A `token-provider-merchant-identifier` is still generated and the token is never stored on disk by the `Payment Handler`.
+
+This saves one roundtrip by the merchant to the token provider, at the cost of security, but gaining in convenience.
 
 ### Token Providers and Payment Processors
 
