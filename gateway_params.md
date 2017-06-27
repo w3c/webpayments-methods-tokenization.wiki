@@ -201,3 +201,7 @@ The merchant makes a decision on which acquirer to use depending on the `issuerI
 The following diagram illustrates this use-case:
 
 ![provider tokenization requests with acquirer selection](https://user-images.githubusercontent.com/9365/27571733-95e21d42-5abc-11e7-99d8-728e8c819a8a.png)
+
+The following depicts an example network topology between a merchant, payment gateways and acquirers:
+
+![merchant,  gateway, acquirers](https://user-images.githubusercontent.com/9365/27572522-63cf432a-5ac1-11e7-939a-cfb155c52411.png)
