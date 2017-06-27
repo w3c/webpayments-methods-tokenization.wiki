@@ -141,7 +141,7 @@ Afterwards, the payment request API returns data similar to what would be return
 dictionary ProviderTokenizedCardResponse {
              DOMString       cardholderName;
              DOMString       tokenizedCardId;
-    optional DOMString       bankIdentificationNumber;
+    optional DOMString       issuerIdentificationNumber;
     optional DOMString       instrumentToken;
     required DOMString       tokenProviderURL;
 
@@ -191,3 +191,13 @@ This saves one roundtrip by the merchant to the token provider, at the cost of s
 There is a use-case where token providers and payment processors will be different entities. Note that the spec is unchanged. It allows for this use-case and the following diagram illustrates how this could be implemented.
 
 ![provider tokenization and payment processor requests](https://user-images.githubusercontent.com/9365/27320550-a3a3b5e2-554b-11e7-96d0-fac18d599304.png)
+
+### Token Providers and IIN routing
+
+The merchant, when communicating with the Token Provider, may have multiple acquirers registered.
+
+The merchant makes a decision on which acquirer to use depending on the `issuerIdentificationNumber`. This is to increase acceptance rates or to diminish costs.
+
+The following diagram illustrates this use-case:
+
+![provider tokenization requests with acquirer selection](https://user-images.githubusercontent.com/9365/27571733-95e21d42-5abc-11e7-99d8-728e8c819a8a.png)
