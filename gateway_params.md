@@ -196,7 +196,7 @@ There is a use-case where token providers and payment processors will be differe
 
 The merchant, when communicating with the Token Provider, may have multiple acquirers registered.
 
-The merchant makes a decision on which acquirer to use depending on the `issuerIdentificationNumber`. This is to increase acceptance rates or to diminish costs.
+The merchant makes a decision on which acquirer to use depending on the `issuerIdentificationNumber`. This is to increase acceptance rates, to diminish costs or to increase redundancy.
 
 The following diagram illustrates this use-case:
 
