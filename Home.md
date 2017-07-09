@@ -81,7 +81,7 @@ The tokenisation process happens in the background in a manner that is typically
 
 ## What is the relationship to PCI?
 
-See: Additional Security Requirements for Token Service Providers (EMV Payment Tokens) at https://www.pcisecuritystandards.org/documents/FAQs_for_TSP_Requirements_v1.pdf .
+See: Additional Security Requirements for Token Service Providers (EMV Payment Tokens) https://urldefense.proofpoint.com/v2/url?u=https-3A__www.pcisecuritystandards.org_documents_FAQs-5Ffor-5FTSP-5FRequirements-5Fv1.pdf&d=DwIFaQ&c=uc5ZRXl8dGLM1RMQwf7xTCjRqXF0jmCF6SP0bDlmMmY&r=SBvc3OSB46CItHx4ro7Bo0RfCmg-Vy1vSyomQyrploSd-zO3dm80-BBAsow4cBHv&m=a_NjGeVekp0-GzJyY-HHWdqcQqslYXKO0qo2uk_ypFM&s=iGm64Zub7_RWi9W9n-xXiozKh96HQbu84AN9NZoDXz8&e=
 
 # Related Conversations
 
