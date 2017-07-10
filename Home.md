@@ -24,9 +24,9 @@ At the same time that the Web Payments Working Group is working on deployment of
 # Opportunities
 
 Developing secure payment options for Merchants generates key opportunities - 
-* '''PCI DSS''': Tokens generated through payment apps (which are, for example, backed by vault services) and authorized by users can be transmitted to the merchant or PSP. This can reduce PCI DSS compliance scope by eliminating merchant exposure to PANs.
-* '''SECURITY''': We can increase level of security and authentication which can lead to benefits for the merchants, consumers and issuers (e.g. reduced fraud, protection of Personally Identifiable Information (“PII”), liability shift, etc.)
-* '''EASIER INTEGRATION''': A standard for specifying how tokens are communicated to the merchant (through the Payment Request API) can make it easier for merchant and Acquirer/PSP integrated with the merchant to use the token to process a payment. 
+* **PCI DSS**: Tokens generated through payment apps (which are, for example, backed by vault services) and authorized by users can be transmitted to the merchant or PSP. This can reduce PCI DSS compliance scope by eliminating merchant exposure to PANs.
+* **SECURITY**: We can increase level of security and authentication which can lead to benefits for the merchants, consumers and issuers (e.g. reduced fraud, protection of Personally Identifiable Information (“PII”), liability shift, etc.)
+* **EASIER INTEGRATION**: A standard for specifying how tokens are communicated to the merchant (through the Payment Request API) can make it easier for merchant and Acquirer/PSP integrated with the merchant to use the token to process a payment. 
 
 The Task Force expects to produce a Tokenized Card Payment Method specification enabling these benefits by making it easier to use tokenization solutions on the Web.
 
