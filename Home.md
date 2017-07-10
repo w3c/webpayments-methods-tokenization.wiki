@@ -1,4 +1,4 @@
-This is the home of the tokenization task force of the Web Payments Working Group.
+This is the home of the Tokenization Task Force of the Web Payments Working Group.
 
 The task force meets weekly; see the [tokenization task force call information](https://www.w3.org/2017/04/tokenization-tf.ics). The task force meets on #wpwg on irc.w3.org.
 
