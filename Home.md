@@ -16,9 +16,9 @@ While these mechanisms increase security, there are a number of limitations in t
 
 # Goals
 
-At the same time that the Web Payments Working Group is working on deployment of the Basic Card Payment method specification, it is looking to offer more secure payment options for use with Payment Request API. The Tokenization Task Force aims to achieve this by 
+At the same time that the Web Payments Working Group is working on deployment of the Basic Card Payment method specification, it is looking to offer more secure payment options for use with Payment Request API. The Tokenization Task Force aims to achieve this by:
 * Eliminating the exposure of cardholder PANs in payment flows (replacing them with opaque tokens) to reduce fraud and reduce the scope of merchant PCI DSS compliance.
-* Leveraging existing tokenization solutions and supported by networks, merchants, issuers, acquirers and PSPs, and make it easier for merchants and PSPs to process payments using these existing solutions.
+* Leveraging existing tokenization solutions supported by networks, merchants, issuers, acquirers and PSPs, and making it easier for merchants and PSPs to process payments using these existing solutions.
 
 
 # Opportunities
