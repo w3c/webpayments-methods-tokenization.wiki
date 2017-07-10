@@ -7,7 +7,7 @@ The task force meets weekly; see the [tokenization task force call information](
 **STATUS**: This is a draft mission statement. Questions? Ian Jacobs <ij@w3.org>
 
 Tokens in use for card payments today include:
-* Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens in the Payments Industry (also known as Merchant Tokens or Acquirer Tokens)tok
+* Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens in the Payments Industry (also known as Merchant Tokens or Acquirer Tokens).
 * Payment Tokens as defined by the EMVCo Payment Tokenisation Specification – Technical Framework. 
 
 While these mechanisms increase security, there are a number of limitations in today's ecosystem:
