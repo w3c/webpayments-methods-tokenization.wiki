@@ -33,13 +33,13 @@ The Task Force expects to produce a Tokenized Card Payment Method specification 
 
 # Who Benefits from this Effort
 
-* Consumers: Consumers will benefit from reduced fraud and increased protection of their PII.
+* Consumers: Consumers will benefit from reduced fraud and increased privacy protection.
 * Merchants: This is expected to reduce fraud and PCI DSS scope and increase competition among Payment Service Providers.
 * Payment Service Providers: This is expected to reduce fraud by expanding the use and access to tokenization solutions and scale business by making it easier to interact with more merchants.
-* Payment Systems/Payment Networks: Broader adoption of tokenization solutions may help reduce fraud 
-* Issuers: Issuers may benefit from the reduced fraud from the broader adoption of tokenization solutions 
+* Payment Systems/Payment Networks: Broader adoption of tokenization solutions may help reduce fraud.
+* Issuers: Issuers may benefit from the reduced fraud due to broader adoption of tokenization solutions. 
 
-Note that the end user experience is not expected to change materially when switching from traditional card payments to tokenized card payments.
+Note that the **end user experience** is not expected to change materially when switching from traditional card payments to tokenized card payments.
 
 # Discussion Topics
 
@@ -73,7 +73,7 @@ No, we expect merchants will still have business relationships with PSPs and nee
 
 ## What is the relationship to EMVCo standards?
 
-This task force is focused on making it easier to bring tokenization for payments to the Web, including EMV Payment Tokens. This task force does not plan to define a token format and takes into account the EMVCo Payment Tokensiation Specification – Technical Framework (see: https://www.emvco.com/specifications.aspx?id=263 ).
+This task force is focused on making it easier to bring tokenization for payments to the Web, including EMV Payment Tokens. This task force does not plan to define a token format and takes into account the [EMVCo Payment Tokensiation Specification – Technical Framework](https://www.emvco.com/specifications.aspx?id=263).
 A payment token based upon EMVCo Specifications is a reversible token generated at the issuer level. This means that the reversible token can be securely mapped back to its original card account number by the provider of the payment token and authorised entities only. It is used as part of the payment chain and, when submitted in a transaction to the payment system, would cause a payment to occur.
 
 The tokenization process happens in the background in a manner that is typically invisible to the consumer and transacting merchant. Such tokens could be used by merchants or digital wallet operators, and can be stored in EMV chip cards, NFC devices and on cloud. The payment tokens may be restricted to specific domains. For example, a token may be usable only within the e-commerce acceptance channel at a specific merchant. An additional payment token capability is the ability to unlink the token from the original card account number in case that token is either no longer needed, or a mobile device or card has been reported as lost or stolen. Payment tokens will be of particular value in card-not-present transactions, as well as in mobile devices and other form factors.
@@ -81,7 +81,7 @@ The tokenization process happens in the background in a manner that is typically
 
 ## What is the relationship to PCI?
 
-See: Additional Security Requirements for Token Service Providers (EMV Payment Tokens) https://urldefense.proofpoint.com/v2/url?u=https-3A__www.pcisecuritystandards.org_documents_FAQs-5Ffor-5FTSP-5FRequirements-5Fv1.pdf&d=DwIFaQ&c=uc5ZRXl8dGLM1RMQwf7xTCjRqXF0jmCF6SP0bDlmMmY&r=SBvc3OSB46CItHx4ro7Bo0RfCmg-Vy1vSyomQyrploSd-zO3dm80-BBAsow4cBHv&m=a_NjGeVekp0-GzJyY-HHWdqcQqslYXKO0qo2uk_ypFM&s=iGm64Zub7_RWi9W9n-xXiozKh96HQbu84AN9NZoDXz8&e=
+See: [Additional Security Requirements for Token Service Providers (EMV Payment Tokens)](https://urldefense.proofpoint.com/v2/url?u=https-3A__www.pcisecuritystandards.org_documents_FAQs-5Ffor-5FTSP-5FRequirements-5Fv1.pdf&d=DwIFaQ&c=uc5ZRXl8dGLM1RMQwf7xTCjRqXF0jmCF6SP0bDlmMmY&r=SBvc3OSB46CItHx4ro7Bo0RfCmg-Vy1vSyomQyrploSd-zO3dm80-BBAsow4cBHv&m=a_NjGeVekp0-GzJyY-HHWdqcQqslYXKO0qo2uk_ypFM&s=iGm64Zub7_RWi9W9n-xXiozKh96HQbu84AN9NZoDXz8&e=)
 
 # Related Conversations
 
