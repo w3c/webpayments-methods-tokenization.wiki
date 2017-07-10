@@ -7,7 +7,7 @@ The task force meets weekly; see the [tokenization task force call information](
 **STATUS**: This is a draft mission statement. Questions? Ian Jacobs <ij@w3.org>
 
 Tokens in use for card payments today include:
-* Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens in the Payments Industry (also known as Merchant Tokens or Acquirer Tokens)
+* Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens in the Payments Industry (also known as Merchant Tokens or Acquirer Tokens)tok
 * Payment Tokens as defined by the EMVCo Payment Tokenisation Specification – Technical Framework. 
 
 While these mechanisms increase security, there are a number of limitations in today's ecosystem:
@@ -16,9 +16,9 @@ While these mechanisms increase security, there are a number of limitations in t
 
 # Goals
 
-At the same time that the Web Payments Working Group is working on deployment of the Basic Card Payment method specification, it is looking to offer more secure payment options for use with Payment Request API. The Tokenisation Taskforce aims to achieve this by 
+At the same time that the Web Payments Working Group is working on deployment of the Basic Card Payment method specification, it is looking to offer more secure payment options for use with Payment Request API. The Tokenization Task Force aims to achieve this by 
 * Eliminating the exposure of cardholder PANs in payment flows (replacing them with opaque tokens) to reduce fraud and reduce the scope of merchant PCI DSS compliance.
-* Leveraging existing tokenisation solutions and supported by networks, merchants, issuers, acquirers and PSPs, and make it easier for merchants and PSPs to process payments using these existing solutions.
+* Leveraging existing tokenization solutions and supported by networks, merchants, issuers, acquirers and PSPs, and make it easier for merchants and PSPs to process payments using these existing solutions.
 
 
 # Opportunities
@@ -76,7 +76,7 @@ No, we expect merchants will still have business relationships with PSPs and nee
 This task force is focused on making it easier to bring tokenization for payments to the Web, including EMV Payment Tokens. This task force does not plan to define a token format and takes into account the EMVCo Payment Tokensiation Specification – Technical Framework (see: https://www.emvco.com/specifications.aspx?id=263 ).
 A payment token based upon EMVCo Specifications is a reversible token generated at the issuer level. This means that the reversible token can be securely mapped back to its original card account number by the provider of the payment token and authorised entities only. It is used as part of the payment chain and, when submitted in a transaction to the payment system, would cause a payment to occur.
 
-The tokenisation process happens in the background in a manner that is typically invisible to the consumer and transacting merchant. Such tokens could be used by merchants or digital wallet operators, and can be stored in EMV chip cards, NFC devices and on cloud. The payment tokens may be restricted to specific domains. For example, a token may be usable only within the e-commerce acceptance channel at a specific merchant. An additional payment token capability is the ability to unlink the token from the original card account number in case that token is either no longer needed, or a mobile device or card has been reported as lost or stolen. Payment tokens will be of particular value in card-not-present transactions, as well as in mobile devices and other form factors.
+The tokenization process happens in the background in a manner that is typically invisible to the consumer and transacting merchant. Such tokens could be used by merchants or digital wallet operators, and can be stored in EMV chip cards, NFC devices and on cloud. The payment tokens may be restricted to specific domains. For example, a token may be usable only within the e-commerce acceptance channel at a specific merchant. An additional payment token capability is the ability to unlink the token from the original card account number in case that token is either no longer needed, or a mobile device or card has been reported as lost or stolen. Payment tokens will be of particular value in card-not-present transactions, as well as in mobile devices and other form factors.
 
 
 ## What is the relationship to PCI?
