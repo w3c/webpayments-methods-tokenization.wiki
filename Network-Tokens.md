@@ -1,46 +1,46 @@
 Subsequent card usage of Network Token
 
-`test   optional`
+
 
 ---------------__SUBSEQUENT CHECKOUT _----------------------------------------
-//new
-enum CardType {
-    "credit",
-    "debit",
-    "prepaid"
-};
+`//new`
+`enum CardType {`
+    `"credit",`
+    `"debit",`
+    `"prepaid"`
+`};`
 
-enum CardBrand {
-    "master"
-    "discover"
-    "visa"
-    "amex"
-    "unionpay"
-    "jcb"
+`enum CardBrand {`
+    `"master"`
+    `"discover"`
+    `"visa"`
+    `"amex"`
+    `"unionpay"`
+    `"jcb"`
 
-};
+`};`
 
-enum TokenProviderEnvironment {
-    "test",
-    "production"
-};
+`enum TokenProviderEnvironment {`
+    `"test",`
+    `"production"`
+`};`
 
-dictionary TokenProviderParameters {
-    required DOMString                    merchantId;
-    optional DOMString                    publicKey;  // required to optional
-    required DOMString                    tokenProviderURL;
-    optional TokenProviderEnvironment     environment;
-};
+`dictionary TokenProviderParameters {`
+    `required DOMString                    merchantId;`
+    `optional DOMString                    publicKey;  // required to optional`
+    `required DOMString                    tokenProviderURL;`
+    `optional TokenProviderEnvironment     environment;`
+`};`
 
 
-dictionary ProviderTokenizedCardRequest {
-             sequence<DOMString>       supportedNetworks;
-             sequence<CardType>        supportedTypes;
-             sequence<CardBrand>       supportedCardBrand; // new
-             DOMString                 amount // new in minor currency
-             DOMString                 currency // new ?? format
-    required TokenProviderParameters   tokenProviderParameters;
-};
+`dictionary ProviderTokenizedCardRequest {`
+             `sequence<DOMString>       supportedNetworks;`
+             `sequence<CardType>        supportedTypes;`
+             `sequence<CardBrand>       supportedCardBrand; // new`
+             `DOMString                 amount // new in minor currency`
+             `DOMString                 currency // new ?? format`
+    `required TokenProviderParameters   tokenProviderParameters;`
+`};`
 
 
 
