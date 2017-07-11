@@ -1,6 +1,6 @@
 Subsequent card usage of Network Token
 
-![](webpayments-methods-tokenization/diagrams/tokenization.png)
+![Subsequent Card Usage](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
 ---------------__ADD_CARD _----------------------------------------
 
