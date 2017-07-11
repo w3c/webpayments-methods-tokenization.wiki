@@ -1,4 +1,5 @@
 Subsequent card usage of Network Token
+![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
 
 ---------------__ADD_CARD _----------------------------------------
