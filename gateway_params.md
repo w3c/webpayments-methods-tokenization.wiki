@@ -21,11 +21,6 @@ These parameters contain information in addition to what's specified in [`basic-
 An example token provider tokenized payment method specification which would be given to the payment request API:
 
 ```webidl
-enum CardType {
-    "credit",
-    "debit",
-    "prepaid"
-};
 
 enum TokenProviderEnvironment {
     "test",
@@ -40,8 +35,8 @@ dictionary TokenProviderParameters {
 };
 
 dictionary ProviderTokenizedCardRequest {
-             sequence<DOMString>       supportedNetworks;
-             sequence<CardType>        supportedTypes;
+             sequence<DOMString>       supportedNetworks; // Defined in Basic Card
+             sequence<CardType>        supportedTypes; // Defined in Basic Card
     required TokenProviderParameters   tokenProviderParameters;
 };
 ```
