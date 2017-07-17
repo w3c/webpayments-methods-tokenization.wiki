@@ -126,7 +126,7 @@ If `oneTimeUse` is false, the payment handler stores the `token-provider-merchan
 
 This section describes steps 9, 10, 11, 12, 13 and 14 in the diagram, where 11-14 are outside of the scope of the specs described.
 
-Afterwards, the payment request API returns data similar to what would be returned by `basic-card`.
+The reponse data for the tokenization payment method resembles the response data for `basic-card`.
 
 ```webidl
 dictionary ProviderTokenizedCardResponse {
