@@ -138,7 +138,7 @@ dictionary ProviderTokenizedCardResponse {
     required DOMString       tokenProviderURL; // Identifies selected token provider 
 };
 ```
-A response code will be sent to the merchant checkout page indicating success or failure, as per the Payment Request API.
+Note: Exception handling is addressed in the Payment Request API specification.
 
 ## Subsequent card usage
 
