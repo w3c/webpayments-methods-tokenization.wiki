@@ -90,9 +90,7 @@ dictionary TokenizationRequest {
     optional TokenProviderEnvironment       environment;
     optional Boolean                        oneTimeUse;
 };
-``
 
-```webidl
 dictionary TokenizedCard {
              DOMString       cardholderName;
     required DOMString       cardNumber;
