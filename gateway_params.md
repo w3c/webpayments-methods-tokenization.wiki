@@ -14,7 +14,7 @@ In step 2 of the diagram, the merchant's backend responds to a user request with
 These parameters contain information in addition to what's specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
 
 * `merchantId`, required. Serves to identify the merchant at the token provider. By design, this string is opaque to parties other than the token provider.
-* `tokenProviderURL`, required. API endpoint which will be invoked in order to obtain data to be returned to the merchant
+* `tokenProviderURL`, required. This the identifier of the token provider the merchant has a relationship with. This identifier is used to help establish matching payment apps (that interact with that token provider).
 * `publicKey`, required. A public key that will be used to encrypt card data sent to the token provider
 * `environment`, optional. An optional parameter sent to the token provider used to denote a sandbox or live environment
 
