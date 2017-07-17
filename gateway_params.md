@@ -6,7 +6,6 @@ The following diagram demonstrates a sequence of client and server-side interact
 
 ![provider tokenization requests](https://user-images.githubusercontent.com/9365/27319956-dc476a9a-5548-11e7-8b9e-5f726fd4c126.png)
 
-
 ## Payment Method Specific Data for the PaymentRequest constructor
 
 In step 2 of the diagram, the merchant's backend responds to a user request with a checkout page containing token provider parameters.
@@ -70,7 +69,9 @@ var payment = new PaymentRequest(
 );
 ```
 
-## Tokenization
+## Data Exchanged between Payment App and Tokenization Provider
+
+The following subsections describe which data that is present in the payment request is conveyed to the tokenization provider, and the expected result data to the payment app.
 
 ### Request
 Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payment method, the `Payment Handler` will contact the token provider with the parameters provided in the payment method declaration configuring the token provider.
