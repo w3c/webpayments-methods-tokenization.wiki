@@ -16,7 +16,8 @@ These parameters contain information in addition to what's specified in [`basic-
 * `merchantId`, required. Serves to identify the merchant at the token provider. By design, this string is opaque to parties other than the token provider.
 * `tokenProviderURL`, required. This the identifier of the token provider the merchant has a relationship with. This identifier is used to help establish matching payment apps (that interact with that token provider).
 * `publicKey`, optional. A public key that, when present, is used to encrypt card data sent to the token provider.
-* `environment`, required. This flag enables the merchant to signal to the payment app (and tokenization provider) that a transaction is either a production ("real" transaction) or a test. The default value of this parameter is "production."
+* `environment`, required. This flag enables the merchant to signal to the payment app (and tokenization provider) that a transaction is either a production ("real" transaction) or a test. The default value of this parameter is "production".
+* `oneTimeUse`, required. When true, this boolean indicates that the merchant only accepts one time use tokens. When false, the it means that the merchant requests that tokenization provider store the card data for subsequent transactions. The default value of this parameter is "false".
 
 An example token provider tokenized payment method specification which would be given to the payment request API:
 
