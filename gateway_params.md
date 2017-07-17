@@ -105,8 +105,9 @@ dictionary CardData {
 This section describes steps 7, and 8.
 
 The token provider responds with two parameters:
-1. `instrumentToken`: The implementation of the generation of this `instrumentToken` is left to the token providers
-2. `oneTimeUse`: this gives the opportunity for the tokenization provider to possibly override the preference submitted in the request and describes to the `Payment Handler` how to handle the token
+
+* `instrumentToken`: This is a representation of the token returned by the token provider. By design, this string is opaque to parties other than the token provider.
+* `oneTimeUse`: This boolean indicates whether the token is for one time use, whatever the preference the merchant expressed in the payment request. A value of 'true' indicates that it is for one time use. 
 
 ```webidl
 dictionary TokenProviderResponse {
