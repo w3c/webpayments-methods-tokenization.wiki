@@ -7,13 +7,13 @@ The following diagram demonstrates a sequence of client and server-side interact
 ![provider tokenization requests](https://user-images.githubusercontent.com/9365/27319956-dc476a9a-5548-11e7-8b9e-5f726fd4c126.png)
 
 
-## Payment Method Declaration
+## Payment Method Specific Data for the PaymentRequest constructor
 
 In step 2 of the diagram, the merchant's backend responds to a user request with a checkout page containing token provider parameters.
 
 These parameters contain information in addition to what's specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
 
-* `merchantId`, required. Serves to identify the merchant at the token provider
+* `merchantId`, required. Serves to identify the merchant at the token provider. By design, this string is opaque to parties other than the token provider.
 * `tokenProviderURL`, required. API endpoint which will be invoked in order to obtain data to be returned to the merchant
 * `publicKey`, required. A public key that will be used to encrypt card data sent to the token provider
 * `environment`, optional. An optional parameter sent to the token provider used to denote a sandbox or live environment
