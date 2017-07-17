@@ -116,12 +116,12 @@ dictionary TokenProviderResponse {
 };
 ```
 
-Upon receiving this `token`, the `Payment Handler` should generate and store a `token-provider-merchant-identifier` for the combination of the:
-* card
-* token provider
+Upon receiving this `token`, the `Payment Handler` should generate a `token-provider-merchant-identifier` for the combination of the:
+* cardData
+* tokenProviderURL
 * merchant checkout page origin
 
-This `token-provider-merchant-identifier` will be persisted for subsequent use.
+If `oneTimeUse` is false, the payment handler stores the `token-provider-merchant-identifier` for subsequent transactions. If `oneTimeUse` is true, the payment handler does not store the `token-provider-merchant-identifier`.
 
 ## Payment Request Response
 
