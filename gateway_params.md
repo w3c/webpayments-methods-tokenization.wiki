@@ -13,7 +13,7 @@ In step 2 of the diagram, the merchant's backend responds to a user request with
 These parameters contain information in addition to what's specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
 
 * `merchantId`, required. Serves to identify the merchant at the token provider. By design, this string is opaque to parties other than the token provider.
-* `publicKey`, optional. A public key that, when present, is used to encrypt card data sent to the token provider.
+* `publicKey`, optional. A public key that, when present, is used to Base64-encode the card data sent to the token provider.
 * `tokenProviderURL`, required. This the identifier of the token provider the merchant has a relationship with. This identifier is used to help establish matching payment apps (that interact with that token provider).
 * `environment`, required. This flag enables the merchant to signal to the payment app (and tokenization provider) that a transaction is either a production ("real" transaction) or a test. The default value of this parameter is "production".
 * `oneTimeUse`, required. When true, this boolean indicates that the merchant only accepts one time use tokens. When false, the it means that the merchant requests that tokenization provider store the card data for subsequent transactions. The default value of this parameter is "false".
@@ -31,8 +31,8 @@ dictionary TokenProviderParameters {
     required DOMString                    merchantId;
     optional DOMString                    publicKey;
     required DOMString                    tokenProviderURL;
-    required TokenProviderEnvironment     environment;
     required Boolean                      oneTimeUse;
+    required TokenProviderEnvironment     environment;
 };
 
 dictionary ProviderTokenizedCardRequest {
@@ -49,14 +49,14 @@ var supportedInstruments = [
   {
     supportedMethods: ['provider-tokenized-card']
     data: {
-      supportedNetworks: ['amex', 'discover','mastercard','visa'],
+      supportedNetworks: ['amex', 'discover', 'mastercard', 'visa'],
       supportedTypes: ['credit', 'debit'],
       tokenProviderParameters: {
         merchantId: 'ZWMQtaTEyVDb8]FKdNaVmVj2yy;rNG',
         publicKey: 'live_DmF7xVDZKAUpkY]sxjidtRg@6dVPLt',
         tokenProviderURL: 'https://my.payment-gateway.com/webpayment/tokenize',
-        environment: 'test',
-        oneTimeUse: false
+        oneTimeUse: false,
+        environment: 'test'
       }
     }
   },
@@ -74,23 +74,23 @@ var payment = new PaymentRequest(
 The following subsections describe which data that is present in the payment request is conveyed to the tokenization provider, and the expected result data to the payment app.
 
 ### Data Sent to Tokenization Provider
-Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payment method, the `Payment Handler` will contact the token provider with the parameters provided in the payment method declaration configuring the token provider.
+Following steps 3, 4 and 5, after selection of a card by the user, the payment handler sends the following information to the token provider:
 
-The `Payment Handler` will send a request to `tokenProviderURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
+* card data (defined in Basic Card)
+* merchantId
+* oneTimeUse
+* environment
 
-Optionally, the merchant could provide a `oneTimeUse` parameter, which signals to the payment app that this payment method is not to be saved for subsequent use.
+The data is structured as follows:
 
-It would look something like:
 ```webidl
 dictionary TokenizationRequest {
+    required TokenizedCard                  cardData; // May be Base-64 encoded or in the clear
     required DOMString                      merchantId;
     optional TokenProviderEnvironment       environment;
-    required DOMString                      cardData;
     optional Boolean                        oneTimeUse;
 };
-```
-
-Where cardData is a base-64 encoded string of encrypted data of the following data structure:
+``
 
 ```webidl
 dictionary TokenizedCard {
@@ -103,6 +103,7 @@ dictionary TokenizedCard {
              PaymentAddress? billingAddress;
 };
 ```
+
 ### Data Received from Tokenization Provider
 
 This section describes steps 7, and 8.
