@@ -115,7 +115,6 @@ dictionary TokenProviderResponse {
              Boolean         oneTimeUse;
 };
 ```
-
 Upon receiving this `token`, the `Payment Handler` should generate a `token-provider-merchant-identifier` for the combination of the:
 * cardData
 * tokenProviderURL
@@ -126,10 +125,6 @@ If `oneTimeUse` is false, the payment handler stores the `token-provider-merchan
 ## Payment Request Response
 
 This section describes steps 9, 10, 11, 12, 13 and 14 in the diagram, where 11-14 are outside of the scope of the specs described.
-
-After the `token` is obtained, if `oneTimeUse` is `false`, the `token-provider-merchant-identifier` is generated and stored.
-
-If `oneTimeUse` is true, the `Payment Handler` will not store this id.
 
 Afterwards, the payment request API returns data similar to what would be returned by `basic-card`.
 
