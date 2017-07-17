@@ -13,10 +13,10 @@ In step 2 of the diagram, the merchant's backend responds to a user request with
 These parameters contain information in addition to what's specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
 
 * `merchantId`, required. Serves to identify the merchant at the token provider. By design, this string is opaque to parties other than the token provider.
-* `publicKey`, optional. A public key that, when present, is used to Base64-encode the card data sent to the token provider.
+* `publicKey`, optional. A public key that, when present, is used to Base64-encode the CardData sent to the token provider.
 * `tokenProviderURL`, required. This the identifier of the token provider the merchant has a relationship with. This identifier is used to help establish matching payment apps (that interact with that token provider).
 * `environment`, required. This flag enables the merchant to signal to the payment app (and tokenization provider) that a transaction is either a production ("real" transaction) or a test. The default value of this parameter is "production".
-* `oneTimeUse`, required. When true, this boolean indicates that the merchant only accepts one time use tokens. When false, the it means that the merchant requests that tokenization provider store the card data for subsequent transactions. The default value of this parameter is "false".
+* `oneTimeUse`, required. When true, this boolean indicates that the merchant only accepts one time use tokens. When false, the it means that the merchant requests that tokenization provider store the CardData for subsequent transactions. The default value of this parameter is "false".
 
 An example token provider tokenized payment method specification which would be given to the payment request API:
 
@@ -76,7 +76,7 @@ The following subsections describe which data that is present in the payment req
 ### Data Sent to Tokenization Provider
 Following steps 3, 4 and 5, after selection of a card by the user, the payment handler sends the following information to the token provider:
 
-* card data (defined in Basic Card)
+* CardData (defined in Basic Card)
 * merchantId
 * oneTimeUse
 * environment
@@ -85,20 +85,18 @@ The data is structured as follows:
 
 ```webidl
 dictionary TokenizationRequest {
-    required TokenizedCard                  cardData; // May be Base-64 encoded or in the clear
+    required CardData                       cardData; // May be Base-64 encoded or in the clear
     required DOMString                      merchantId;
     optional TokenProviderEnvironment       environment;
     optional Boolean                        oneTimeUse;
 };
 
-dictionary TokenizedCard {
+dictionary CardData {
              DOMString       cardholderName;
     required DOMString       cardNumber;
              DOMString       expiryMonth;
              DOMString       expiryYear;
              DOMString       cardSecurityCode;
-
-             PaymentAddress? billingAddress;
 };
 ```
 
