@@ -30,10 +30,10 @@ enum TokenProviderEnvironment {
 
 dictionary TokenProviderParameters {
     required DOMString                    merchantId;
-    required DOMString                    publicKey;
+    optional DOMString                    publicKey;
     required DOMString                    tokenProviderURL;
-    optional TokenProviderEnvironment     environment;
-    optional Boolean                      oneTimeUse;
+    required TokenProviderEnvironment     environment;
+    required Boolean                      oneTimeUse;
 };
 
 dictionary ProviderTokenizedCardRequest {
