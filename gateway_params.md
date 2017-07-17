@@ -73,7 +73,7 @@ var payment = new PaymentRequest(
 
 The following subsections describe which data that is present in the payment request is conveyed to the tokenization provider, and the expected result data to the payment app.
 
-### Request
+### Data Sent to Tokenization Provider
 Following steps 3, 4 and 5, assuming the user chooses a provider tokenized payment method, the `Payment Handler` will contact the token provider with the parameters provided in the payment method declaration configuring the token provider.
 
 The `Payment Handler` will send a request to `tokenProviderURL`, passing the parameters `merchantId` and `environment`, but will also send a Base64-encoded encrypted hash, using the `publicKey` provided, of the `basic-card` information that would have been sent to the merchant as per the [`BasicCardResponse` specification](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse).
@@ -103,7 +103,7 @@ dictionary TokenizedCard {
              PaymentAddress? billingAddress;
 };
 ```
-### Response
+### Data Received from Tokenization Provider
 
 This section describes steps 7, and 8.
 
