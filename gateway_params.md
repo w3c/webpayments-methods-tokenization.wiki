@@ -4,7 +4,7 @@ Merchants often choose to use token providers such as gateways to handle credit 
 
 The following diagram demonstrates a sequence of client and server-side interactions leading to the generation and storage of tokens on first time use.
 
-![provider tokenization requests](https://user-images.githubusercontent.com/9365/27319956-dc476a9a-5548-11e7-8b9e-5f726fd4c126.png)
+![provider tokenization requests](https://user-images.githubusercontent.com/9365/28303430-031ea6c8-6b48-11e7-8d41-f7558ddd76db.png)
 
 ## Payment Method Specific Data for the PaymentRequest constructor
 
@@ -146,7 +146,7 @@ When the `Payment Handler` finds the same card, token provider and merchant orig
 
 In which case, the interactions will manifest as follows:
 
-![tokenization provider subsequent requests](https://user-images.githubusercontent.com/9365/27319913-aa8da4ba-5548-11e7-83cc-3b7412fe8f58.png)
+![tokenization provider subsequent requests](https://user-images.githubusercontent.com/9365/28303446-21399956-6b48-11e7-9fd5-52d5d82fce22.png)
 
 ## Exceptions
 
@@ -176,7 +176,7 @@ This saves one roundtrip by the merchant to the token provider, at the cost of s
 
 There is a use-case where token providers and payment processors will be different entities. Note that the spec is unchanged. It allows for this use-case and the following diagram illustrates how this could be implemented.
 
-![provider tokenization and payment processor requests](https://user-images.githubusercontent.com/9365/27320550-a3a3b5e2-554b-11e7-96d0-fac18d599304.png)
+![provider tokenization and payment processor requests](https://user-images.githubusercontent.com/9365/28303471-4a55ecf4-6b48-11e7-80e0-391f948c8c62.png)
 
 ### Token Providers and IIN routing
 
@@ -186,7 +186,7 @@ The merchant makes a decision on which acquirer to use depending on the `issuerI
 
 The following diagram illustrates this use-case:
 
-![provider tokenization requests with acquirer selection](https://user-images.githubusercontent.com/9365/27571733-95e21d42-5abc-11e7-99d8-728e8c819a8a.png)
+![provider tokenization requests with acquirer selection](https://user-images.githubusercontent.com/9365/28303499-6490d188-6b48-11e7-9886-82085552b7ca.png)
 
 The following depicts an example network topology between a merchant, payment gateways and acquirers:
 
