@@ -1,3 +1,7 @@
+# Status
+
+''This is a draft document that does not yet represent the consensus of any group.''
+
 # Tokenization using Token Providers
 
 Merchants often choose to use token providers such as gateways to handle credit card payments. This increases security for end users, merchants and allows for multiple payment models for when the card is not present, as token providers often allow re-use of those cards.
