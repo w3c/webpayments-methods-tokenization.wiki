@@ -1,6 +1,4 @@
-# Status
-
-''This is a draft document that does not yet represent the consensus of any group.''
+_Status: This is a draft document that does not yet represent the consensus of any group._
 
 # Tokenization using Token Providers
 
