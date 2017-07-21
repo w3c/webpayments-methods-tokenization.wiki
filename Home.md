@@ -45,8 +45,7 @@ Note that the **end user experience** is not expected to change materially when 
 
 ## Scope
 
-* Focus on Security Tokens only, or a mix of Security Tokens /EMVCo Payment Tokens?
-* Focus on EMVCo Payment Tokens only? 
+* The task force is looking at both gateway tokens and network tokens. There is still an open discussion about how many payment methods and how many specifications we may end up with.
 * Is there any need to treat "virtual cards" in a special way?
 
 ## Out of Scope
