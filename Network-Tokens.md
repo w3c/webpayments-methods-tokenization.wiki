@@ -4,23 +4,23 @@ Subsequent card usage of Network Token
 # Add card
 
 <pre>
-`dictionary TokenizationRequest {`
-    `required DOMString                      merchantId;`
-    `optional TokenProviderEnvironment       environment;`
-    `required DOMString                      cardData;`
-    `optional Boolean                        oneTimeUse;`
-    `optional DOMString                      tokenType;`
+dictionary TokenizationRequest {
+    required DOMString                      merchantId;
+    optional TokenProviderEnvironment       environment;
+    equired DOMString                       cardData;
+    optional Boolean                        oneTimeUse;
+    optional DOMString                      tokenType;
 
-`};`
+};
 
-`dictionary TokenProviderResponse {`
-             `DOMString       paymentToken; // renamed to just paymentToken`
-             `Boolean         oneTimeUse; // this flag will come always true`
-  `optional   DOMString       tokenExpiryDate; // new`
-  `optional   DOMString       cryptogram; // new`
-  `optional   DOMString       lastFourOfFPAN; // new`
-  `optional   DOMString       trid;  // new`
-`};`
+dictionary TokenProviderResponse {
+             DOMString       paymentToken; // renamed to just paymentToken
+             Boolean         oneTimeUse; // this flag will come always true
+  optional   DOMString       tokenExpiryDate; // new
+  optional   DOMString       cryptogram; // new
+  optional   DOMString       lastFourOfFPAN; // new
+  optional   DOMString       trid;  // new
+};
 </pre>
 
 `---------------__SUBSEQUENT CHECKOUT _----------------------------------------`
