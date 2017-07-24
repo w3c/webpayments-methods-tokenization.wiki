@@ -3,7 +3,7 @@ Subsequent card usage of Network Token
 
 # Add card
 
-<pre>
+```webidl
 dictionary TokenizationRequest {
     required DOMString                      merchantId;
     optional TokenProviderEnvironment       environment;
@@ -21,11 +21,11 @@ dictionary TokenProviderResponse {
   optional   DOMString       lastFourOfFPAN; // new
   optional   DOMString       trid;  // new
 };
-</pre>
+```
 
 # Subsequent checkout
 
-<pre>
+```webidl
   //new
   enum CardType {
     "credit",
@@ -77,4 +77,4 @@ dictionary TokenProviderResponse {
     optional DOMString       trid;   // new
     optional DOMString       typeOfCryptogram;   // new - UCAF/ICC
 };
-</pre>
+```
