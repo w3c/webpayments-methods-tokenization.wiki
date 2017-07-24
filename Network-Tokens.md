@@ -1,9 +1,9 @@
 Subsequent card usage of Network Token
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
+# Add card
 
----------------__ADD_CARD _----------------------------------------
-
+<pre>
 `dictionary TokenizationRequest {`
     `required DOMString                      merchantId;`
     `optional TokenProviderEnvironment       environment;`
@@ -21,6 +21,7 @@ Subsequent card usage of Network Token
   `optional   DOMString       lastFourOfFPAN; // new`
   `optional   DOMString       trid;  // new`
 `};`
+</pre>
 
 `---------------__SUBSEQUENT CHECKOUT _----------------------------------------`
   `//new`
