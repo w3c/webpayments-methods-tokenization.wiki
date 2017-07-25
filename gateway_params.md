@@ -134,7 +134,7 @@ The response data for the tokenization payment method resembles the response dat
 dictionary ProviderTokenizedCardResponse {
              DOMString       cardholderName;
              DOMString       tokenProviderMerchantIdentifier;
-    optional DOMString       issuerIdentificationNumber; // First six digits of card number
+    optional DOMString       issuerIdentificationNumber; // First six to eight digits of card number
     optional DOMString       token; // In multi-use scenarios, the token is not returned to merchant
                                    //  after the first transaction
     required DOMString       tokenProviderURL; // Identifies selected token provider 
