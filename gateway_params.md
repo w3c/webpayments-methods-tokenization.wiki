@@ -195,3 +195,13 @@ The following diagram illustrates this use-case:
 The following depicts an example network topology between a merchant, payment gateways and acquirers:
 
 ![merchant,  gateway, acquirers](https://user-images.githubusercontent.com/9365/27572522-63cf432a-5ac1-11e7-939a-cfb155c52411.png)
+
+### Subscription service
+
+One of the main use-cases of using `tokens` from a Tokenization Provider is to be able to charge while the user is not present. A subscription service is an example use-case of this behavior.
+
+After the initial payment, the token is provided to the merchant, which stores this for later use.
+
+Then, every month, the merchant can charge the user while the user is not present.
+
+![tokenization provider subscriptions](https://user-images.githubusercontent.com/9365/28813050-7baed43c-764c-11e7-95e5-4134320d45ab.png)
