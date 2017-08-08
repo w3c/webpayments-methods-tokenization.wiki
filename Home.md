@@ -19,9 +19,8 @@ While these mechanisms increase security, there are a number of limitations in t
 * Using the Basic Card Payment method with Payment Request API primarily offers usability advantages (and thus is expected to increase conversions). However, Basic Card data includes exposed PANs. The Task Force seeks to "do better than Basic Card" by reducing exposure of cardholder PANs in payment flows. This is expected to reduce fraud and the scope of merchant PCI DSS compliance.
 * The Task Force also seeks to leverage existing tokenization solutions supported by networks, merchants, issuers, acquirers and PSPs, so that merchants and PSPs can more easily process payments using these existing solutions.
 
-Thus the opportunities relate to:
+Thus the opportunities for merchants relate to:
 
-Developing secure payment options for Merchants generates key opportunities - 
 * Reduced PCI DSS scope
 * Improved security
 * Easier integration
