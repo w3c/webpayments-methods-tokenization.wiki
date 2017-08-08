@@ -92,8 +92,9 @@ The task force has also mused about whether Payment Request API could enable 3-D
 # Resources
 
 * [Tokenized Card Payment draft](https://w3c.github.io/webpayments-methods-tokenization/index.html)
+* [Gateway Tokens](https://github.com/w3c/webpayments-methods-tokenization/wiki/gateway_params)
 * [Spreadsheet comparing tokenization methods](https://docs.google.com/spreadsheets/d/1v1BPvR7Z7apBrxSNgTF-ifYJAvLEECYh7tHW-cpSUq4/edit#gid=0)
-* [Noodling on request/response data for gateway tokens](https://github.com/w3c/webpayments-methods-tokenization/wiki/gateway_params)
+
 
 # Meetings
 
