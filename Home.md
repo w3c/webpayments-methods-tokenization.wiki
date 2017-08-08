@@ -40,7 +40,7 @@ Note that the **end user experience** is not expected to change materially when 
 * The focus of this task force is on the secure communication of card information. The task force is not discussing tokens that represent anything other than card payment credentials.
 * The task force does not seek to define a new token format (e.g., "reusable tokens across gateways").
 * The task force does not seek to favor a particular token format.
-* The task force is not focused on gateway tokens, although it has discussed them. Today gateway tokenization typically happens after the merchant (or gateway) has received a PAN. Initial discussion suggests that there may not be significant interest by gateways in "user side tokenization," and thus there does not seem to be a need for a shared gateway tokenization payment method. However, any part can define a payment method, and if the Task Force perceives patterns among such payment methods, it may revisit the question of gateway token harmonization.
+* The task force is not focused on gateway tokens, although it has discussed them. Today gateway tokenization typically happens after the merchant (or gateway) has received a PAN. Initial discussion suggests that there may not be significant interest by gateways in "user side tokenization," and thus there does not seem to be a need for a shared gateway tokenization payment method. However, any party can define a payment method, and if the Task Force perceives patterns among such payment methods, it could revisit the question of gateway token harmonization.
 * The task force is not looking to define a merchant to gateway (back end) protocol.
 
 # High Level Description of Deliverables
