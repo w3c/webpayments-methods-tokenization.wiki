@@ -7,8 +7,8 @@ The task force meets weekly; see the [tokenization task force call information](
 **STATUS**: This is a draft mission statement. Questions? Ian Jacobs <ij@w3.org>
 
 Tokens in use for card payments today include:
-* Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens in the Payments Industry (also known as Merchant Tokens or Acquirer Tokens).
-* Payment Tokens as defined by the EMVCo Payment Tokenisation Specification – Technical Framework. 
+* Tokens issued by payment service providers to merchants. After the merchant (or their Payment Service Provider (“PSP”)) has collected user credentials, the credentials are stored in a secure vault and the merchant receives a token for subsequent business activities. These are often called Security Tokens but may also be known as Merchant Tokens, Acquirer Tokens, or Gateway Tokens.
+* "Network" Payment Tokens as defined by the EMVCo Payment Tokenisation Specification – Technical Framework. 
 
 While these mechanisms increase security, there are a number of limitations in today's ecosystem, including:
 * Tokens stored on physical cards or proprietary mobile apps are not readily available for commerce on the Web.
@@ -16,20 +16,15 @@ While these mechanisms increase security, there are a number of limitations in t
 
 # Goals
 
-At the same time that the Web Payments Working Group is working on deployment of the Basic Card Payment method specification, it is looking to offer more secure payment options for use with Payment Request API. The Tokenization Task Force aims to achieve this by:
-* Eliminating the exposure of cardholder PANs in payment flows (replacing them with opaque tokens) to reduce fraud and reduce the scope of merchant PCI DSS compliance.
-* Leveraging existing tokenization solutions supported by networks, merchants, issuers, acquirers and PSPs, and making it easier for merchants and PSPs to process payments using these existing solutions.
+* Using the Basic Card Payment method with Payment Request API primarily offers usability advantages (and thus is expected to increase conversions). However, Basic Card data includes exposed PANs. The Task Force seeks to "do better than Basic Card" by reducing exposure of cardholder PANs in payment flows. This is expected to reduce fraud and the scope of merchant PCI DSS compliance.
+* The Task Force also seeks to leverage existing tokenization solutions supported by networks, merchants, issuers, acquirers and PSPs, so that merchants and PSPs can more easily process payments using these existing solutions.
 
-
-# Opportunities
+Thus the opportunities relate to:
 
 Developing secure payment options for Merchants generates key opportunities - 
-* **PCI DSS**: Tokens generated through payment apps (which are, for example, backed by vault services) and authorized by users can be transmitted to the merchant or PSP. This can reduce PCI DSS compliance scope by eliminating merchant exposure to PANs.
-* **SECURITY**: We can increase level of security and authentication which can lead to benefits for the merchants, consumers and issuers (e.g. reduced fraud, protection of Personally Identifiable Information (“PII”), liability shift, etc.)
-* **EASIER INTEGRATION**: A standard for specifying how tokens are communicated to the merchant (through the Payment Request API) can make it easier for merchant and Acquirer/PSP integrated with the merchant to use the token to process a payment. 
-
-The Task Force expects to produce a Tokenized Card Payment Method specification enabling these benefits by making it easier to use tokenization solutions on the Web.
-
+* Reduced PCI DSS scope
+* Improved security
+* Easier integration
 
 # Who Benefits from this Effort
 
@@ -39,36 +34,39 @@ The Task Force expects to produce a Tokenized Card Payment Method specification 
 * Payment Systems/Payment Networks: Broader adoption of tokenization solutions may help reduce fraud.
 * Issuers: Issuers may benefit from the reduced fraud due to broader adoption of tokenization solutions. 
 
-Note that the **end user experience** is not expected to change materially when switching from traditional card payments to tokenized card payments.
+Note that the **end user experience** is not expected to change materially when switching from traditional card payments to those enabled through the deliverables of this task force.
 
-# Discussion Topics
+# Scope
 
-## Scope
+* The focus of this task force is on the secure communication of card information. The task force is not discussing tokens that represent anything other than card payment credentials.
+* The task force does not seek to define a new token format (e.g., "reusable tokens across gateways").
+* The task force does not seek to favor a particular token format.
+* The task force is not focused on gateway tokens, although it has discussed them. Today gateway tokenization typically happens after the merchant (or gateway) has received a PAN. Initial discussion suggests that there may not be significant interest by gateways in "user side tokenization," and thus there does not seem to be a need for a shared gateway tokenization payment method. However, any part can define a payment method, and if the Task Force perceives patterns among such payment methods, it may revisit the question of gateway token harmonization.
+* The task force is not looking to define a merchant to gateway (back end) protocol.
 
-* The task force is looking at both gateway tokens and network tokens. There is still an open discussion about how many payment methods and how many specifications we may end up with.
-* Is there any need to treat "virtual cards" in a special way?
+# High Level Description of Deliverables
 
-## Out of Scope
+_NOTE: THIS DOES NOT YET REPRESENT TASK FORCE CONSENSUS._
 
-* Tokens that represent anything other than payment credentials.
+## Encrypted Basic Card Payment Method
 
-## When to use Basic Card
+Payment gateways (or other parties calling Payment Request API) would use PKI to enable payment apps (including, potentially, user agents) to encrypt Basic Card Payment data so that only the receiving gateway can decrypt it.
 
-* When a tokenization scheme (such as network tokenization) results in data that looks just like Basic Card data (e.g., dynamic CVV or dynamic expiry, format of the token = format of a card number), should a payment app that provides this sort of data label it Basic Card? Or is there a need for an additional signal to the merchant or their PSP?
+Questions:
+* Encrypt PAN alone or the entire Basic Card data in the PR API response?
 
-## Gateway tokens
+## Tokenized Card Payment Method
 
-Value proposition of gateway tokens.
-* In scope: make it easier to get a token
-* Out of scope (initially): (1) reusable tokens across gateways (2) merchant to gateway back end communication protocol.
-* What are common needs across different gateway token providers?
-* What metadata is required in response data to enable party that receives token to route it or use it?
+Network token interoperability suggests that there will be a benefit to eliminating the integration
+cost of merchants (or their gateways) receiving tokens from a diverse ecosystem of payment apps.
+The Tokenized Card Payment Method specification is designed to make it easier for network tokens
+to circulate on the Web.
 
 # FAQ
 
 ## Does this work mean merchants will not need business relationships with PSPs?
 
-No, we expect merchants will still have business relationships with PSPs and need to manage backend integration. This task force seeks to make it easier for merchants and PSPs to work together by reducing the friction of communicating tokens on the Web.
+No, we expect merchants will still have business relationships with PSPs and need to manage back end integration. This task force seeks to make it easier for merchants and PSPs to work together by reducing the friction of communicating tokens on the Web.
 
 ## What is the relationship to EMVCo standards?
 
