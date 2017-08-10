@@ -49,7 +49,7 @@ _NOTE: THIS DOES NOT YET REPRESENT TASK FORCE CONSENSUS._
 
 ## Encrypted Basic Card Payment Method
 
-Payment gateways (or other parties calling Payment Request API) would use PKI to enable payment apps (including, potentially, user agents) to encrypt Basic Card Payment data so that only the receiving gateway can decrypt it.
+Payment gateways (or other parties calling Payment Request API) would use PKI to enable payment apps (including, ideally, user agents) to encrypt Basic Card Payment data so that only the receiving gateway can decrypt it.
 
 Questions:
 * Are there gateways interested in consuming these encrypted blobs?
