@@ -54,7 +54,7 @@ Payment gateways (or other parties calling Payment Request API) would use PKI to
 Questions:
 * Are there gateways interested in consuming these encrypted blobs?
 * Encrypt PAN alone or the entire Basic Card data in the PR API response?
-* Perhaps Encryption should not be a payment method at all, but a feature of arbitrary payment methods.
+* Although it makes sense to start with an encryption feature for one payment method specification, we should monitor this pattern for potential elevation to a PR API feature (in v2).
 
 ## Tokenized Card Payment Method
 
