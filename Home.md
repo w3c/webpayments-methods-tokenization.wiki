@@ -47,7 +47,7 @@ Note that the **end user experience** is not expected to change materially when 
 
 _NOTE: THIS DOES NOT YET REPRESENT TASK FORCE CONSENSUS._
 
-## Encrypted Basic Card Payment Method
+## Encrypted Card Payment Method
 
 Payment gateways (or other parties calling Payment Request API) would use PKI to enable payment apps (including, ideally, user agents) to encrypt Basic Card Payment data so that only the receiving gateway can decrypt it.
 
