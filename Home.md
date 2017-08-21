@@ -49,11 +49,14 @@ _NOTE: THIS DOES NOT YET REPRESENT TASK FORCE CONSENSUS._
 
 ## Encrypted Card Payment Method
 
-Payment gateways (or other parties calling Payment Request API) would use PKI to enable payment apps (including, ideally, user agents) to encrypt Basic Card Payment data so that only the receiving gateway can decrypt it.
+Payment gateways (or other parties calling Payment Request API) would use PKI to enable payment apps (including, ideally, user agents) to encrypt Basic Card Payment data so that only the receiving gateway can decrypt it. This has the potential to lower assessment costs for merchants seeking to reduce their PCI DSS exposure.
 
 Questions:
 * Are there gateways interested in consuming these encrypted blobs?
 * Encrypt PAN alone or the entire Basic Card data in the PR API response?
+* In theory a merchant could refer to multiple gateways, but, for simplicity, should we focus on one initially?
+* Should merchant pass a gateway key or a reference to such a key (to be fetched by the payment app that does
+the encryption)? We can leverage existing certificate mechanisms to increase security.
 * Although it makes sense to start with an encryption feature for one payment method specification, we should monitor this pattern for potential elevation to a PR API feature (in v2).
 
 ## Tokenized Card Payment Method
