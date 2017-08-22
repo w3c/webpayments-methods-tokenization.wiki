@@ -1,4 +1,4 @@
-_Status: This is a draft document that does not yet represent the consensus of any group._
+_Status: This is a draft document that does not yet represent the consensus of any group. At this time, the Tokenization Task Force does not anticipate creating a gateway tokenization specification, but discussions reflected in this document are expected to inform discussion about network tokens._
 
 # Tokenization using Token Providers
 
