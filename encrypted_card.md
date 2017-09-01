@@ -15,7 +15,7 @@ Similarities:
 
 Differences:
 - The PAN is encrypted following an exchange with a tokenization provider
-- The returned value from the `PaymentRequest` API does not contain the PAN, but contains an opaque blob (the blob could be a token representing the encrypted data, or the encrypted card data itself)
+- The returned value from the `PaymentRequest` API does not contain the PAN, but contains an opaque blob
 - The returned blob can only be used to process the transaction with the tokenization provider that created it
 -  Additional constraints may be put by the tokenization provider on the blob (could be a nonce, time bounded, or permanent)
 
@@ -76,4 +76,16 @@ The (asymmetric) encryption can occur in one of two ways:
 
 There's an inherent advantage to using 1. because if there has already been a cipher exchange, the public key is potentially in the Browser's cache, and the result of the TLS handshaking will have selected a cipher suite for the key exchange. The same cipher suite can be used to encrypt the card data.
 
-In the case of the [Web App Manifest](https://w3c.github.io/manifest/), 
+The card data is then encrypted and represented as a base64-encoded string.
+
+## PaymentRequest Response
+
+This data is returned as part of the `PaymentResponse` as follows:
+
+```webidl
+dictionary EncryptedCardResponse {
+             DOMString       cardholderName; // data from BasicCardResponse
+    optional DOMString       issuerIdentificationNumber; // First six to eight digits of card number
+    required DOMString       encryptedCardData; // base64-encoded string
+};
+```
