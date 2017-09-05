@@ -61,7 +61,7 @@ var payment = new PaymentRequest(
 The exact same data contained in the [`BasicCardResponse`](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse-dictionary) dictionary, is encrypted.
 
 ```webidl
-dictionary EncryptedCardVaultRequest {
+dictionary EncryptedCardData {
     required DOMString       cardNumber;
              DOMString       cardholderName;
              DOMString       cardSecurityCode;
@@ -121,8 +121,9 @@ This data will be fed directly in `SubtleCrypto's` [`importKey`](https://www.w3.
 
 Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above, in the web app manifest.
 
-## Tokenization
+## Tokenization Use-Case
 
+This use-case is added to support the current scheme employed by Braintree.
 Tokenization can be enabled by setting a `true` value to the `tokenized` option, as defined above.
 
 The javascript would look as follows:
@@ -148,9 +149,37 @@ var payment = new PaymentRequest(
 ```
 
 This will add a roundtrip from the `Payment Method` to the vault provider.
-The vault provider will return an opaque payload to the `Payment Method`, which is then passed on to the merchant.
+
+The data passed to the vault provider looks as follows:
+
+```webidl
+dictionary EncryptedCardVaultTokenizationRequest {
+  EncryptedCardData cardData;
+}
+```
+
+The response will be:
+
+```webidl
+dictionary EncryptedCardVaultTokenizationRequest {
+           DOMString encryptedCardData;
+  optional DOMString expiry;
+}
+```
+
+The vault provider returns an opaque payload in `encryptedCardData`, which is then passed on to the merchant.
 
 Additionally, this payload may have a new parameter: `expiry`, which can be one of:
 * `nil`
 * `"once"`
 * ISO8061-formatted datetime string
+
+The response to the `Payment Request` is unchanged:
+
+```webidl
+dictionary EncryptedCardResponse {
+             DOMString       cardholderName; // data from BasicCardResponse
+    optional DOMString       suffix; // Last four digits of card number
+    required DOMString       encryptedCardData; // base64-encoded string
+};
+```
