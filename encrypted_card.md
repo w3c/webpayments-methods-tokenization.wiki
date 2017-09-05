@@ -86,7 +86,7 @@ dictionary EncryptedCardResponse {
 
 ## Discussion: Encryption
 
-The encryption can occur in one of two ways:
+The encryption can occur in one of these ways:
 1. through the public key in the TLS certificate of the vault provider if a manifest is not found or the parameter is not found in the manifest
 2. through a [Web App Manifest](https://w3c.github.io/manifest/) parameter on the vault provider's origin, specifying a public key and list of ciphers as defined by [WebCrypto](https://www.w3.org/TR/WebCryptoAPI/)
 3. through a public key provided as part of the `PaymentMethodData` dictionary
