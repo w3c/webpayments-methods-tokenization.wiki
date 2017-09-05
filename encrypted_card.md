@@ -14,10 +14,10 @@ Similarities:
 - Payment Request invocation is similar
 
 Differences:
-- The PAN is encrypted following an exchange with a tokenization provider
+- The PAN is encrypted following an exchange with a vault provider
 - The returned value from the `PaymentRequest` API does not contain the PAN, but contains an opaque blob
-- The returned blob can only be used to process the transaction with the tokenization provider that created it
--  Additional constraints may be put by the tokenization provider on the blob (could be a nonce, time bounded, or permanent)
+- The returned blob can only be used to process the transaction with the vault provider that created it
+-  Additional constraints may be put by the vault provider on the blob (could be a nonce, time bounded, or permanent)
 
 ![image](https://user-images.githubusercontent.com/9365/29958398-7e063784-8ea7-11e7-98d6-45e1f1814af1.png)
 
