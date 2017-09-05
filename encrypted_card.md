@@ -83,7 +83,7 @@ dictionary EncryptedCardResponse {
 };
 ```
 
-## Encryption
+## Discussion: Encryption
 
 The encryption can occur in one of two ways:
 1. through the public key in the TLS certificate of the vault provider if a manifest is not found or the parameter is not found in the manifest
@@ -103,7 +103,7 @@ That said, re-using the public key, where TLS expressly chooses not to for Forwa
 A web manifest file can be provided with additional parameters specifying cryptographic parameters.
 Here's a quick example:
 
-```json
+```js
 {
   encryptedCardKey: {
     format,
