@@ -14,16 +14,16 @@ Similarities:
 - Payment Request invocation is similar
 
 Differences:
-- The PAN is encrypted following an exchange with a vault provider
+- The PAN is encrypted following an exchange with a key provider
 - The returned value from the `PaymentRequest` API does not contain the PAN, but contains an opaque blob
-- The returned blob can only be used to process the transaction with the vault provider that created it
--  Additional constraints may be put by the vault provider on the blob (could be a nonce, time bounded, or permanent)
+- The returned blob can only be used to process the transaction with the key provider that created it
+-  Additional constraints may be put by the key provider on the blob (could be a nonce, time bounded, or permanent)
 
 ![image](https://user-images.githubusercontent.com/9365/29958398-7e063784-8ea7-11e7-98d6-45e1f1814af1.png)
 
 ## PaymentMethodData Specification
 
-The payment handler can be specified using the same syntax as `BasicCard` with a notable difference: a vault provider will be specified.
+The payment handler can be specified using the same syntax as `BasicCard` with a notable difference: a key provider will be specified.
 
 This parameter will be provided in addition to those specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
 
@@ -31,7 +31,7 @@ This parameter will be provided in addition to those specified in [`basic-card`]
 dictionary EncryptedCardRequest {
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
-    required DOMString                 vaultProviderURL;
+    required DOMString                 keyProviderURL;
     optional boolean                   tokenized; // option to tokenize card
 };
 ```
@@ -45,7 +45,7 @@ var supportedInstruments = [
     data: {
       supportedNetworks: ['amex', 'discover', 'mastercard', 'visa'],
       supportedTypes: ['credit', 'debit'],
-      vaultProviderURL: 'https://www.bobpay.com/encrypted-cards'
+      keyProviderURL: 'https://www.bobpay.com/encrypted-cards'
     }
   },
   ...,
@@ -87,8 +87,8 @@ dictionary EncryptedCardResponse {
 ## Discussion: Encryption
 
 The encryption can occur in one of these ways:
-1. through the public key in the TLS certificate of the vault provider if a manifest is not found or the parameter is not found in the manifest
-2. through a [Web App Manifest](https://w3c.github.io/manifest/) parameter on the vault provider's origin, specifying a public key and list of ciphers as defined by [WebCrypto](https://www.w3.org/TR/WebCryptoAPI/)
+1. through the public key in the TLS certificate of the key provider if a manifest is not found or the parameter is not found in the manifest
+2. through a [Web App Manifest](https://w3c.github.io/manifest/) parameter on the key provider's origin, specifying a public key and list of ciphers as defined by [WebCrypto](https://www.w3.org/TR/WebCryptoAPI/)
 3. through a public key provided as part of the `PaymentMethodData` dictionary
 
 ### 1. Public Key Cryptography using TLS certificate
@@ -140,7 +140,7 @@ var supportedInstruments = [
     data: {
       supportedNetworks: ['amex', 'discover', 'mastercard', 'visa'],
       supportedTypes: ['credit', 'debit'],
-      vaultProviderURL: 'https://www.bobpay.com/encrypted-cards',
+      keyProviderURL: 'https://www.bobpay.com/encrypted-cards',
       tokenized: true
     }
   },
@@ -153,14 +153,14 @@ var payment = new PaymentRequest(
 );
 ```
 
-This will add a roundtrip from the `Payment Method` to the vault provider.
+This will add a roundtrip from the `Payment Method` to the key provider.
 
 ![image](https://user-images.githubusercontent.com/9365/30048908-43700d1a-91cd-11e7-9d16-15ee5dce0811.png)
 
-The data passed to the vault provider looks as follows:
+The data passed to the key provider looks as follows:
 
 ```webidl
-dictionary EncryptedCardVaultTokenizationRequest {
+dictionary EncryptedCardKeyTokenizationRequest {
   EncryptedCardData cardData;
 }
 ```
@@ -168,13 +168,13 @@ dictionary EncryptedCardVaultTokenizationRequest {
 The response will be:
 
 ```webidl
-dictionary EncryptedCardVaultTokenizationRequest {
+dictionary EncryptedCardKeyTokenizationRequest {
            DOMString encryptedCardData;
   optional DOMString expiry;
 }
 ```
 
-The vault provider returns an opaque payload in `encryptedCardData`, which is then passed on to the merchant.
+The key provider returns an opaque payload in `encryptedCardData`, which is then passed on to the merchant.
 
 Additionally, this payload may have a new parameter: `expiry`, which can be one of:
 * `nil`
