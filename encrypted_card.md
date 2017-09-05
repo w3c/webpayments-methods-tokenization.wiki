@@ -150,6 +150,8 @@ var payment = new PaymentRequest(
 
 This will add a roundtrip from the `Payment Method` to the vault provider.
 
+![image](https://user-images.githubusercontent.com/9365/30048908-43700d1a-91cd-11e7-9d16-15ee5dce0811.png)
+
 The data passed to the vault provider looks as follows:
 
 ```webidl
