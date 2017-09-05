@@ -82,6 +82,7 @@ dictionary EncryptedCardResponse {
     required DOMString       encryptedCardData; // base64-encoded string
 };
 ```
+----
 
 ## Discussion: Encryption
 
@@ -120,6 +121,8 @@ This data will be fed directly in `SubtleCrypto's` [`importKey`](https://www.w3.
 ### 3. Encryption options specified in PaymentMethodData
 
 Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above, in the web app manifest.
+
+----
 
 ## Tokenization Use-Case
 
