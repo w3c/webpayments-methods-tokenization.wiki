@@ -60,7 +60,7 @@ var payment = new PaymentRequest(
 The exact same data contained in the [`BasicCardResponse`](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse-dictionary) dictionary, is encrypted.
 
 ```webidl
-dictionary EncryptedCardResponse {
+dictionary EncryptedCardVaultRequest {
     required DOMString       cardNumber;
              DOMString       cardholderName;
              DOMString       cardSecurityCode;
