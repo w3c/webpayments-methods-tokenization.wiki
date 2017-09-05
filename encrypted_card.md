@@ -122,6 +122,8 @@ This data will be fed directly in `SubtleCrypto's` [`importKey`](https://www.w3.
 
 Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above, in the web app manifest.
 
+### 4. Cipher exchange using metadata in key request API call
+
 ----
 
 ## Tokenization Use-Case
