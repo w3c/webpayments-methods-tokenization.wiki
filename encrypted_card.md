@@ -31,7 +31,8 @@ This parameter will be provided in addition to those specified in [`basic-card`]
 dictionary EncryptedCardRequest {
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
-    required DOMString                 encryptionProviderURL;
+    required DOMString                 vaultProviderURL;
+    optional boolean                   tokenized; // option to tokenize card
 };
 ```
 
@@ -44,7 +45,7 @@ var supportedInstruments = [
     data: {
       supportedNetworks: ['amex', 'discover', 'mastercard', 'visa'],
       supportedTypes: ['credit', 'debit'],
-      encryptionProviderURL: 'https://www.bobpay.com/encrypted-cards'
+      vaultProviderURL: 'https://www.bobpay.com/encrypted-cards'
     }
   },
   ...,
@@ -70,14 +71,6 @@ dictionary EncryptedCardVaultRequest {
 };
 ```
 
-The (asymmetric) encryption can occur in one of two ways:
-1. through the origin's SSL public key if a manifest is not found or the parameter is not found in the manifest
-2. through a [Web App Manifest](https://w3c.github.io/manifest/) parameter, specifying a public key and list of ciphers
-
-There's an inherent advantage to using 1. because if there has already been a cipher exchange, the public key is potentially in the Browser's cache, and the result of the TLS handshaking will have selected a cipher suite for the key exchange. The same cipher suite can be used to encrypt the card data.
-
-The card data is then encrypted and represented as a base64-encoded string.
-
 ## PaymentRequest Response
 
 This data is returned as part of the `PaymentResponse` as follows:
@@ -89,3 +82,75 @@ dictionary EncryptedCardResponse {
     required DOMString       encryptedCardData; // base64-encoded string
 };
 ```
+
+## Encryption
+
+The encryption can occur in one of two ways:
+1. through the public key in the TLS certificate of the vault provider if a manifest is not found or the parameter is not found in the manifest
+2. through a [Web App Manifest](https://w3c.github.io/manifest/) parameter on the vault provider's origin, specifying a public key and list of ciphers as defined by [WebCrypto](https://www.w3.org/TR/WebCryptoAPI/)
+3. through a public key provided as part of the `PaymentMethodData` dictionary
+
+### 1. Public Key Cryptography using TLS certificate
+
+There's an inherent advantage to re-use the public key in the TLS certificate. This is because a lot can be cached/short circuited.
+
+If there has already been a cipher exchange, the public key is potentially in the Browser's cache, and the result of the TLS handshaking will have selected a cipher suite for the key exchange step in TLS. The same cipher suite can be used to encrypt the card data.
+
+That said, re-using the public key, where TLS expressly chooses not to for Forward Secrecy for transport makes this method less ideal for that reason.
+
+### 2. Encryption using Manifest
+
+A web manifest file can be provided with additional parameters specifying cryptographic parameters.
+Here's a quick example:
+
+```json
+{
+  encryptedCardKey: {
+    format,
+    keyData,
+    algo,
+    extractable,
+    usages
+  }
+}
+```
+
+This data will be fed directly in `SubtleCrypto's` [`importKey`](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey) function.
+
+### 3. Encryption options specified in PaymentMethodData
+
+Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above, in the web app manifest.
+
+## Tokenization
+
+Tokenization can be enabled by setting a `true` value to the `tokenized` option, as defined above.
+
+The javascript would look as follows:
+
+```javascript
+var supportedInstruments = [
+  {
+    supportedMethods: ['encrypted-card']
+    data: {
+      supportedNetworks: ['amex', 'discover', 'mastercard', 'visa'],
+      supportedTypes: ['credit', 'debit'],
+      vaultProviderURL: 'https://www.bobpay.com/encrypted-cards',
+      tokenized: true
+    }
+  },
+  ...,
+];
+var payment = new PaymentRequest(
+  supportedInstruments,
+  details,
+  options
+);
+```
+
+This will add a roundtrip from the `Payment Method` to the vault provider.
+The vault provider will return an opaque payload to the `Payment Method`, which is then passed on to the merchant.
+
+Additionally, this payload may have a new parameter: `expiry`, which can be one of:
+* `nil`
+* `"once"`
+* ISO8061-formatted datetime string
