@@ -85,7 +85,7 @@ This data is returned as part of the `PaymentResponse` as follows:
 ```webidl
 dictionary EncryptedCardResponse {
              DOMString       cardholderName; // data from BasicCardResponse
-    optional DOMString       issuerIdentificationNumber; // First six to eight digits of card number
+    optional DOMString       suffix; // Last four digits of card number
     required DOMString       encryptedCardData; // base64-encoded string
 };
 ```
