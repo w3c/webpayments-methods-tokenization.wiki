@@ -32,7 +32,6 @@ dictionary EncryptedCardRequest {
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
     required DOMString                 keyProviderURL;
-    optional boolean                   tokenized; // option to tokenize card
 };
 ```
 
@@ -122,14 +121,34 @@ This data will be fed directly in `SubtleCrypto's` [`importKey`](https://www.w3.
 
 Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above, in the web app manifest.
 
+```webidl
+dictionary EncryptedCardRequest {
+             sequence<DOMString>       supportedNetworks; // Defined in Basic Card
+             sequence<CardType>        supportedTypes; // Defined in Basic Card
+    required DOMString                 publicKey;
+    required DOMString                 cypher; // one of the options in Web Crypto
+```
+
 ### 4. Cipher exchange using metadata in key request API call
 
+When making a `POST` request to the `keyProviderURL`, the response will be a cypher as defined in Web Crypto.
 ----
 
 ## Tokenization Extension Use-Case
 
 This use-case is added to support the current scheme employed by Braintree.
 Tokenization can be enabled by setting a `true` value to the `tokenized` option, as defined above.
+
+The PaymentMethodData would look as follows:
+
+```webidl
+dictionary EncryptedCardRequest {
+             sequence<DOMString>       supportedNetworks; // Defined in Basic Card
+             sequence<CardType>        supportedTypes; // Defined in Basic Card
+    required DOMString                 keyProviderURL;
+    optional boolean                   tokenized; // option to tokenize card
+};
+```
 
 The javascript would look as follows:
 
