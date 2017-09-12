@@ -115,18 +115,21 @@ Here's a quick example:
 }
 ```
 
-This data will be fed directly in `SubtleCrypto's` [`importKey`](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey) function.
+This data will be fed directly in `SubtleCrypto's` [`importKey IDL`](https://www.w3.org/TR/WebCryptoAPI/#subtlecrypto-interface) [function](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey).
 
 ### 3. Encryption options specified in PaymentMethodData
 
-Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above, in the web app manifest.
+Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above in the web app manifest, as defined by [`importKey IDL`](https://www.w3.org/TR/WebCryptoAPI/#subtlecrypto-interface).
 
 ```webidl
 dictionary EncryptedCardRequest {
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
-    required DOMString                 publicKey;
-    required DOMString                 cypher; // one of the options in Web Crypto
+             KeyFormat format;
+             (BufferSource or JsonWebKey) keyData;
+             AlgorithmIdentifier algorithm;
+             boolean extractable;
+             sequence<KeyUsage> keyUsages;
 ```
 
 ### 4. Cipher exchange using metadata in key request API call
