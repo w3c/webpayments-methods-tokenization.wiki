@@ -19,7 +19,7 @@ Differences:
 - The returned blob can only be used to process the transaction with the key provider that created it
 -  Additional constraints may be put by the key provider on the blob (could be a nonce, time bounded, or permanent)
 
-![image](https://user-images.githubusercontent.com/9365/29958398-7e063784-8ea7-11e7-98d6-45e1f1814af1.png)
+![image](https://user-images.githubusercontent.com/9365/30331535-f15110d6-978c-11e7-8ed0-a5aaa28547d6.png)
 
 ## PaymentMethodData Specification
 
@@ -126,7 +126,7 @@ Alternatively, encryption configuration can be specified in `PaymentMethodData`.
 
 ----
 
-## Tokenization Use-Case
+## Tokenization Extension Use-Case
 
 This use-case is added to support the current scheme employed by Braintree.
 Tokenization can be enabled by setting a `true` value to the `tokenized` option, as defined above.
@@ -155,7 +155,7 @@ var payment = new PaymentRequest(
 
 This will add a roundtrip from the `Payment Method` to the key provider.
 
-![image](https://user-images.githubusercontent.com/9365/30048908-43700d1a-91cd-11e7-9d16-15ee5dce0811.png)
+![image](https://user-images.githubusercontent.com/9365/30331592-215f8a8c-978d-11e7-82a6-880c69ecd28e.png)
 
 The data passed to the key provider looks as follows:
 
