@@ -130,6 +130,7 @@ dictionary EncryptedCardRequest {
              AlgorithmIdentifier algorithm;
              boolean extractable;
              sequence<KeyUsage> keyUsages;
+}
 ```
 
 ### 4. Cipher exchange using metadata in key request API call
