@@ -141,7 +141,7 @@ When making a `POST` request to the `keyProviderURL`, the response will be a cyp
 
 ## Tokenization Extension Use-Case
 
-*Note*: This section is an example of how the encrypted card proposal could be extended to support a more traditional tokenization flow. As such, it is a proposal that should be evaluated separately from the encrypted card proposal.
+**Note**: This section is an example of how the encrypted card proposal could be extended to support a more traditional tokenization flow. As such, it is a proposal that should be evaluated separately from the encrypted card proposal.
 
 This use-case is added to support the current scheme employed by Braintree.
 Tokenization can be enabled by setting a `true` value to the `tokenized` option, as defined above.
