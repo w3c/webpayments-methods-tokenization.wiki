@@ -136,6 +136,7 @@ dictionary EncryptedCardRequest {
 ### 4. Cipher exchange using metadata in key request API call
 
 When making a `POST` request to the `keyProviderURL`, the response will be a cypher as defined in Web Crypto.
+
 ----
 
 ## Tokenization Extension Use-Case
