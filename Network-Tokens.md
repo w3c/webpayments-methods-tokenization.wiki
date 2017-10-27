@@ -1,10 +1,10 @@
-# Introduction to Network Tokens
+## Introduction to Network Tokens
 
 Networks like MC, VISA etc. tokenize the credit card and debit cards. The intention is to make sure that user's credit card does not go into merchants environment. Merchants or PSP (Payment Service Provider) could use the tokens to process the payment along with some cryptographically generated data called as cryptogram which increases security. The other advantage is merchant or PSP does not need to be PCI compliant for processing tokens. 
 
 
 
-Subsequent card usage of Network Token
+## Subsequent card usage of Network Token
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
 # Add card
