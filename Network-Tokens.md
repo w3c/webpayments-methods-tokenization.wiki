@@ -6,6 +6,14 @@ Please refer this link for more details - https://www.emvco.com/emv-technologies
 
 ## Ecosystem
 
+### Merchant
+
+### Mediator
+
+### Payment App Provider
+
+### Acquirer
+
 
 
 ## Subsequent card usage of Network Token
