@@ -4,7 +4,7 @@ Networks like MC, VISA etc. tokenize the credit card and debit cards. The intent
 
 Please refer this link for more details - https://www.emvco.com/emv-technologies/payment-tokenisation/ 
 
-## Ecosystem - Parties involved
+## Ecosystem - Participants
 
 ### Merchant
 
