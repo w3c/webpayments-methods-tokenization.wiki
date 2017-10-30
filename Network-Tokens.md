@@ -30,39 +30,9 @@ Acquirer or PSP processes the payment using the payment instrument shared by the
 ## Subsequent card usage of Network Token
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
-# Add card - Request and Response
-
-```webidl
-dictionary CardData {
-    required DOMString       cardNumber;
-             DOMString       cardholderName;
-             DOMString       cardSecurityCode;
-             DOMString       expiryMonth;
-             DOMString       expiryYear;
-             PaymentAddress? billingAddress;
-};
-
-dictionary TokenizationRequest {
-    required DOMString                      merchantId;
-    optional TokenProviderEnvironment       environment;
-    required DOMString                       cardData;
-    optional Boolean                        oneTimeUse;
-    optional DOMString                      tokenType;
-
-};
 
 
-dictionary TokenProviderResponse {
-             DOMString       cardToken; // renamed to just paymentToken
-             Boolean         oneTimeUse; // this flag will come always true
-  optional   DOMString       tokenExpiryDate; // new
-  optional   DOMString       cryptogram; // new
-  optional   DOMString       lastFourOfFPAN; // new
-  optional   DOMString       trid;  // new
-};
-```
-
-# Subsequent checkout
+# Checkout with Payment Application that contains payment instrument
 
 ```webidl
   //new
@@ -123,4 +93,36 @@ var supportedInstruments = [
   },
   ...,
 ];
+```
+
+# Add card - Request and Response
+
+```webidl
+dictionary CardData {
+    required DOMString       cardNumber;
+             DOMString       cardholderName;
+             DOMString       cardSecurityCode;
+             DOMString       expiryMonth;
+             DOMString       expiryYear;
+             PaymentAddress? billingAddress;
+};
+
+dictionary TokenizationRequest {
+    required DOMString                      merchantId;
+    optional TokenProviderEnvironment       environment;
+    required DOMString                       cardData;
+    optional Boolean                        oneTimeUse;
+    optional DOMString                      tokenType;
+
+};
+
+
+dictionary TokenProviderResponse {
+             DOMString       cardToken; // renamed to just paymentToken
+             Boolean         oneTimeUse; // this flag will come always true
+  optional   DOMString       tokenExpiryDate; // new
+  optional   DOMString       cryptogram; // new
+  optional   DOMString       lastFourOfFPAN; // new
+  optional   DOMString       trid;  // new
+};
 ```
