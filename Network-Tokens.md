@@ -4,6 +4,9 @@ Networks like MC, VISA etc. tokenize the credit card and debit cards. The intent
 
 Please refer this link for more details - https://www.emvco.com/emv-technologies/payment-tokenisation/ 
 
+## Ecosystem
+
+
 
 ## Subsequent card usage of Network Token
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
