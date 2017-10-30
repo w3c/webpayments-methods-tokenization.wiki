@@ -36,7 +36,7 @@ Acquirer or PSP processes the payment using the payment instrument shared by the
 dictionary TokenizationRequest {
     required DOMString                      merchantId;
     optional TokenProviderEnvironment       environment;
-    equired DOMString                       cardData;
+    required DOMString                       cardData;
     optional Boolean                        oneTimeUse;
     optional DOMString                      tokenType;
 
