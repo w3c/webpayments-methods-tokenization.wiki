@@ -4,17 +4,28 @@ Networks like MC, VISA etc. tokenize the credit card and debit cards. The intent
 
 Please refer this link for more details - https://www.emvco.com/emv-technologies/payment-tokenisation/ 
 
-## Ecosystem
+## Ecosystem - Parties involved
 
 ### Merchant
 
+Merchant offers shopping experience to the customer. Merchant invokes the payment request to the mediator after checking eligibility of the browser. E.g. Walmart 
+
 ### Mediator
 
-### Payment App Provider
-
-### Acquirer
+Mediator is where merchant's application is running and receives the payment request. This is browser like Chrome. Mediator on receiving checks which supported payment application are there for given payment method. Then invokes the payment application.  
 
 
+### Payment Application
+
+Payment Application is store value of payment instrument and is responsible for the authentication of the user. It is mobile application installed on the mobile device. On receiving payment request from mediator, Payment application authenticates user and sends payment request response to mediator. This can be bank or wallet. For E.g.  CapitalOne, MasterPass
+
+### Payment Application Provider
+
+Payment Application Provider is provider for the payment application. It hosts the backend for the payment application which is optional for some payment application. 
+
+### Acquirer or PSP
+
+Acquirer or PSP processes the payment using the payment instrument shared by the payment application provider. 
 
 ## Subsequent card usage of Network Token
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
