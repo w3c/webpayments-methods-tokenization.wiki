@@ -27,12 +27,12 @@ Payment Application Provider is provider for the payment application. It hosts t
 
 Acquirer or PSP processes the payment using the payment instrument shared by the payment application provider. 
 
-## Subsequent card usage of Network Token
+## Checkout with Payment Application that contains payment instrument
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
 
 
-# Checkout with Payment Application that contains payment instrument
+## Request and Response
 
 ```webidl
   //new
