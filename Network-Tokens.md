@@ -2,6 +2,7 @@
 
 Networks like MC, VISA etc. tokenize the credit card and debit cards. The intention is to make sure that user's credit card does not go into merchants environment. Merchants or PSP (Payment Service Provider) could use the tokens to process the payment along with some cryptographically generated data called as cryptogram which increases security. The other advantage is merchant or PSP does not need to be PCI compliant for processing tokens. 
 
+Please refer this link for more details - https://www.emvco.com/emv-technologies/payment-tokenisation/ 
 
 
 ## Subsequent card usage of Network Token
