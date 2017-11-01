@@ -95,34 +95,3 @@ var supportedInstruments = [
 ];
 ```
 
-# Add card - Request and Response
-
-```webidl
-dictionary CardData {
-    required DOMString       cardNumber;
-             DOMString       cardholderName;
-             DOMString       cardSecurityCode;
-             DOMString       expiryMonth;
-             DOMString       expiryYear;
-             PaymentAddress? billingAddress;
-};
-
-dictionary TokenizationRequest {
-    required DOMString                      merchantId;
-    optional TokenProviderEnvironment       environment;
-    required DOMString                       cardData;
-    optional Boolean                        oneTimeUse;
-    optional DOMString                      tokenType;
-
-};
-
-
-dictionary TokenProviderResponse {
-             DOMString       cardToken; // renamed to just paymentToken
-             Boolean         oneTimeUse; // this flag will come always true
-  optional   DOMString       tokenExpiryDate; // new
-  optional   DOMString       cryptogram; // new
-  optional   DOMString       lastFourOfFPAN; // new
-  optional   DOMString       trid;  // new
-};
-```
