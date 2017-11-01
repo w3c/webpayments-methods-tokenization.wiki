@@ -1,6 +1,6 @@
 ## Introduction to Network Tokens
 
-Networks like Mastercard, VISA etc. tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that card numbers are not exposed to potentially insecure merchant systems environments. Merchants or PSPs (Payment Service Provider) may use tokens to process a payment along with some cryptographically generated data called as cryptogram which increases security. The other advantage is merchant or PSP does not need to be PCI compliant for processing tokens. 
+Networks like Mastercard, VISA etc. tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that card numbers are not exposed to potentially insecure merchant systems environments. Merchants or PSPs (Payment Service Provider) may use tokens to process a payment along with some cryptographically generated data called as cryptogram which increases security. Merchant or PSPs supporting network tokenization may not necessarily need to be PCI compliant in order to process payments using tokens. 
 
 Please refer this link for more details - https://www.emvco.com/emv-technologies/payment-tokenisation/ 
 
@@ -30,6 +30,8 @@ Acquirer or PSP processes the payment using the payment instrument shared by the
 ## Checkout with Payment Application that contains payment instrument
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
+||Name || Description||
+| supportedNetworks | E.g. Mastercard,Visa|
 
 
 ## Request and Response
@@ -60,10 +62,10 @@ Acquirer or PSP processes the payment using the payment instrument shared by the
              sequence<CardType>        supportedTypes;
              DOMString                 amount; // new in minor currency
              DOMString                 currency; // new ?? format
-    required DOMString                 merchantPublicKey; // This will be used for encryption of network token
+    required DOMString                 publicKeyProviderURL; // This will be used for encryption of payment credential
 };
 
-  dictionary NetworkTokenizedCardResponse {
+  dictionary PaymentTokenCardResponse {
              DOMString       cardholderName;
     required DOMString       cardToken; // renamed - This is DPAN
     required DOMString       tokenProviderURL; // new
