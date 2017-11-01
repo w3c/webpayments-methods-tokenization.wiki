@@ -36,6 +36,11 @@ Acquirer or PSP processes the payment using the payment instrument shared by the
 |-------------------| -------------------|---------------------|
 | supportedNetworks | Network of the card| Yes                 |
 | supportedTypes    | Type of Card E.g. credit | Yes           |
+| amount | Amount in minor currency | Yes |
+| currency | Currency of Amount. Format ISO 4217| Yes |
+| publicKeyProviderURL | URL to fetch Certificate signed by CA.
+                         Used in encryption of response. | Yes
+
 
 ## Request and Response
 
