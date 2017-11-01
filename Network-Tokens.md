@@ -30,8 +30,9 @@ Acquirer or PSP processes the payment using the payment instrument shared by the
 ## Checkout with Payment Application that contains payment instrument
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
-||Name || Description||
-| supportedNetworks | E.g. Mastercard,Visa|
+| Name              | Description     |
+|-------------------| ----------------|
+| supportedNetworks | E.g. master,visa|
 
 
 ## Request and Response
