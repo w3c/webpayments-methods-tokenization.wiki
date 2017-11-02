@@ -6,26 +6,26 @@ For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/
 
 ### Merchant
 
-Merchant offers shopping experience to the customer using Payment Request API to streamline checkout.
+The merchant offers a shopping experience to the customer using Payment Request API to streamline checkout.
 
-### Mediator
+### Browser
 
-Mediator is where merchant's application is running and receives the payment request. This is browser like Chrome. Mediator on receiving checks which supported payment application are there for given payment method. Then invokes the payment application.  
+The Merchant application runs in the Browser (or other Mediator), which also implements Payment Request API. The Browser offers choice of matching Payment Apps to the user.
 
+### Payment App
 
-### Payment Application
+The Payment App stores the value of a payment instrument and is responsible for authentication of the user. A Payment App can take multiple forms, including browser-built-in, native mobile, and Web-based. On receiving payment request from mediator, the Payment App authenticates the user and sends a response to the browser.
 
-Payment Application is store value of payment instrument and is responsible for the authentication of the user. It is mobile application installed on the mobile device. On receiving payment request from mediator, Payment application authenticates user and sends payment request response to mediator. This can be bank or wallet. For E.g.  CapitalOne, MasterPass
+### Payment App Provider
 
-### Payment Application Provider
-
-Payment Application Provider is provider for the payment application. It hosts the backend for the payment application which is optional for some payment application. 
+The Payment App Provider
+Payment Application Provider provides the code available to the user and (optionally) hosts the backend.
 
 ### Acquirer or PSP
 
-Acquirer or PSP processes the payment using the payment instrument shared by the payment application provider. 
+Acquirer or PSP processes the payment using the payment instrument shared by the Payment App Provider 
 
-## Checkout with Payment Application that contains payment instrument
+## Checkout with Payment App that contains payment instrument
 ![subsequent card flow](https://github.com/w3c/webpayments-methods-tokenization/blob/gh-pages/diagrams/tokenization.png)
 
 ### Request Parameters
