@@ -1,5 +1,3 @@
-## Introduction to Network Tokens
-
 Networks like Mastercard, Visa etc. tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that card numbers are not exposed to potentially insecure merchant systems environments. Merchants or their Payment Service Providers (PSPs) may use tokens to process a payment along with some cryptographically generated data called as cryptogram, which increases security. Merchant or PSPs supporting network tokenization may not necessarily need to be PCI-compliant in order to process payments using tokens. 
 
 For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/)
