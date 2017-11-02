@@ -6,7 +6,7 @@ For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/
 
 ### Merchant
 
-Merchant offers shopping experience to the customer. Merchant invokes the payment request to the mediator after checking eligibility of the browser. E.g. Walmart 
+Merchant offers shopping experience to the customer using Payment Request API to streamline checkout.
 
 ### Mediator
 
