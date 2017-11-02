@@ -4,7 +4,7 @@ Networks like Mastercard, Visa etc. tokenization services for credit cards and d
 
 For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 
-## Ecosystem - Participants
+## Ecosystem Participants
 
 ### Merchant
 
