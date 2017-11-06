@@ -66,21 +66,23 @@ The response is expected to be as follows:
 dictionary PublicKey {
              KeyFormat                    format;
              (BufferSource or JsonWebKey) keyData;
+             AlgorithmIdentifier          algorithm;
 }
 ```
+
+In contrast to the Web Crypto API:
+* the `extractable` parameter is assumed to be `false`
+* the `usages` parameter is assumed to be `['encrypt']`
+
+This implies that if an algorithm is specified that doesn't support the `encrypt` usage, the payment method declaration will fail.
 
 ### Inline specification
 
 An alternative is to use public key cryptography. The merchant specifies the public key in the payment method specification and that data is used in the encryption process later on. As above, the data is specified similar to `basic-card`.
 
-The public key is specified using some concepts from the [WebCrypto API](https://www.w3.org/TR/WebCryptoAPI/), specifically, a subset of the `[importKey](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey)` argument specification.
+The public key is specified using same concepts from the [WebCrypto API](https://www.w3.org/TR/WebCryptoAPI/) as above.
 
 ```webidl
-dictionary PublicKey {
-             KeyFormat                    format;
-             (BufferSource or JsonWebKey) keyData;
-}
-
 dictionary EncryptedCardRequest {
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
