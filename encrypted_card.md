@@ -138,6 +138,24 @@ dictionary EncryptedCardResponse {
     required DOMString       encryptedCardData; // base64-encoded string
 };
 ```
+
+Sample Javascript response:
+```js
+{
+  "requestId": "e2b74536-919e-4098-bcda-f8c9957081a1",
+  "methodName": "encrypted-card",
+  "details": {
+    "cardholderName": "Kaiser Soze",
+    "suffix": "1111",
+    "encryptedCardData": "aEkQ+UKnKHKY8rhKriejMwQazMkE/6By4zjvJDcdgPrlGtE5xGBdIWJI31UqzZIrIMAyI3CpTnF6fJpuPfNW/A2Pc8Stk7FdHbtsJfzI5afJIAHbXEQF0kZ2ZYX7MfKYLudP12ipnbOtYXaOSqSl38uxaLcTx4kQHU2YbCLWlfY1Jh4grhU2ZLUT95NCV+gC5gJJ4ewuzIkUK4qQ+yOXeXNxTZKavWdx9hgOPXtLdOcbWyihzSzkmNcixDxwBSP7oeB8VMLvIy+iPLo7LsQUtrYEkoYC/Lp8knz6WZcDghramRd/IdidJjgMQbVT6ej4yud/+eSOmETgEbx517hC8npEquS37MNSuRMslxMlY5IiVeKi9rUp6WjdNqTEgkB0zpGb8ACebsJXP/Q5rGn+ReaJewGHoP1GWmhyLAKHFnPgWBncs9Ff6tQkC9QyDDqQV49GvpYs5e93/OqkAZSUSvqI16skDoglfLFboxcMGll1jggf3tR53X367y9B9o4E/xPG4k4z72vke1VgpJFOCSp3ev2F0QHcBXevov4n6v29DmA/pybDDc+9ci5HnFs3ZjV9ZoNknkuQmp/Dt+ylRYwg4RPGuTg2oK8Sbxg5ckspfoJ5OFoZxZLSh2py8kD1yZLrUt2WYCjfQMvc1EIfEJP/NAiHsmo4APVWeINN7sM="
+  },
+  "shippingAddress": null,
+  "shippingOption": null,
+  "payerName": null,
+  "payerEmail": null,
+  "payerPhone": null
+}
+```
 ----
 
 ## Discussion: Encryption
