@@ -57,7 +57,19 @@ var payment = new PaymentRequest(
 );
 ```
 
-### Inline specification using Public Key cryptography
+The public key is specified using some concepts from the [WebCrypto API](https://www.w3.org/TR/WebCryptoAPI/), specifically, a subset of the `[importKey](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey)` argument specification.
+
+The payment handler will issue a request to the key provider URL and expect a valid public key to be provided.
+The response is expected to be as follows:
+
+```webidl
+dictionary PublicKey {
+             KeyFormat                    format;
+             (BufferSource or JsonWebKey) keyData;
+}
+```
+
+### Inline specification
 
 An alternative is to use public key cryptography. The merchant specifies the public key in the payment method specification and that data is used in the encryption process later on. As above, the data is specified similar to `basic-card`.
 
