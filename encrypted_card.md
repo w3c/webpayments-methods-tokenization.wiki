@@ -141,11 +141,12 @@ dictionary EncryptedCardResponse {
 ## Discussion: Encryption
 
 The encryption can occur in one of these ways:
-1. through the public key in the TLS certificate of the key provider if a manifest is not found or the parameter is not found in the manifest
-2. through a [Web App Manifest](https://w3c.github.io/manifest/) parameter on the key provider's origin, specifying a public key and list of ciphers as defined by [WebCrypto](https://www.w3.org/TR/WebCryptoAPI/)
+1. ~~through the public key in the TLS certificate of the key provider if a manifest is not found or the parameter is not found in the manifest~~
+2. ~~through a [Web App Manifest](https://w3c.github.io/manifest/) parameter on the key provider's origin, specifying a public key and list of ciphers as defined by [WebCrypto](https://www.w3.org/TR/WebCryptoAPI/)~~
 3. through a public key provided as part of the `PaymentMethodData` dictionary
+4. Key provided in key request API call
 
-### 1. Public Key Cryptography using TLS certificate
+### 1. ~~Public Key Cryptography using TLS certificate~~
 
 There's an inherent advantage to re-use the public key in the TLS certificate. This is because a lot can be cached/short circuited.
 
@@ -153,7 +154,7 @@ If there has already been a cipher exchange, the public key is potentially in th
 
 That said, re-using the public key, where TLS expressly chooses not to for Forward Secrecy for transport makes this method less ideal for that reason.
 
-### 2. Encryption using Manifest
+### 2. ~~Encryption using Manifest~~
 
 A web manifest file can be provided with additional parameters specifying cryptographic parameters.
 Here's a quick example:
@@ -188,6 +189,6 @@ dictionary EncryptedCardRequest {
 }
 ```
 
-### 4. Cipher exchange using metadata in key request API call
+### 4. Key provided in key request API call
 
-When making a `POST` request to the `keyProviderURL`, the response will be a cypher as defined in Web Crypto.
+When making a `GET` request to the `keyProviderURL`, the response will be a public key as defined in Web Crypto.
