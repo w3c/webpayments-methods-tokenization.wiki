@@ -139,7 +139,7 @@ dictionary EncryptedCardResponse {
 };
 ```
 
-Sample Javascript response:
+Sample Javascript `PaymentResponse`:
 ```js
 {
   "requestId": "e2b74536-919e-4098-bcda-f8c9957081a1",
