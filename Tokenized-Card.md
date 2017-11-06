@@ -8,7 +8,7 @@ This document describes a proposal for a payment handler that provides EMV-_like
 
 ## Tokenization Overview
 
-Payment networks like Mastercard, Visa etc. provide tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that a consumer's primary account number (PAN) is not exposed to potentially insecure merchant systems environments. Merchants or their Payment Service Providers (PSPs) may use tokens to process a payment along with  cryptographically generated dynamic data which increases security.
+Payment networks like Mastercard, Visa, American Express etc. provide tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that a consumer's primary account number (PAN) is not exposed to potentially insecure merchant systems environments. Merchants or their Payment Service Providers (PSPs) may use tokens to process a payment along with  cryptographically generated dynamic data which increases security.
 
 For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 
@@ -94,12 +94,10 @@ dictionary DisplayData{
 
 dictionary TokenizedCard {
   required DOMString       cardNumber; //token. this is not FPAN - not fit for display
-           DOMString       cardSecurityCode; //may be dynamic - not fit for display
-           DOMString       expiryMonth; //may be dynamic - not fit for display
-           DOMString       expiryYear; //may be dynamic - not fit for display
-           DOMString       cardholderName;
-           DOMString       cryptogram; //dynamic data to be sent in DE-48
-           DOMString       eciSliEtc.; //what to do with all these?
+  required DOMString       expiryMonth; //may be dynamic - not fit for display
+  required DOMString       expiryYear; //may be dynamic - not fit for display
+  required DOMString       cryptogram; //dynamic data to be sent in DE-48
+           DOMString       eci.; //electronic commerce indicator
   required DOMString       trid;   // new - required for Tokenized card
   required DOMString       typeOfCryptogram;   // required for Tokenized card -new - UCAF/IC
 };
