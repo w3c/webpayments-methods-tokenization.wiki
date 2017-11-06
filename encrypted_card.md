@@ -174,6 +174,7 @@ Here's a quick example:
 This data will be fed directly in `SubtleCrypto's` [`importKey IDL`](https://www.w3.org/TR/WebCryptoAPI/#subtlecrypto-interface) [function](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey).
 
 ### 3. Encryption options specified in PaymentMethodData
+**note**: feedback incorporated in proposal above
 
 Alternatively, encryption configuration can be specified in `PaymentMethodData`. It can use the same parameters specified above in the web app manifest, as defined by [`importKey IDL`](https://www.w3.org/TR/WebCryptoAPI/#subtlecrypto-interface).
 
@@ -190,5 +191,6 @@ dictionary EncryptedCardRequest {
 ```
 
 ### 4. Key provided in key request API call
+**note**: feedback incorporated in proposal above
 
 When making a `GET` request to the `keyProviderURL`, the response will be a public key as defined in Web Crypto.
