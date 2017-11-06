@@ -23,6 +23,7 @@ Differences:
 
 ## PaymentMethodData Specification
 
+### URL specification
 The payment handler can be specified using the same syntax as `BasicCard` with a notable difference: a key provider will be specified.
 
 This parameter will be provided in addition to those specified in [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/):
@@ -31,7 +32,7 @@ This parameter will be provided in addition to those specified in [`basic-card`]
 dictionary EncryptedCardRequest {
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedTypes; // Defined in Basic Card
-    required DOMString                 keyProviderURL;
+             DOMString                 keyProviderURL;
 };
 ```
 
@@ -55,6 +56,26 @@ var payment = new PaymentRequest(
   options
 );
 ```
+
+### Inline specification using PKC
+
+An alternative is to use public key cryptography. The merchant specifies the public key in the payment method specification and that data is used in the encryption process later on. As above, the data is specified similar to `basic-card`.
+
+The public key is specified using some concepts from the [WebCrypto API](https://www.w3.org/TR/WebCryptoAPI/), specifically, a subset of the `[importKey](https://www.w3.org/TR/WebCryptoAPI/#dfn-SubtleCrypto-method-importKey)` argument specification.
+
+```webidl
+dictionary PublicKey {
+             KeyFormat                    format;
+             (BufferSource or JsonWebKey) keyData;
+}
+
+dictionary EncryptedCardRequest {
+             sequence<DOMString>       supportedNetworks; // Defined in Basic Card
+             sequence<CardType>        supportedTypes; // Defined in Basic Card
+             PublicKey                 publicKey;
+};
+```
+
 ## Card Encryption
 
 The exact same data contained in the [`BasicCardResponse`](https://www.w3.org/TR/payment-method-basic-card/#basiccardresponse-dictionary) dictionary, is encrypted.
