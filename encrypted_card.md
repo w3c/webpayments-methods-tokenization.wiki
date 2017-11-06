@@ -57,7 +57,7 @@ var payment = new PaymentRequest(
 );
 ```
 
-### Inline specification using PKC
+### Inline specification using Public Key cryptography
 
 An alternative is to use public key cryptography. The merchant specifies the public key in the payment method specification and that data is used in the encryption process later on. As above, the data is specified similar to `basic-card`.
 
