@@ -4,7 +4,7 @@
 
 This document describes a proposal for a payment handler that behaves like basic card, but provides additional security, by ensuring that the card information is not transmitted in the clear to the merchant.
 
-This reduces PCI scope for the merchant, especially v3+
+This reduces PCI scope for the merchant, especially v3.2+
 
 ## Payment Handler Properties
 We'd like to consider this colloquially as "BasicCard++". In that sense, there are a few things that a similar to `BasicCard` and a few differences.
