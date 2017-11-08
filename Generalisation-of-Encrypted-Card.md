@@ -1,3 +1,9 @@
+## Background
+
+@oyiptong made a well received proposal at TPAC 2017 for Encrypted Card, it was proposed that we could investigate the generalisation of this for all payment methods and a group discussed this at a breakout session. Other participants were Manu Sporny, Dave Longley, John Best and Andre Lyver.
+
+### Proposal
+
 It is proposed that we work on a solution that would allow the encrypted card process to work for all payment methods.
 
 This could potentially be implemented by Payment Apps and/or by Mediators.
@@ -110,3 +116,7 @@ The above model only signs the data and not an encryption key. To achieve both i
       }
 
 The 1st option is more explicit, but does represent a more comprehensive API change.
+
+### Considerations
+
+1. The serialisation of the object to allow for signing needs further consideration.
