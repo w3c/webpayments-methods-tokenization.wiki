@@ -81,7 +81,7 @@ If we choose to implement this in Payment Apps, either the path or the contents 
 
 The above model only signs the data and not an encryption key. To achieve both in tandem there are a couple of options.
 
-1. Create a signature envelop
+#### Create a signature envelop
 
       {
         supportedMethods: "https://example.com/bobpay",
@@ -96,7 +96,7 @@ The above model only signs the data and not an encryption key. To achieve both i
         signaturePublicKeyPath: "\public.pem"
       }
 
-2. Move encryption key into the data object as a well known field
+#### Move encryption key into the data object as a well known field
 
       {
         supportedMethods: "https://example.com/bobpay",
