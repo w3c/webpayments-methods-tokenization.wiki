@@ -120,3 +120,4 @@ The 1st option is more explicit, but does represent a more comprehensive API cha
 ### Considerations
 
 1. The serialisation of the object to allow for signing needs further consideration.
+2. There may be other, already defined algorithms, protocols, patterns that can achieve what is being described. The preference would be to reuse these if they can be identified.
