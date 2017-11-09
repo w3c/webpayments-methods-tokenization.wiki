@@ -55,7 +55,7 @@ The 2nd model would require changes to the Payment Handler interface to allow sp
 
 Whilst the above two models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor removing the key or replacing it with their own.
 
-To protect against this, it is proposed that a further extension is made to allow signing of the request data by a private key known to the merchant.
+To protect against this, it is proposed that a further extension is made to allow signing of the request data by a private key known to the merchant (or merchants processor).
 
 This has further benefits for push payments where the tapering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later.
 
