@@ -57,7 +57,7 @@ Whilst the above two models increase security, in particular allowing the mercha
 
 To protect against this, it is proposed that a further extension is made to allow signing of the request data by a private key known to the merchant (or merchants processor).
 
-This has further benefits for push payments where the tapering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later.
+This has further benefits for push payments where the tapering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconcilation).
 
 ### Proposal
 
@@ -73,13 +73,15 @@ Each data object can optionally be signed separately using the merchants/process
         signaturePublicKeyPath: "\public.pem"
       }
 
-If a given PMI's method data need signature validation this will be known to the PMI and be part of the specification for the PMI.
+If a given PMI's method data need signature validation this will be known to the PMI and be part of the specification for the PMI (or perhaps the Payment Application)
 
-Either Payment Application or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin will be passed in the MethodData.
+Either Payment Application or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
+
+It is thought preferable that the mediator would verify the signature.
 
 ### Implementation Details
 
-If we choose the mediator to validate the signature, the Payment App manifest can instruct the mediator of this need.
+If we choose the mediator to validate the signature, the PMI or Payment App manifest can instruct the mediator of this need.
 
 If we choose to implement this in Payment Apps, either the path or the contents of the private key could be passed through the Payment Handler interface.
 
@@ -91,7 +93,7 @@ The above model only signs the data and not an encryption key. To achieve both i
 
       {
         supportedMethods: "https://example.com/bobpay",
-        signatureEnvelope: {
+        signedContent: {
             data: {
               merchantIdentifier: "XXXX",
               bobPaySpecificField: true,
@@ -115,9 +117,10 @@ The above model only signs the data and not an encryption key. To achieve both i
         signaturePublicKeyPath: "\public.pem"
       }
 
-The 1st option is more explicit, but does represent a more comprehensive API change.
+The 1st option is recommended, though this does represent a more comprehensive API change.
 
 ### Considerations
 
 1. The serialisation of the object to allow for signing needs further consideration.
 2. There may be other, already defined algorithms, protocols, patterns that can achieve what is being described. The preference would be to reuse these if they can be identified.
+3. Should the payment application be responsible for signature verification and encryption or the mediator? This has implications for effort to implement and security.
