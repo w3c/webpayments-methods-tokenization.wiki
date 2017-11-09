@@ -25,7 +25,7 @@ Given the standard example MethodDetails, adding the additional object of respon
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          data: {
+          plainData: {
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
           },
@@ -39,7 +39,7 @@ Given the standard example MethodDetails, adding the additional object of respon
 The PaymentResponse.details object would be returned as usual, but inside an envelope as follows;
 
     {
-      encryptedDetails: "..."
+      encryptedData: "..."
     }
 
 ### Implementation Details
@@ -51,8 +51,8 @@ If the mediator were to be responsible for the encryption, only the embedded dat
 This model could be further expanded to allow for certain fields to remain in plaintext, e.g. to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment Applications.
  
     {
-      plainDetails: {},
-      encryptedDetails: "..."
+      plainData: {},
+      encryptedData: "..."
     }
 
 In the above case, the encrypted response could contain all the fields, the plain response only the subset that is not sensitive. This is a trade-off to ease developer burden at the expense of a slight computational overhead.
@@ -78,7 +78,7 @@ Each data object can optionally be signed separately using the merchants/process
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          data: {
+          signedData: {
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
           },
@@ -108,8 +108,8 @@ The above model only signs the data and not an encryption key. To achieve both i
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          data: {
-            data: {
+          signedData: {
+            plainData: {
               merchantIdentifier: "XXXX",
               bobPaySpecificField: true
             },
