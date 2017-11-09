@@ -30,7 +30,7 @@ Given the standard example MethodDetails, adding the additional object of respon
             bobPaySpecificField: true
           },
           dataSecurity: {
-            responseEncryption{...}
+            responseEncryptionKey{...}
           }
         }
       }
@@ -114,7 +114,7 @@ The above model only signs the data and not an encryption key. To achieve both i
               bobPaySpecificField: true
             },
             dataSecurity: {
-              responseEncryption{...}
+              responseEncryptionKey{...}
             }
           },
           dataSecurity: {
