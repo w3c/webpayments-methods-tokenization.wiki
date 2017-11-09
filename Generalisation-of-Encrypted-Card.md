@@ -45,7 +45,7 @@ This model could be further expanded to allow for certain fields to remain in pl
         encryptedResponse: "..."
     }
 
-In the above case, the encrypted response could contain all the fields, the plain response only the subset that is insensitive. This is a trade-off to ease developer burden as a slight computational overhead.
+In the above case, the encrypted response could contain all the fields, the plain response only the subset that is not sensitive. This is a trade-off to ease developer burden as a slight computational overhead.
 
 The 2nd model would require changes to the Payment Handler interface to allow specification of which fields should be encrypted, so is is recommended as a subsequent phase of implementation.
 
