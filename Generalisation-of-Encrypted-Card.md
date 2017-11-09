@@ -81,7 +81,7 @@ Each data object can optionally be signed separately using the merchants/process
           data: {
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
-          }
+          },
           dataSecurity: {
             signature: "…",
             signatureCertPath: "\public.pem"
@@ -112,11 +112,11 @@ The above model only signs the data and not an encryption key. To achieve both i
             data: {
               merchantIdentifier: "XXXX",
               bobPaySpecificField: true
-            }
+            },
             dataSecurity: {
               responseEncryption{...}
             }
-          }
+          },
           dataSecurity: {
             signature: "…",
             signatureCertPath: "\public.pem"
@@ -130,7 +130,28 @@ The structures of the above data have been chosen to allow implementation by eit
 
 Furthermore, the design allows for easy componenisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
 
-### Further Considerations
+## Further Considerations
 
 1. The serialisation of the object to allow for signing needs further consideration.
 2. There may be other, already defined algorithms, protocols, patterns that can achieve what is being described. The preference would be to reuse these if they can be identified.
+
+## Further possibilities
+
+### Encryption of request
+
+The model described above can be simply extended to allow encryption of request data also as follows;
+
+      {
+        supportedMethods: "https://example.com/bobpay",
+        data: {
+          encryptedData: "..."
+          }
+        }
+      }
+
+The encyptedData would be the data object encrypted using the public key of the Payment Application as specified in its manifest file.
+
+#### Using in tandem/recursively
+The unencrypted data in the envelope could itself be signed and/or have responseEncrpytion specified within it.
+
+Furthermore, these techniques could be embedded to an arbitrary depth. E.g. a signed envelope containing a signed document that specified response encryption. It should be noted that use cases for this level of cryptography have not yet been identified in Web Payments at this point.
