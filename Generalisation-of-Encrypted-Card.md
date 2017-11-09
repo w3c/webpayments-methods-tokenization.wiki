@@ -61,7 +61,7 @@ This has further benefits for push payments where the tapering with the request 
 
 ### Proposal
 
-Each data object can optionally be signed separately using a merchant supplied private key. This may only be necessary for certain payment methods, e.g. those that do push.
+Each data object can optionally be signed separately using the merchants/processors private key. This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
       {
         supportedMethods: "https://example.com/bobpay",
