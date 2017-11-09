@@ -38,7 +38,7 @@ The response would be returned as usual, but inside an envelope as follows;
 
 ## Partial Encryption of Response
 
-This model could be further expanded to allow for certain fields to be unencrypted, e.g. to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment Applications.
+This model could be further expanded to allow for certain fields to remain in plaintext, e.g. to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment Applications.
  
     {
         plainResponse: "...",
