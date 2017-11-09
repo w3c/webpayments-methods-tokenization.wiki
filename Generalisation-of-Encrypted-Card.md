@@ -89,7 +89,7 @@ If we choose to implement this in Payment Apps, either the path or the contents 
 
 The above model only signs the data and not an encryption key. To achieve both in tandem there are a couple of options.
 
-#### Create a signature envelop
+#### Create a signature object
 
       {
         supportedMethods: "https://example.com/bobpay",
