@@ -42,10 +42,10 @@ Given the standard example MethodDetails, adding the additional object of respon
       }
     ];
  
-The PaymentResponse.details object would be returned as usual, but inside an envelope as follows;
+The PaymentResponse.details object would be returned as usual, but inside an JWE envelope as follows;
 
     {
-      encryptedData: "..."
+      encryptedData: {}
     }
 
 ### Implementation Details
