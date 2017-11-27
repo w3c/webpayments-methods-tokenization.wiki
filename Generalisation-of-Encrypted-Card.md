@@ -42,7 +42,7 @@ Given the standard example MethodDetails, adding the additional object of respon
       }
     ];
  
-The PaymentResponse.details object would be returned as usual, but inside an JWE envelope as follows;
+The PaymentResponse.details object would be returned as usual, but inside an JOSE JWE envelope as follows;
 
     {
       encryptedData: {...}
@@ -75,11 +75,11 @@ Whilst the above models increase security, in particular allowing the merchant t
 
 To protect against this, it is proposed that a further extension is made to allow signing of the request data by a private key known to the merchant (or merchants processor).
 
-This has further benefits for push payments where the tapering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconcilation).
+This has further benefits for push payments where the tampering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
 
 ### Proposal
 
-Each data object can optionally be signed separately using the merchants/processors private key. This may only be deemed necessary for certain payment methods, e.g. those that do push.
+Each data object can optionally be signed separately using the merchants/processors private key to create a JOSE JWS signature. This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
       {
         supportedMethods: "https://example.com/bobpay",
@@ -89,7 +89,7 @@ Each data object can optionally be signed separately using the merchants/process
             bobPaySpecificField: true
           },
           dataSecurity: {
-            signature: "…",
+            signature: {...},
             signatureCertPath: "\public.pem"
           }
         }
