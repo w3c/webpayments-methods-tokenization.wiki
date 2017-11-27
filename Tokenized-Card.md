@@ -59,7 +59,6 @@ dictionary TokenizedCardRequest{
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedCardTypes; // Defined in Basic Card
              sequence<TokenType>       supportedTokenTypes; //new - see description below
-     required by most TSPs for generating dynamic data       
     optional DOMString                 keyProviderURL; //Defined in Encrypted Card
 };
 ```
