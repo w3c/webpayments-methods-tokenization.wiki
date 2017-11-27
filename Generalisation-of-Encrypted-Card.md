@@ -44,7 +44,7 @@ The PaymentResponse.details object would be returned as usual, but inside an env
 
 ### Implementation Details
 
-If the mediator were to be responsible for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. Payment Application could remain unchanged
+If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment Application could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment Application should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
 
 ## Partial Encryption of Response
 
