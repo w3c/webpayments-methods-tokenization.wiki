@@ -36,7 +36,7 @@ Given the standard example MethodDetails, adding the additional object of respon
             bobPaySpecificField: true
           },
           dataSecurity: {
-            responseEncryptionKey{...}
+            responseEncryptionKey: {...}
           }
         }
       }
