@@ -8,7 +8,7 @@ It is proposed that we work on a solution that would allow the encrypted card pr
 
 This could potentially be implemented by Payment Apps and/or by Mediators.
 
-It is recommended that a separate specification for this data security is created rather than adding to PR/PH.
+It is recommended that a separate specification for this data security is created rather than adding to PaymentRequest or PaymentHandler.
 
 ## Full Encryption of Response
 
