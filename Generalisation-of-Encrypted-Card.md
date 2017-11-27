@@ -97,7 +97,7 @@ Each data object can optionally be signed separately using the merchants/process
 
 If a given PMI's method data need signature validation this will be known to the PMI and be part of the specification for the PMI
 
-Either Payment Application or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
+Either the Payment Application or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
 
 If the mediator was to implement this, only the embedded data object would need to be passed to the Payment App.
 
@@ -132,6 +132,6 @@ The above model only signs the data and not an encryption key. To achieve both i
 
 ## Implementation Details
 
-The structures of the above data have been chosen to allow implementation by either the mediator or the payment applications. If the payment application implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
+The structures of the above data have been chosen to allow implementation by either the mediator or the Payment Applications. If the payment application implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
 
 Furthermore, the design allows for easy componenisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
