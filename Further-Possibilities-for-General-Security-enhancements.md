@@ -7,12 +7,12 @@ The model described above can be simply extended to allow encryption of request 
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          encryptedData: "..."
+          encryptedData: {...}
           }
         }
       }
 
-The encyptedData would be the data object encrypted using the public key of the Payment Application as specified in its manifest file.
+The encryptedData would be the data object encrypted using the public key of the Payment Application as specified in its manifest file.
 
 #### Using in tandem/recursively
 The unencrypted data in the envelope could itself be signed and/or have responseEncrpytion specified within it.
