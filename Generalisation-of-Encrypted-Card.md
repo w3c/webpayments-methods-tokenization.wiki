@@ -71,7 +71,7 @@ To allow the Payment App to specify which data remains in the clear, it would ne
 
 ### Rationale
 
-Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor removing the key or replacing it with their own.
+Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor removing the key (to allow the data to pass in the clear) or replacing it with their own key.
 
 To protect against this, it is proposed that a further extension is made to allow signing of the request data by a private key known to the merchant (or merchants processor).
 
