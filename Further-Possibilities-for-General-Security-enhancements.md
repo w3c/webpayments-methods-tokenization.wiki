@@ -1,32 +1,3 @@
-### Combining Encryption with Signatures
-
-The above model only signs the data and not an encryption key. To achieve both in tandem we proceed as follows
-
-      {
-        supportedMethods: "https://example.com/bobpay",
-        data: {
-          signedData: {
-            plainData: {
-              merchantIdentifier: "XXXX",
-              bobPaySpecificField: true
-            },
-            dataSecurity: {
-              responseEncryptionKey{...}
-            }
-          },
-          dataSecurity: {
-            signature: "…",
-            signatureCertPath: "\public.pem"
-          }
-        }
-      }
-
-## Implementation Details
-
-The structures of the above data have been chosen to allow implementation by either the mediator or the payment applications. If the payment application implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
-
-Furthermore, the design allows for easy componenisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
-
 ## Further possibilities
 
 ### Encryption of request
