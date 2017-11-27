@@ -109,7 +109,7 @@ If we choose to implement this in Payment Apps, no change to the PMI manifest is
 
 ### Tampering of the Encryption Key (Combining Encryption with Signatures)
 
-The above model only signs the data and not an encryption key. To achieve both in tandem we proceed as follows
+Looking closely at the previous model, it only allow signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows;
 
       {
         supportedMethods: "https://example.com/bobpay",
@@ -134,4 +134,4 @@ The above model only signs the data and not an encryption key. To achieve both i
 
 The structures of the above data have been chosen to allow implementation by either the mediator or the Payment Applications. If the payment application implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
 
-Furthermore, the design allows for easy componenisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
+Furthermore, the design allows for easy componentisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
