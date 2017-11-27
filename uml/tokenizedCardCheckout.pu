@@ -1,0 +1,52 @@
+@startuml
+
+actor User as user
+participant Merchant as merchant
+
+box "Cardholder Data Environment"
+  participant Mediator as mediator
+  participant "Payment Handler" as handler
+  participant "Key Provider" as key
+  participant "Payment Network" as network
+end box
+
+
+user -> merchant: Buy
+merchant -> mediator: PR.show()
+note right
+  PaymentRequest
+  * tokenized-card
+  * amount, currency
+  * keyProviderURL
+  * supportedNetworks
+end note
+
+mediator -> mediator: Discover supported handlers
+mediator --> user: Supported Handlers List
+user -> mediator: Select Handler
+mediator -> handler: Launch
+handler --> user: Display Card Selection
+user -> handler: Select Card
+
+group Example
+  handler -> network: Tokenize Card
+  note right
+    * Token Unique Reference
+    * keyProviderURL
+    * networkHandlerId
+  end note
+
+  network -> key: getPublicKey
+  key --> network: certificate
+  network --> network: validatePublicKey
+  network --> network: generateToken
+  network --> network: encryptToken
+  network --> handler: EncryptedTokenizedCard
+end
+
+handler --> mediator: EncryptedTokenizedCard
+mediator --> merchant: EncryptedTokenizedCard
+
+merchant -> merchant: Process\nEncryptedTokenizedCard
+
+@enduml

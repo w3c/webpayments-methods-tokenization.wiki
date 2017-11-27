@@ -50,22 +50,24 @@ Discussions on key-providers for tokenized payment credentials are still underwa
 
 ## `TokenizedCardRequest`
 
-The payment handler can be specified using similar syntax as `EncryptedCard`. __There is only one additional data element requirement for this payment method__
+The payment handler can be specified using similar syntax as `EncryptedCard`. __There is only two additional data element requirement for this payment method__
 
  Please see [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/).
 
 ```webidl
 dictionary TokenizedCardRequest{
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
-             sequence<CardType>        supportedTypes; // Defined in Basic Card
-    required PaymentCurrencyAmount     currencyAmount; // Amount and currency required by most TSPs for generating dynamic data       
+             sequence<CardType>        supportedCardTypes; // Defined in Basic Card
+             sequence<TokenType>       supportedTokenTypes; //new - see description below
+     required by most TSPs for generating dynamic data       
     optional DOMString                 keyProviderURL; //Defined in Encrypted Card
 };
 ```
 __Changes of note__
 
 * `keyProviderURL` is optional in `tokenized-card`. _This may change to be `required`_.
-* [PaymentCurrencyAmount](https://www.w3.org/TR/payment-request/#dom-paymentcurrencyamount) in this request is in addition to whatever is provided in the PaymentRequest's constructor.
+* A total [PaymentCurrencyAmount](https://www.w3.org/TR/payment-request/#dom-paymentcurrencyamount) will be take from the [total](https://www.w3.org/TR/payment-request/#dom-paymentdetailsinit-total) provided in the [PaymentDetailsInit](https://www.w3.org/TR/payment-request/#dom-paymentdetailsinit) dictionary provided in [PaymentRequest interface](https://www.w3.org/TR/payment-request/#paymentrequest-interface).
+* There are a few Token formats that are available and merchants may choose to support one or more of those formats. As an example some merchants may support full cryptogram as defined in UCAF or ICC, while some merchants may support a more familiar form of dynamic data like dynamic CVC. The TSP will respond with the format of their choice out of the list supplied by the merchant. If the TSP doesn't support any - it will respond back with an error (or return false for `canMakePayment`).
 
 
 
@@ -77,10 +79,10 @@ __Changes of note__
 
 ```webidl
 dictionary TokenizedCardResponse {
-  required   DisplayData     displayData;           
+  required   DisplayData              displayData;           
 
              //AT LEAST and ONLY one of the following 2 data elements should be present
-             TokenizedCard   tokenizedCard;
+             TokenizedCard            tokenizedCard;
              EncryptedTokenizedCard   encryptedTokenizedCard
 
 };
@@ -97,9 +99,9 @@ dictionary TokenizedCard {
   required DOMString       expiryMonth; //may be dynamic - not fit for display
   required DOMString       expiryYear; //may be dynamic - not fit for display
   required DOMString       cryptogram; //dynamic data to be sent in DE-48
-           DOMString       eci.; //electronic commerce indicator
+           DOMString       eci; //electronic commerce indicator
   required DOMString       trid;   // new - required for Tokenized card
-  required DOMString       typeOfCryptogram;   // required for Tokenized card -new - UCAF/IC
+           DOMString       typeOfCryptogram;   // required for Tokenized card -new - UCAF/IC
 };
 
 dictionary EncryptedTokenizedCard{
