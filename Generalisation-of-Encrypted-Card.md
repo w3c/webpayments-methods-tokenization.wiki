@@ -67,7 +67,7 @@ In the above case, the encrypted response could contain all the fields, the plai
 
 To allow the Payment App to specify which data remains in the clear, it would need to be responsible for the encryption or the payment handler interface would need changing to deal with passing the details of these fields back to the mediator somehow. Initially it is suggested that the entire response is encrypted, certainly at PoC stage.
 
-## Tampering of the Encryption Key
+## Tampering
 
 ### Rationale
 
@@ -107,7 +107,7 @@ If we choose the mediator to validate the signature, the PMI manifest would need
 
 If we choose to implement this in Payment Apps, no change to the PMI manifest is necessary.
 
-### Combining Encryption with Signatures
+### Tampering of the Encryption Key (Combining Encryption with Signatures)
 
 The above model only signs the data and not an encryption key. To achieve both in tandem we proceed as follows
 
