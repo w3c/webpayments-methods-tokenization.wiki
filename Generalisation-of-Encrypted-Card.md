@@ -10,7 +10,13 @@ This could potentially be implemented by Payment Apps and/or by Mediators.
 
 It is recommended that a separate specification for this data security is created rather than adding to PaymentRequest or PaymentHandler.
 
-## Full Encryption of Response
+## Recap of purpose of encryption
+
+The encryption proposed is to guard against a very specific threat, and that is that the data in the response payment could be intercepted and used maliciously. The proposal assists in creating an end to end encryption from the Payment Application to the Payment Processor, the data being encrypted on its journey through the Browser's DOM (protecting against man in the browser attacks (MITB)) and the Merchant interception (aiding in PCI certification for card payments)
+
+It is not designed to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the payment application.
+
+##  Full Encryption of Response
 
 Given the standard example MethodDetails, adding the additional object of responseEncryption would instruct the implementation to encrypt the response.
 
