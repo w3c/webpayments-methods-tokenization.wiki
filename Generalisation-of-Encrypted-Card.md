@@ -117,7 +117,7 @@ If we choose to implement this in Payment Apps, no change to the Payment Method 
 
 ### Tampering of the Encryption Key (Combining Encryption with Signatures)
 
-Looking closely at the previous model, it only allow signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows;
+Looking closely at the previous model, it only allows signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows;
 
       {
         supportedMethods: "https://example.com/bobpay",
