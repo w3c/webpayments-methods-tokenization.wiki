@@ -111,9 +111,9 @@ Furthermore this provider could be verified as a [Swift Legal Entity Identifier]
 
 ### Implementation Details
 
-If we choose the mediator to validate the signature, the PMI manifest would need to instruct the mediator of this necessity.
+If we choose the mediator to validate the signature, the Payment Method Manifest would need to instruct the mediator of this necessity.
 
-If we choose to implement this in Payment Apps, no change to the PMI manifest is necessary.
+If we choose to implement this in Payment Apps, no change to the Payment Method Manifest is necessary.
 
 ### Tampering of the Encryption Key (Combining Encryption with Signatures)
 
