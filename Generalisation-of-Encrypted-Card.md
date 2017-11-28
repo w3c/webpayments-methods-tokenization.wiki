@@ -101,6 +101,14 @@ Either the Payment Application or the Mediator could verify the signature using 
 
 If the mediator was to implement this, only the embedded data object would need to be passed to the Payment App.
 
+### Certificate Authority
+
+The above approach provides a chain of trust based on the merchant origin being protected by TLS and this serves the public key for signature validation, which could be self provisioned.
+
+An additional level of trust could be provided by using a certificate that is granted by a 3rd party authority, this would allow the Payment Application to provide the user with details of what payment entity provided the data.
+
+Furthermore this provider could be verified as a [Swift Legal Entity Identifier](https://www.swift.com/standards/data-standards/lei) which could provide further comfort. The details of how this chain of trust could be established is currently being considered.
+
 ### Implementation Details
 
 If we choose the mediator to validate the signature, the PMI manifest would need to instruct the mediator of this necessity.
