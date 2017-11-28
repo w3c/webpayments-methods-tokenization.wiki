@@ -95,7 +95,7 @@ Each data object can optionally be signed separately using the merchant's (or pr
         }
       }
 
-If a given PMI's method data need signature validation this will be known to the PMI and be part of the specification for the PMI
+If a given PM's method data need signature validation this will be known to the PM and be part of the specification for the PM.
 
 Either the Payment Application or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
 
