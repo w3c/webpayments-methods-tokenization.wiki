@@ -12,9 +12,9 @@ It is recommended that a separate specification for this data security is create
 
 ### Rationale for encryption of PaymentResponse
 
-The encryption proposed is to guard against a very specific threat, and that is that the data in the response payment could be intercepted and used maliciously. The proposal assists in creating an end to end encryption from the Payment Application to the Payment Processor, the data being encrypted on its journey through the Browser's DOM (protecting against man in the browser attacks (MITB)) and the Merchant interception (aiding in PCI certification for card payments)
+The encryption proposed is to guard against a very specific threat, and that is that the data in the response payment could be intercepted and used maliciously. The proposal assists in creating an end to end encryption from the Payment App to the Payment Processor, the data being encrypted on its journey through the Browser's DOM (protecting against man in the browser attacks (MITB)) and the Merchant interception (aiding in PCI certification for card payments)
 
-It is not designed to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the payment application.
+It is not designed to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the Payment App.
 
 ##  Full Encryption of Response
 
@@ -50,11 +50,11 @@ The PaymentResponse.details object would be returned as usual, but inside an JOS
 
 ### Implementation Details
 
-If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment Application could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment Application should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
+If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment App could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment App should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
 
 ## Partial Encryption of Response
 
-This model could be further expanded to allow for certain fields to remain in plaintext, e.g. to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment Applications.
+This model could be further expanded to allow for certain fields to remain in plaintext, e.g. to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment App.
  
     {
       plainData: {...},
@@ -97,7 +97,7 @@ Each data object can optionally be signed separately using the merchant's (or pr
 
 If a given PM's method data need signature validation this will be known to the PM and be part of the specification for the PM.
 
-Either the Payment Application or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
+Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
 
 If the mediator was to implement this, only the embedded data object would need to be passed to the Payment App.
 
@@ -105,7 +105,7 @@ If the mediator was to implement this, only the embedded data object would need 
 
 The above approach provides a chain of trust based on the merchant origin being protected by TLS and this serves the public key for signature validation, which could be self provisioned.
 
-An additional level of trust could be provided by using a certificate that is granted by a 3rd party authority, this would allow the Payment Application to provide the user with details of what payment entity provided the data.
+An additional level of trust could be provided by using a certificate that is granted by a 3rd party authority, this would allow the Payment App to provide the user with details of what payment entity provided the data.
 
 Furthermore this provider could be verified as a [Swift Legal Entity Identifier](https://www.swift.com/standards/data-standards/lei) which could provide further comfort. The details of how this chain of trust could be established is currently being considered.
 
@@ -140,6 +140,6 @@ Looking closely at the previous model, it only allow signing of the data and the
 
 ## Implementation Details
 
-The structures of the above data have been chosen to allow implementation by either the mediator or the Payment Applications. If the payment application implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
+The structures of the above data have been chosen to allow implementation by either the mediator or the Payment Apps. If the Payment App implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
 
 Furthermore, the design allows for easy componentisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
