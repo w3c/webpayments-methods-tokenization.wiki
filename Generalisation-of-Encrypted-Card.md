@@ -79,7 +79,7 @@ This has further benefits for push payments where the tampering with the request
 
 ### Proposal
 
-Each data object can optionally be signed separately using the merchants/processors private key to create a JOSE JWS signature. This may only be deemed necessary for certain payment methods, e.g. those that do push.
+Each data object can optionally be signed separately using the merchant's (or processor's) private key to create a JOSE JWS signature. This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
       {
         supportedMethods: "https://example.com/bobpay",
