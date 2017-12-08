@@ -108,6 +108,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 * The model may be extended to allow payment methods to define that some response fields must be signed by payment handlers.
 * Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
 * Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity](https://www.swift.com/standards/data-standards/lei).
+* While the details of signature and encryption lie outside the scope of this proposal, the proposal has been designed to faciliate reuse of libraries.
 
 ### Preventing Tampering of the responseEncryptionKey
 
@@ -132,9 +133,3 @@ To prevent tampering of the responseEncryptionKey we use a "double envelope" app
           }
         }
       }
-
-## Implementation Details
-
-The structures of the above data have been chosen to allow implementation by either the mediator or the Payment Apps. If the Payment App implements, then there are no changes required to the mediator implementation (or the PR and PH specs), therefore it is recommended to implement it this way initially to gain some implementation experience.
-
-Furthermore, the design allows for easy componentisation of the implementation and the functions that deal with the cryptography are easily delivered as libraries or polyfill.
