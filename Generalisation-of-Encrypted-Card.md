@@ -72,7 +72,7 @@ Whilst the above models increase security, in particular allowing the merchant t
 
 An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation). This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
-To protect against this, it is proposed that a further extension is made to allow signing of parts of the request by a private key known to the merchant (or merchant's processor).
+To protect against this, we propose to allow signing of parts of the request by a private key known to the merchant (or merchant's processor). Signatures may be validated by payment apps.
 
 ### High Level Proposal
 
@@ -94,16 +94,12 @@ To protect against this, it is proposed that a further extension is made to allo
           }
         }
       }
-    }
 
 ### Data Model
 * The signedData object includes those fields that must be signed according to the payment method.
 * The plainData object includes the fields that are not signed. This list should be mutually exclusive of signedData.
 * The value of the signature field is a JOSE JWS signature.
 * The value of the signatureCertPath designates the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
-
-### Signature Validation
-Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. 
 
 ### Additional Considerations
 
