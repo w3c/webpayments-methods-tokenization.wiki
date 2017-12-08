@@ -64,7 +64,7 @@ In the above case, the encrypted response could contain all the fields, the plai
 
 To allow the Payment App to specify which data remains in the clear, it would need to be responsible for the encryption or the payment handler interface would need changing to deal with passing the details of these fields back to the mediator somehow. Initially it is suggested that the entire response is encrypted, certainly at PoC stage.
 
-## Preventing Tampering
+## Preventing Tampering Proposal
 
 ### Rationale
 
