@@ -81,7 +81,8 @@ To protect against this, it is proposed that a further extension is made to allo
 * Each data object may be be signed with a different key.
 
 ### Example
-      {
+     {
+      { 
         supportedMethods: "https://example.com/bobpay",
         data: {
           signedData: {
@@ -94,13 +95,23 @@ To protect against this, it is proposed that a further extension is made to allo
             signatureCertPath: "public.pem"
           }
         }
+      },
+      {
+        supportedMethods: "https://example.com/bobpay",
+        data: {
+          [method data],
+          dataSecurity: {
+            responseEncryptionKey: {...}
+          }
+        }
       }
+    };
 
 ### Data Model
 * The signedData object includes those fields that must be signed according to the payment method.
 * The plainData object includes the fields that are not signed. This list should be mutually exclusive of signedData.
 * The value of the signature field is a JOSE JWS signature.
-* The value of the signatureCertPath is a (URL) path relative to the origin of the origin of the requestor (whether merchant or provider).
+* The value of the signatureCertPath designates the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
 
 ### Signature Validation
 Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. 
