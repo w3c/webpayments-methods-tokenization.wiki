@@ -81,9 +81,9 @@ This may only be deemed necessary for certain payment methods, e.g. those that d
 
 ### Proposal
 
-1. Each data object can be signed using the merchant's (or processor's) private key to create a JOSE JWS signature
-2. The key may be be different for data object.
-3. Payment Method define if signatures are required
+* Each data object can be signed using the merchant's (or processor's) private key to create a JOSE JWS signature
+* The key may be be different for data object.
+* Payment Method define if signatures are required
 
       {
         supportedMethods: "https://example.com/bobpay",
