@@ -106,7 +106,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 * Each data object may be be signed with a different key.
 * The model may be extended to allow payment methods to define that some response fields must be signed by payment handlers.
 * Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
-* Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity Identifier](https://www.swift.com/standards/data-standards/lei).
+* Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity](https://www.swift.com/standards/data-standards/lei).
 
 ### Implementation Details
 
