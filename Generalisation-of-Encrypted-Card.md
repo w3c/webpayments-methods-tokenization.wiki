@@ -68,11 +68,9 @@ To allow the Payment App to specify which data remains in the clear, it would ne
 
 ### Rationale
 
-Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor tampering with the request (to allow the data to pass in the clear).
+Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor tampering with the request as that data is passed in the clear. An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
 
 To protect against this, it is proposed that a further extension is made to allow signing of parts of the request by a private key known to the merchant (or merchants processor).
-
-An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
 
 This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
