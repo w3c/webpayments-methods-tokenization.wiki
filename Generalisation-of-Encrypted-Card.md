@@ -51,7 +51,7 @@ If the mediator were to take responsibility for the encryption, only the embedde
 
 ### Partial Encryption of Response
 
-This model could be further expanded to allow for certain fields to remain in plaintext, e.g., to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment App.
+This model could be further expanded to allow for certain fields to remain unencrypted ("plain"), e.g., to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment App.
  
     {
       plainData: {...},
@@ -88,7 +88,7 @@ To protect against this, we propose to allow signing of parts of the request by 
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
           },
-          plainData: {...},
+          unsignedData: {...},
           dataSecurity: {
             signature: {...},
             signatureCertPath: "public.pem"
@@ -111,7 +111,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 
 ### Signing the responseEncryptionKey
 
-Looking closely at the previous model, it only allows signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows:
+Here we show how to double envelope the responseEncryptionKey:
 
       {
         supportedMethods: "https://example.com/bobpay",
@@ -125,6 +125,7 @@ Looking closely at the previous model, it only allows signing of the data and th
               responseEncryptionKey{...}
             }
           },
+          unsignedData: {...},
           dataSecurity: {
             signature: {...},
             signatureCertPath: "public.pem"
