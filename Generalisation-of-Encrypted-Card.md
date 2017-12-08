@@ -77,9 +77,13 @@ To protect against this, it is proposed that a further extension is made to allo
 
 This has further benefits for push payments where the tampering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
 
+This may only be deemed necessary for certain payment methods, e.g. those that do push.
+
 ### Proposal
 
-Each data object can optionally be signed separately using the merchant's (or processor's) private key to create a JOSE JWS signature. This may only be deemed necessary for certain payment methods, e.g. those that do push.
+1. Each data object can be signed using the merchant's (or processor's) private key to create a JOSE JWS signature
+2. The key may be be different for data object.
+3. Payment Method define if signatures are required
 
       {
         supportedMethods: "https://example.com/bobpay",
@@ -94,8 +98,6 @@ Each data object can optionally be signed separately using the merchant's (or pr
           }
         }
       }
-
-If a given PM's method data need signature validation this will be known to the PM and be part of the specification for the PM.
 
 Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
 
