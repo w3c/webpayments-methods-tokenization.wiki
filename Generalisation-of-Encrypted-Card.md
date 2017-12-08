@@ -77,7 +77,8 @@ To protect against this, it is proposed that a further extension is made to allo
 ### Proposal
 
 * A Payment Method defines which request fields must be signed.
-* Relevant request fields or objects are signed using the provided public key.
+* Relevant fields must be placed inside the signedData objects.
+* The fields in this object will be signed using the provided public key.
 * Each data object may be be signed with a different key.
 * The result is a JOSE JWS signature.
 
