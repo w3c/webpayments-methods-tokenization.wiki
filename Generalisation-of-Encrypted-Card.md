@@ -31,7 +31,7 @@ Given the standard example MethodDetails, adding the additional object of respon
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          [method data],
+          [...method data...],
           dataSecurity: {
             responseEncryptionKey: {...}
           }
