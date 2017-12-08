@@ -109,9 +109,9 @@ To protect against this, we propose to allow signing of parts of the request by 
 * Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
 * Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity](https://www.swift.com/standards/data-standards/lei).
 
-### Signing the responseEncryptionKey
+### Preventing Tampering of the responseEncryptionKey
 
-Here we show how to double envelope the responseEncryptionKey:
+To prevent tampering of the responseEncryptionKey we use a "double envelope" approach:
 
       {
         supportedMethods: "https://example.com/bobpay",
