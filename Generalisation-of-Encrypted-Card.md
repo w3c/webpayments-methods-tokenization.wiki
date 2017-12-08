@@ -83,9 +83,7 @@ To protect against this, it is proposed that a further extension is made to allo
 * The fields in this object will be signed using the provided public key.
 * Each data object may be be signed with a different key.
 
-### Concrete proposal
-* The value of the signature field is a JOSE JWS signature.
-
+### Example
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
@@ -101,9 +99,14 @@ To protect against this, it is proposed that a further extension is made to allo
         }
       }
 
-Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. The location of the PEM file with respect to the origin is be passed in the MethodData (the origin is already supplied in the Payment Handler interface).
+### Data Model
+* The value of the signature field is a JOSE JWS signature.
+* The value of the signatureCertPath is the location of the PEM file with respect to the origin. The origin is known to the mediator and payment handlers (via Payment Handler API).
 
-If the mediator was to implement this, only the embedded data object would need to be passed to the Payment App.
+### Signature Validation
+Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. 
+
+If the mediator were to implement this, only the embedded data object would need to be passed to the Payment App.
 
 ### Certificate Authority
 
