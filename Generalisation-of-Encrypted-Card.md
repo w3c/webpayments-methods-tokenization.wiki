@@ -51,7 +51,7 @@ If the mediator were to take responsibility for the encryption, only the embedde
 
 ### Partial Encryption of Response
 
-This model could be further expanded to allow for certain fields to remain in plaintext, e.g. to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment App.
+This model could be further expanded to allow for certain fields to remain in plaintext, e.g., to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment App.
  
     {
       plainData: {...},
