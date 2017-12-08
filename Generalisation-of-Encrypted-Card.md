@@ -108,12 +108,6 @@ To protect against this, we propose to allow signing of parts of the request by 
 * Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
 * Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity](https://www.swift.com/standards/data-standards/lei).
 
-### Implementation Details
-
-If we choose the mediator to validate the signature, the Payment Method Manifest would need to instruct the mediator of this necessity.
-
-If we choose to implement this in Payment Apps, no change to the Payment Method Manifest is necessary.
-
 ### Tampering of the Encryption Key (Combining Encryption with Signatures)
 
 Looking closely at the previous model, it only allows signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows;
