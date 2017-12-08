@@ -64,7 +64,7 @@ In the above case, the encrypted response could contain all the fields, the plai
 
 To allow the Payment App to specify which data remains in the clear, it would need to be responsible for the encryption or the payment handler interface would need changing to deal with passing the details of these fields back to the mediator somehow. Initially it is suggested that the entire response is encrypted, certainly at PoC stage.
 
-## Tampering
+## Tampering of Request
 
 ### Rationale
 
@@ -72,7 +72,7 @@ Whilst the above models increase security, in particular allowing the merchant t
 
 To protect against this, it is proposed that a further extension is made to allow signing of parts of the request by a private key known to the merchant (or merchants processor).
 
-This has further benefits for push payments where the tampering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
+An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
 
 This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
@@ -81,7 +81,6 @@ This may only be deemed necessary for certain payment methods, e.g. those that d
 * A Payment Method defines when request and/or response fields must be signed.
 * Relevant request fields or objects are signed using the provided public key.
 * Each data object may be be signed with a different key.
-* Relevant response objects are signed using the payment apps public key.
 * The result is a JOSE JWS signature.
 
       {
