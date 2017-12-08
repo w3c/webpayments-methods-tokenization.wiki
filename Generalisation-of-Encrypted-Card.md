@@ -68,9 +68,9 @@ To allow the Payment App to specify which data remains in the clear, it would ne
 
 ### Rationale
 
-Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor removing the key (to allow the data to pass in the clear) or replacing it with their own key.
+Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor tampering with the request (to allow the data to pass in the clear).
 
-To protect against this, it is proposed that a further extension is made to allow signing of the request data by a private key known to the merchant (or merchants processor).
+To protect against this, it is proposed that a further extension is made to allow signing of parts of the request by a private key known to the merchant (or merchants processor).
 
 This has further benefits for push payments where the tampering with the request data can subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation).
 
@@ -78,15 +78,16 @@ This may only be deemed necessary for certain payment methods, e.g. those that d
 
 ### Proposal
 
-* A Payment Method defines when request and/or response fields must be signed
-* Relevant request fields or objects are signed using the provided public key
-* Each data object may be be signed with a different key
-* Relevant response objects are signed using the payment apps public key
-* The result is a JOSE JWS signature
+* A Payment Method defines when request and/or response fields must be signed.
+* Relevant request fields or objects are signed using the provided public key.
+* Each data object may be be signed with a different key.
+* Relevant response objects are signed using the payment apps public key.
+* The result is a JOSE JWS signature.
 
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
+          plainData: {...},
           signedData: {
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
