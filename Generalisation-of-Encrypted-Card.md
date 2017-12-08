@@ -76,11 +76,8 @@ To protect against this, it is proposed that a further extension is made to allo
 
 ### High Level Proposal
 
-* A Payment Method defines which request fields must be signed.
-* Relevant fields must be placed inside the signedData objects.
-* Fields that can be modified in transit should be left in the plainData object
-* Fields should not be duplicated between these objects
-* The fields in this object will be signed using the provided public key.
+* A Payment Method defines which (if any) request fields must be signed.
+* These fields are signed by the requestor with a private key; the corresponding public key is provided in the request.
 * Each data object may be be signed with a different key.
 
 ### Example
@@ -100,6 +97,8 @@ To protect against this, it is proposed that a further extension is made to allo
       }
 
 ### Data Model
+* The signedData object includes those fields that must be signed according to the payment method.
+* The plainData object includes the fields that are not signed. This list should be mutually exclusive of signedData.
 * The value of the signature field is a JOSE JWS signature.
 * The value of the signatureCertPath is the location of the PEM file with respect to the origin. The origin is known to the mediator and payment handlers (via Payment Handler API).
 
