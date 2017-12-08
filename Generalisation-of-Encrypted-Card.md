@@ -31,10 +31,7 @@ Given the standard example MethodDetails, adding the additional object of respon
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          plainData: {
-            merchantIdentifier: "XXXX",
-            bobPaySpecificField: true
-          },
+          [method data],
           dataSecurity: {
             responseEncryptionKey: {...}
           }
@@ -81,9 +78,9 @@ This may only be deemed necessary for certain payment methods, e.g. those that d
 
 ### Proposal
 
+* A Payment Method defines when request and/or response fields must be signed
 * Each data object can be signed using the merchant's (or processor's) private key to create a JOSE JWS signature
 * The key may be be different for data object.
-* Payment Method define if signatures are required
 
       {
         supportedMethods: "https://example.com/bobpay",
