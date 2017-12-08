@@ -90,7 +90,7 @@ To protect against this, we propose to allow signing of parts of the request by 
           plainData: {...},
           dataSecurity: {
             signature: {...},
-            signatureCertPath: "public-for-bob.pem"
+            signatureCertPath: "public.pem"
           }
         }
       }
@@ -99,20 +99,14 @@ To protect against this, we propose to allow signing of parts of the request by 
 * The signedData object includes those fields that must be signed according to the payment method.
 * The plainData object includes the fields that are not signed. This list should be mutually exclusive of signedData.
 * The value of the signature field is a JOSE JWS signature.
-* The value of the signatureCertPath designates the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
+* The value of the signatureCertPath designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
 
 ### Additional Considerations
 
 * Each data object may be be signed with a different key.
 * The model may be extended to allow payment methods to define that some response fields must be signed by payment handlers.
-
-### Certificate Authority
-
-The above approach provides a chain of trust based on the merchant origin being protected by TLS and this serves the public key for signature validation, which could be self provisioned.
-
-An additional level of trust could be provided by using a certificate that is granted by a 3rd party authority, this would allow the Payment App to provide the user with details of what payment entity provided the data.
-
-Furthermore this provider could be verified as a [Swift Legal Entity Identifier](https://www.swift.com/standards/data-standards/lei) which could provide further comfort. The details of how this chain of trust could be established is currently being considered.
+* Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
+* Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity Identifier](https://www.swift.com/standards/data-standards/lei).
 
 ### Implementation Details
 
