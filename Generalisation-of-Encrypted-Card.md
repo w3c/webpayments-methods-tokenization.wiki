@@ -80,7 +80,7 @@ To protect against this, it is proposed that a further extension is made to allo
 * Relevant fields must be placed inside the signedData objects.
 * The fields in this object will be signed using the provided public key.
 * Each data object may be be signed with a different key.
-* The result is a JOSE JWS signature.
+* The signature field will be a JOSE JWS signature.
 
       {
         supportedMethods: "https://example.com/bobpay",
