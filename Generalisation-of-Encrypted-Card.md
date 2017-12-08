@@ -92,20 +92,24 @@ To protect against this, it is proposed that a further extension is made to allo
           plainData: {...},
           dataSecurity: {
             signature: {...},
-            signatureCertPath: "public.pem"
+            signatureCertPath: "public-for-bob.pem"
           }
         }
       },
       {
-        supportedMethods: "https://example.com/bobpay",
+        supportedMethods: "https://example.com/alicepay",
         data: {
-          [method data],
+            signedData: {
+            alicePaySpecificField: "stuff"
+          },
+          plainData: {...},
           dataSecurity: {
-            responseEncryptionKey: {...}
+            signature: {...},
+            signatureCertPath: "public-for-alice.pem"
           }
         }
       }
-    };
+    }
 
 ### Data Model
 * The signedData object includes those fields that must be signed according to the payment method.
