@@ -78,10 +78,8 @@ To protect against this, it is proposed that a further extension is made to allo
 
 * A Payment Method defines which (if any) request fields must be signed.
 * These fields are signed by the requestor with a private key; the corresponding public key is provided in the request.
-* Each data object may be be signed with a different key.
 
 ### Example
-     {
       { 
         supportedMethods: "https://example.com/bobpay",
         data: {
@@ -93,19 +91,6 @@ To protect against this, it is proposed that a further extension is made to allo
           dataSecurity: {
             signature: {...},
             signatureCertPath: "public-for-bob.pem"
-          }
-        }
-      },
-      {
-        supportedMethods: "https://example.com/alicepay",
-        data: {
-            signedData: {
-            alicePaySpecificField: "stuff"
-          },
-          plainData: {...},
-          dataSecurity: {
-            signature: {...},
-            signatureCertPath: "public-for-alice.pem"
           }
         }
       }
@@ -120,7 +105,10 @@ To protect against this, it is proposed that a further extension is made to allo
 ### Signature Validation
 Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. 
 
-If the mediator were to implement this, only the embedded data object would need to be passed to the Payment App.
+### Additional Considerations
+
+* Each data object may be be signed with a different key.
+* The model may be extended to allow payment methods to define that some response fields must be signed by payment handlers.
 
 ### Certificate Authority
 
