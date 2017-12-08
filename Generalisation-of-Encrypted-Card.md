@@ -110,7 +110,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 
 ### Signing the responseEncryptionKey
 
-Looking closely at the previous model, it only allows signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows;
+Looking closely at the previous model, it only allows signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows:
 
       {
         supportedMethods: "https://example.com/bobpay",
@@ -126,7 +126,7 @@ Looking closely at the previous model, it only allows signing of the data and th
           },
           dataSecurity: {
             signature: {...},
-            signatureCertPath: "\public.pem"
+            signatureCertPath: "public.pem"
           }
         }
       }
