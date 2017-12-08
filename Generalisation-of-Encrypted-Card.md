@@ -108,7 +108,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 * Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
 * Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity](https://www.swift.com/standards/data-standards/lei).
 
-### Tampering of the Encryption Key (Combining Encryption with Signatures)
+### Signing the responseEncryptionKey
 
 Looking closely at the previous model, it only allows signing of the data and the encryption key. To achieve signing of the encryption key we wrap the encryption in a signature as follows;
 
