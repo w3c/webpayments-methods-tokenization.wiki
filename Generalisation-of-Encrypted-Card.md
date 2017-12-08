@@ -79,8 +79,10 @@ This may only be deemed necessary for certain payment methods, e.g. those that d
 ### Proposal
 
 * A Payment Method defines when request and/or response fields must be signed
-* Each data object can be signed using the merchant's (or processor's) private key to create a JOSE JWS signature
-* The key may be be different for data object.
+* Relevant request fields or objects are signed using the provided public key
+* Each data object may be be signed with a different key
+* Relevant response objects are signed using the payment apps public key
+* The result is a JOSE JWS signature
 
       {
         supportedMethods: "https://example.com/bobpay",
