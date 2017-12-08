@@ -78,6 +78,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 
 * A Payment Method defines which (if any) request fields must be signed.
 * These fields are signed by the requestor with a private key; the corresponding public key is provided in the request.
+* Any changes to signedData would result in an invalid signature.
 
 ### Example
       { 
