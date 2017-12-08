@@ -91,7 +91,7 @@ To protect against this, it is proposed that a further extension is made to allo
           plainData: {...},
           dataSecurity: {
             signature: {...},
-            signatureCertPath: "\public.pem"
+            signatureCertPath: "public.pem"
           }
         }
       }
@@ -100,7 +100,7 @@ To protect against this, it is proposed that a further extension is made to allo
 * The signedData object includes those fields that must be signed according to the payment method.
 * The plainData object includes the fields that are not signed. This list should be mutually exclusive of signedData.
 * The value of the signature field is a JOSE JWS signature.
-* The value of the signatureCertPath is the location of the PEM file with respect to the origin. The origin is known to the mediator and payment handlers (via Payment Handler API).
+* The value of the signatureCertPath is a (URL) path relative to the origin of the origin of the requestor (whether merchant or provider).
 
 ### Signature Validation
 Either the Payment App or the Mediator could verify the signature using the public key at the merchant origin stored as a PEM. 
