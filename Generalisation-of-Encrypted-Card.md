@@ -84,11 +84,11 @@ To protect against this, it is proposed that a further extension is made to allo
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          plainData: {...},
           signedData: {
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
           },
+          plainData: {...},
           dataSecurity: {
             signature: {...},
             signatureCertPath: "\public.pem"
