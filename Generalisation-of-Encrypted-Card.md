@@ -74,13 +74,17 @@ An example of this would be tampering with a the request data of a push payment 
 
 To protect against this, it is proposed that a further extension is made to allow signing of parts of the request by a private key known to the merchant (or merchant's processor).
 
-### Proposal
+### High Level Proposal
 
 * A Payment Method defines which request fields must be signed.
 * Relevant fields must be placed inside the signedData objects.
+* Fields that can be modified in transit should be left in the plainData object
+* Fields should not be duplicated between these objects
 * The fields in this object will be signed using the provided public key.
 * Each data object may be be signed with a different key.
-* The signature field will be a JOSE JWS signature.
+
+### Concrete proposal
+* The value of the signature field is a JOSE JWS signature.
 
       {
         supportedMethods: "https://example.com/bobpay",
