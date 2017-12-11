@@ -9,11 +9,6 @@ This is a proposal for a mechanism to encrypt payment method response data (from
 * Encryption of payment handler data can protect against man-in-the-browser (MITB) attacks.
 * Encryption of data leaving the browser can lower PCI-DSS assessment burden (for card payments).
 
-Notes:
-
-* This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the Payment App.
-* The data model described below has been conceived to enable experimentation with these ideas without requiring changes to the Payment request API or Payment Handler API specifications. 
-
 ### High-Level Proposal
 
 * The party that calls Payment Request API (whether the merchant or their processor) provides a public key to be used to encrypt the entire payment handler response.
@@ -60,8 +55,10 @@ Note that the merchant does not determine which fields should be left as plain t
 
 ### Additional Considerations
 
+* The data model described above has been conceived to enable experimentation with these ideas without requiring changes to the Payment request API or Payment Handler API specifications. 
 * Encryption could be done either within a payment handler or by the mediator.
 * If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment App could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment App should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
+* This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the Payment App.
 
 ## Preventing Tampering Proposal
 
