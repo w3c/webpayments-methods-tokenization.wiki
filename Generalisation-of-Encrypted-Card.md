@@ -52,6 +52,7 @@ Note that the merchant does not determine which fields should be left as plain t
 
 ### Data model
 
+* `dataSecurity` is a container for security-related information. (It is reused in the proposal to protect against tampering.)
 * `encryptedData` is the PaymentResponse.details object inside of a JOSE JWE envelope
 * `plainData` is an unencrypted list of payment-method defined, non-sensitive response fields.
 
