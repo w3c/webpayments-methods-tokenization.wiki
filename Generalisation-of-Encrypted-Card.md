@@ -97,7 +97,7 @@ To protect against this, we propose to allow signing of parts of the request by 
 
 ### Data Model
 * `signedData` includes those fields that must be signed according to the payment method.
-* `plainData` includes the fields that are not signed. This list should be mutually exclusive of signedData.
+* `unsignedData` includes the fields that are not signed. This list should be mutually exclusive of signedData.
 * `signature` is a JOSE JWS signature.
 * `signatureCertPath` designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
 
