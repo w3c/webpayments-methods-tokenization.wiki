@@ -2,7 +2,7 @@
 
 @oyiptong made a well received proposal at TPAC 2017 for [Encrypted Card](https://github.com/w3c/webpayments-methods-tokenization/wiki/encrypted_card). It was proposed that we could investigate the generalisation of this for all payment methods and a group discussed this at a breakout session. The participants were Manu Sporny, Dave Longley, John Best and Andre Lyver. Further to this Cyril Vignet and Matt Saxon discussed a refinement of the data model that was amenable to delivery by a Payment Handler alone (with no changes to the PR or PH specs/implementation) and also easy componentisation in line with discussions at TPAC regarding avoiding a monolithic WebPayments API.
 
-## Encryption Proposal
+## Proposal 1: Encryption
 
 This is a proposal for a mechanism to encrypt payment method response data for any payment method. End-to-end encryption from payment handler to processor can help address several use cases:
 
@@ -63,7 +63,7 @@ Note that the merchant does not determine which fields the payment handler shoul
 * If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the payment handler. The payment handler could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the payment handler should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
 * This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the payment handler.
 
-## Preventing Tampering Proposal
+## Proposal 2: Preventing Tampering
 
 ### Rationale
 
