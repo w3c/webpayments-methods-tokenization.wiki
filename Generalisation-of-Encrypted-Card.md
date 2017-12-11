@@ -43,7 +43,7 @@ Notes:
  
 The response data would include:
 
-* the PaymentResponse.details object inside of a JOSE JWE envelope, and
+* an encrypted PaymentResponse.details object inside of a JOSE JWE envelope, and
 * any payment-method defined non-sensitive fields as plain text
 
     {
@@ -52,6 +52,11 @@ The response data would include:
     }
 
 Note that the merchant does not determine which fields should be left as plain text; that determination is made in a standard fashion by the payment method definition.
+
+### Data model
+
+* `encryptedData` is the PaymentResponse.details object inside of a JOSE JWE envelope
+* `plainData` is an unencrypted list of payment-method defined, non-sensitive response fields.
 
 ### Additional Considerations
 
@@ -91,10 +96,10 @@ To protect against this, we propose to allow signing of parts of the request by 
       }
 
 ### Data Model
-* The signedData object includes those fields that must be signed according to the payment method.
-* The plainData object includes the fields that are not signed. This list should be mutually exclusive of signedData.
-* The value of the signature field is a JOSE JWS signature.
-* The value of the signatureCertPath designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
+* `signedData` includes those fields that must be signed according to the payment method.
+* `plainData` includes the fields that are not signed. This list should be mutually exclusive of signedData.
+* `signature` is a JOSE JWS signature.
+* `signatureCertPath` designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
 
 ### Additional Considerations
 
