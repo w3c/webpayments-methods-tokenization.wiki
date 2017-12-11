@@ -65,8 +65,6 @@ This is a proposal for digitally signed request data to prevent malicious actors
 
 Any tampering would be detectable by payment handlers verifying the signature.
 
-Signatures may only be necessary or useful for some payment methods, e.g. push payments.
-
 ### High Level Proposal
 
 * Each payment method defines which request fields (if any) must be signed.
@@ -101,6 +99,7 @@ Signatures may only be necessary or useful for some payment methods, e.g. push p
 * Payment handlers could display the identity of the certificate issuer to enhance user confidence. 
 * Payment handlers could alert users when the certificate issuer does not fulfill some trust criterion. For example, if not a registered issuer verified as a [Swift Legal Entity](https://www.swift.com/standards/data-standards/lei).
 * While the details of signature and encryption lie outside the scope of this proposal, the proposal has been designed to faciliate reuse of libraries.
+* Signatures may only be necessary or useful for some payment methods, e.g. push payments.
 
 ### Preventing Tampering of the responseEncryptionKey
 
