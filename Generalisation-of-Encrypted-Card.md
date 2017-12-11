@@ -11,7 +11,7 @@ This is a proposal for a mechanism to encrypt payment method response data for a
 
 ### High-Level Proposal
 
-* The party that calls Payment Request API (whether the merchant or their processor) provides a public key to be used to encrypt the entire payment handler response.
+* The party that calls Payment Request API (whether the merchant or their processor) provides a public key to be used by the payment handler to encrypt the entire response.
 * Only the party who has the corresponding private key (e.g., the gateway) can decrypt the response.
 * Each payment method defines which response fields are not sensitive. Those fields are returned in the response **along with** the encryption of the full response.
 
