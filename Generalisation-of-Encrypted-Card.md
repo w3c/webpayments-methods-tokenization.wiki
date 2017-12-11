@@ -61,18 +61,16 @@ Note that the merchant does not determine which fields the payment handler shoul
 
 ## Proposal 2: Preventing Tampering
 
-### Rationale
+This is a proposal for digitally signed request data to prevent malicious actors from tampering with payment request data that is passed in the clear. An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g., during settlement). 
 
-Whilst the above models increase security, in particular allowing the merchant to reduce their PCI certification overhead (in the example of cards), it does not protect against a malicious actor tampering with the request as that data is passed in the clear.
+Any tampering would be detectable by payment handlers verifying the signature.
 
-An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation). This may only be deemed necessary for certain payment methods, e.g. those that do push.
-
-To protect against this, we propose to allow signing of parts of the request by a private key known to the merchant (or merchant's processor). Signatures may be validated by payment handlers.
+Signatures may only be necessary or useful for some payment methods, e.g. push payments.
 
 ### High Level Proposal
 
 * Each payment method defines which request fields (if any) must be signed.
-* These fields are signed by the requestor with a private key; the corresponding public key is provided in the request.
+* These fields are signed by the requestor with a private key (either the merchant's or their processor's); the corresponding public key is provided in the request via a certificate.
 
 ### Example
       { 
@@ -90,10 +88,8 @@ To protect against this, we propose to allow signing of parts of the request by 
         }
       }
 
-Note that any changes to signedData would result in an invalid signature.
-
 ### Data Model
-* `signedData` includes those request fields that must be signed according to the payment method.
+* `signedData` includes those request fields that must be signed according to the payment method. Changes to signedData would result in an invalid `signature`.
 * `unsignedData` includes the request fields that are not signed. This list should be mutually exclusive of signedData.
 * `signature` is a JOSE JWS signature.
 * `signatureCertPath` designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
