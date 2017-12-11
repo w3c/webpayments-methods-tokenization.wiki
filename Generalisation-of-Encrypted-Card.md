@@ -4,21 +4,23 @@
 
 ## Encryption Proposal
 
-It is proposed that we work on a solution that would allow the encrypted card process to work for all payment methods.
+This is a proposal for a mechanism to encrypt payment method response data (from Payment Request API) for any payment method. End-to-end encryption from payment handler to processor can help address several use cases:
 
-This could potentially be implemented by Payment Apps and/or by Mediators.
+* Encryption of payment handler data can protect against man-in-the-browser (MITB) attacks.
+* Encryption of data leaving the browser can lower PCI-DSS assessment burden (for card payments).
 
-It is recommended that a separate specification for this data security is created rather than adding to PaymentRequest or PaymentHandler.
+Notes:
 
-### Rationale for encryption of PaymentResponse
+* This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the Payment App.
+* The data model described below has been conceived to enable experimentation with these ideas without requiring changes to the Payment request API or Payment Handler API specifications. 
 
-The encryption proposed is to guard against a very specific threat, and that is that the data in the response payment could be intercepted and used maliciously. The proposal assists in creating an end to end encryption from the Payment App to the Payment Processor, the data being encrypted on its journey through the Browser's DOM (protecting against man in the browser attacks (MITB)) and the Merchant interception (aiding in PCI certification for card payments)
+### High-Level Proposal
 
-It is not designed to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the Payment App.
+* The party that calls Payment Request API (whether the merchant or their processor) provides a public key to be used to encrypt the entire payment handler response.
+* Only the party who has the corresponding private key (e.g., the gateway) can decrypt the response.
+* Each payment method defines which response fields are not sensitive. Those fields are returned in the response **along with** the encryption of the full response.
 
-###  Full Encryption of Response
-
-Given the standard example MethodDetails, adding the additional object of responseEncryption would instruct the implementation to encrypt the response.
+###  Example
 
     const methodData = [
       {
@@ -39,30 +41,22 @@ Given the standard example MethodDetails, adding the additional object of respon
       }
     ];
  
-The PaymentResponse.details object would be returned as usual, but inside an JOSE JWE envelope as follows;
+The response data would include:
+
+* the PaymentResponse.details object inside of a JOSE JWE envelope, and
+* any payment-method defined non-sensitive fields as plain text
 
     {
-      encryptedData: {...}
+      encryptedData: {...},
+      plainData: {...}
     }
 
-### Implementation Details
+Note that the merchant does not determine which fields should be left as plain text; that determination is made in a standard fashion by the payment method definition.
 
-If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment App could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment App should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
+### Additional Considerations
 
-### Partial Encryption of Response
-
-This model could be further expanded to allow for certain fields to remain unencrypted ("plain"), e.g., to allow intermediate routing. The choice of which fields to leave unencrypted would be the Payment App.
- 
-    {
-      plainData: {...},
-      encryptedData: {...}
-    }
-
-In the above case, the encrypted response could contain all the fields, the plain response only the subset that is not sensitive. This is a trade-off to ease developer burden at the expense of a slight computational overhead.
-
-### Implementation Details
-
-To allow the Payment App to specify which data remains in the clear, it would need to be responsible for the encryption or the payment handler interface would need changing to deal with passing the details of these fields back to the mediator somehow. Initially it is suggested that the entire response is encrypted, certainly at PoC stage.
+* Encryption could be done either within a payment handler or by the mediator.
+* If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment App could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment App should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
 
 ## Preventing Tampering Proposal
 
