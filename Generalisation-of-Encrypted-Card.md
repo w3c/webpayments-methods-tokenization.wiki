@@ -41,10 +41,10 @@ The response data would include:
 * an encrypted PaymentResponse.details object inside of a JOSE JWE envelope, and
 * any payment-method defined non-sensitive fields as plain text
 
-    {
+   {
       encryptedData: {...},
       plainData: {...}
-    }
+   }
 
 Note that the merchant does not determine which fields should be left as plain text; that determination is made in a standard fashion by the payment method definition.
 
