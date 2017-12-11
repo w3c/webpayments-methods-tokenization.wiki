@@ -75,9 +75,8 @@ To protect against this, we propose to allow signing of parts of the request by 
 
 ### High Level Proposal
 
-* A Payment Method defines which (if any) request fields must be signed.
+* Each payment method defines which request fields (if any) must be signed.
 * These fields are signed by the requestor with a private key; the corresponding public key is provided in the request.
-* Any changes to signedData would result in an invalid signature.
 
 ### Example
       { 
@@ -95,9 +94,11 @@ To protect against this, we propose to allow signing of parts of the request by 
         }
       }
 
+Note that any changes to signedData would result in an invalid signature.
+
 ### Data Model
-* `signedData` includes those fields that must be signed according to the payment method.
-* `unsignedData` includes the fields that are not signed. This list should be mutually exclusive of signedData.
+* `signedData` includes those request fields that must be signed according to the payment method.
+* `unsignedData` includes the request fields that are not signed. This list should be mutually exclusive of signedData.
 * `signature` is a JOSE JWS signature.
 * `signatureCertPath` designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
 
