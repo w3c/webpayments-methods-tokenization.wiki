@@ -60,8 +60,8 @@ Note that the merchant does not determine which fields should be left as plain t
 
 * The data model described above has been conceived to enable experimentation with these ideas without requiring changes to the Payment request API or Payment Handler API specifications. 
 * Encryption could be done either within a payment handler or by the mediator.
-* If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the Payment App via the Payment Handler interface. The Payment App could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the Payment App should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
-* This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the Payment App.
+* If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the payment handler. The payment handler could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the payment handler should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
+* This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the payment handler.
 
 ## Preventing Tampering Proposal
 
@@ -71,7 +71,7 @@ Whilst the above models increase security, in particular allowing the merchant t
 
 An example of this would be tampering with a the request data of a push payment to subvert a payment, potentially without the merchant becoming aware until sometime later (e.g. during settlement reconciliation). This may only be deemed necessary for certain payment methods, e.g. those that do push.
 
-To protect against this, we propose to allow signing of parts of the request by a private key known to the merchant (or merchant's processor). Signatures may be validated by payment apps.
+To protect against this, we propose to allow signing of parts of the request by a private key known to the merchant (or merchant's processor). Signatures may be validated by payment handlers.
 
 ### High Level Proposal
 
