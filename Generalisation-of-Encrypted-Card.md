@@ -39,7 +39,7 @@ This is a proposal for a mechanism to encrypt payment method response data for a
 The response data would include:
 
 * an encrypted PaymentResponse.details object inside of a JOSE JWE envelope, and
-* any payment-method defined non-sensitive fields as plain text
+* any payment-method defined non-sensitive fields, returned unencrypted.
 
 <pre>
    {
@@ -48,7 +48,7 @@ The response data would include:
    }
 </pre>
 
-Note that the merchant does not determine which fields should be left as plain text; that determination is made in a standard fashion by the payment method definition.
+Note that the merchant does not determine which fields the payment handler should return in plainData; that determination is made in a standard fashion by the payment method definition.
 
 ### Data model
 
