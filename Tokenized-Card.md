@@ -69,7 +69,7 @@ dictionary TokenizedCardRequest{
 
 `keyProviderURL` defines a key URL that will expose a public key trusted by the Token Service Provider. The `keyProvider`, therefore, becomes the effective _requestor_ of the `tokenized-card` from a _Token Service Provider_'s perspective.
 
-While out of this document's scope, each token service provider may require on-boarding for _KeyProviders_ to cover:
+While out of scope for this document, each Token Service Provider may require on-boarding for _KeyProviders_ to cover:
 * Mechanisms to establish trust
 * Mechanisms to establish supported cryptogram format
 * Any other program specific requirements
