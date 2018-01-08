@@ -65,7 +65,7 @@ dictionary TokenizedCardRequest{
 };
 ```
 
-### `KeyProvider`
+### `keyProviderURL`
 
 `keyProviderURL` defines a key URL that will expose a public key trusted by the Token Service Provider. The `keyProvider`, therefore, becomes the effective _requestor_ of the `tokenized-card` from a _Token Service Provider_'s perspective.
 
