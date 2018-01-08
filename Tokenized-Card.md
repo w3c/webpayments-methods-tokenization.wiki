@@ -84,12 +84,13 @@ dictionary TokenizedCardResponse {
 
 dictionary DisplayData{
 //At least one of the following two should be available
-conditional DOMString       maskedCard;   //Provider-specific masked format using (*) for mask
+//Display data is returned unencrypted
+conditional DOMString       displayMaskedCard;   //Provider-specific masked format using (*) for mask
 conditional DOMString       displayLast4; //Most common display requirement
 
-required    DOMString       expiryMonth;  //actual expiry month of the card - fit for display
-required    DOMString       expiryYear;   //actual expiry year of the card - fit for display
-required    DOMString       network;      //actual network of the card - fit for display
+required    DOMString       displayExpiryMonth;  //actual expiry month of the card - fit for display
+required    DOMString       displayExpiryYear;   //actual expiry year of the card - fit for display
+required    DOMString       displayNetwork;      //actual network of the card - fit for display
 };
 
 
