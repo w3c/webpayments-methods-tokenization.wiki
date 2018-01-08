@@ -1,8 +1,10 @@
-# Tokenized Card Payment Handler
+# Tokenized Card Payment Method
+
+Status: Draft
 
 ## Overview
 
-This document describes a proposal for a payment handler that provides EMV-_like_ security in a BasicCard-_like_ payment request flow. The payment handler does so by leveraging _Payment Networks_ and _Token Service Providers_ and _Tokenized Payment Method Credentials_.
+This document describes a payment method that provides EMV-_like_ security in a BasicCard-_like_ payment request flow. The payment handler does so by leveraging _Payment Networks_ and _Token Service Providers_ and _Tokenized Payment Method Credentials_.
 
 > The term `Network Token` is still being discussed and may be replaced with a more informative and indicative term like `Tokenized Card`.
 
