@@ -30,34 +30,26 @@ Given that the this payment method provides `Network Tokenized` payment credenti
 
 ## `TokenizedCardRequest` dictionary
 
-The `TokenizedCardRequest` dictionary shares `supportedNetworks` and `supportedCardTypes` with [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/).
+The `TokenizedCardRequest` dictionary shares `supportedNetworks` and `supportedCardTypes` with [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/). Note that other information (such as the total) is passed through the Payment Request API itself.
 
 ```webidl
 dictionary TokenizedCardRequest{
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedCardTypes; // Defined in Basic Card
-    required DOMString                 keyProviderURL; //Defined via the encryption specification
+             required DOMString        keyProviderURL; //Defined via the encryption specification
 };
 ```
-### `Total Amount`
-A total [PaymentCurrencyAmount](https://www.w3.org/TR/payment-request/#dom-paymentcurrencyamount) will be taken from the [total](https://www.w3.org/TR/payment-request/#dom-paymentdetailsinit-total) provided in the [PaymentDetailsInit](https://www.w3.org/TR/payment-request/#dom-paymentdetailsinit) dictionary provided in [PaymentRequest interface](https://www.w3.org/TR/payment-request/#paymentrequest-interface).
-
 
 ### `KeyProvider`
 
-As is visible from the definition above, `keyProviderURL` is required in `tokenized-card`. This defines a key URL that will expose a public key trusted by the Token Service Provider. The `keyProvider`, therefore, becomes the effective _requestor_ of the `tokenized-card` from a _Token Service Provider_'s perspective.
+`keyProviderURL` defines a key URL that will expose a public key trusted by the Token Service Provider. The `keyProvider`, therefore, becomes the effective _requestor_ of the `tokenized-card` from a _Token Service Provider_'s perspective.
 
 While out of this document's scope, each token service provider may require on-boarding for _KeyProviders_ to cover:
 * Mechanisms to establish trust
 * Mechanisms to establish supported cryptogram format
 * Any other program specific requirements
 
-
-
-
-
-## `TokenizedCardResponse`
-
+## `TokenizedCardResponse` dictionary
 
 ```webidl
 dictionary TokenizedCardResponse {
