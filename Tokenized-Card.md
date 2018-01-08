@@ -88,9 +88,10 @@ dictionary DisplayData{
 conditional DOMString       displayMaskedCard;   //Provider-specific masked format using (*) for mask
 conditional DOMString       displayLast4; //Most common display requirement
 
-required    DOMString       displayExpiryMonth;  //actual expiry month of the card - fit for display
-required    DOMString       displayExpiryYear;   //actual expiry year of the card - fit for display
-required    DOMString       displayNetwork;      //actual network of the card - fit for display
+//All of the following fields may be displayed
+required    DOMString       displayExpiryMonth;  //actual expiry month of the card 
+required    DOMString       displayExpiryYear;   //actual expiry year of the card
+required    DOMString       displayNetwork;      //actual network of the card
 };
 
 
