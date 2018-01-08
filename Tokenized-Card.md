@@ -6,11 +6,9 @@ Status: Draft
 
 Payment networks such as Mastercard, Visa, and American Express provide tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that a consumer's primary account number (PAN) is not exposed to potentially insecure merchant environments. To increase the security of payment processing, merchants &mdash;or their Payment Service Providers (PSPs)&mdash; may use tokens along with cryptographically generated dynamic data.
 
-This document describes a payment method that provides EMV-_like_ security in a BasicCard-_like_ payment request flow. The payment handler does so by leveraging _Payment Networks_ and _Token Service Providers_ and _Tokenized Payment Method Credentials_.
+This document describes a payment method that provides EMV-_like_ security in a BasicCard-_like_ payment request flow. The payment handler does so by leveraging _Payment Networks_, _Token Service Providers_ and _Tokenized Payment Method Credentials_. For more information about these concepts, see [EMVCo on Payment Tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/).
 
 > The term `Network Token` is still being discussed and may be replaced with a more informative and indicative term like `Tokenized Card`.
-
-For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/).
 
 ## Payment Method Identifier
 
