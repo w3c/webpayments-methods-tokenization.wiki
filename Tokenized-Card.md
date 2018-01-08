@@ -119,7 +119,7 @@ new PaymentRequest(methodData, details);
 -----
 ### Note on Encryption
 
-Encryption is a REQUIRED feature of this payment method and will follow a subset of the emerging [web payments encryption specification](https://github.com/w3c/webpayments-crypto/wiki)
+Encryption is a REQUIRED feature of this payment method and will follow a subset of the emerging [web payments encryption proposal](https://github.com/w3c/webpayments-crypto/wiki/Encryption)
 
 Discussions on key-providers for tokenized payment credentials are still underway. However, it may be necessary for the key-provider to hold separate keys for each TSP or Payment Network by onboarding with each TSP or Payment Network. Each TSP or Payment Network may have their own mechanisms and processes that the key-provider will need to adhere to. As an example, a TSP or Payment Network may require that the key be signed by the TSP or Payment Network's Certificate Authority.
 
