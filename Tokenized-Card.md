@@ -136,4 +136,4 @@ While recommendations around PCI compliance are out of scope for this document, 
 * Merchants receiving encrypted tokenized payment credentials DO NOT need to be PCI-DSS compliant.
 * Key-providers for encryption MUST BE PCI-DSS compliant.
 
-More about PCI scope in relation to Tokenization can be found in [Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf)
+More about PCI scope in relation to Tokenization can be found in the [PCI Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf).
