@@ -8,7 +8,7 @@ This document describes a proposal for a payment handler that provides EMV-_like
 
 ## Tokenization Overview
 
-Payment networks like Mastercard, Visa, American Express etc. provide tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that a consumer's primary account number (PAN) is not exposed to potentially insecure merchant systems environments. Merchants or their Payment Service Providers (PSPs) may use tokens to process a payment along with  cryptographically generated dynamic data which increases security.
+Payment networks such as Mastercard, Visa, and American Express provide tokenization services for credit cards and debit cards. The intention of tokenization is to ensure that a consumer's primary account number (PAN) is not exposed to potentially insecure merchant environments. Merchants &mdash;or their Payment Service Providers (PSPs)&mdash; may use tokens to process a payment along with cryptographically generated dynamic data which increases security.
 
 For more information, see [EMVCo on Payment Tokenization](https://www.emvco.com/emv-technologies/payment-tokenisation/)
 
