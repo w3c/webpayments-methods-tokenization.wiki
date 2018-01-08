@@ -10,6 +10,31 @@ This document describes a payment method that provides EMV-_like_ security in a 
 
 > The term `Network Token` is still being discussed and may be replaced with a more informative and indicative term like `Tokenized Card`.
 
+## Example
+
+```Javascript
+const currencyAmount = {
+  currency: 'USD',
+  value: 250.00
+};
+
+const methodData = [{
+  supportedMethods: ["tokenized-card"],
+  data: {
+    supportedNetworks: ['mastercard','visa', 'amex', 'discover', 'jcb','unionpay'],
+    supportedTypes: ['credit','debit'],
+    keyProviderURL: 'https://pspKeyProvider.com/tokenizedCardPublicKey',
+  }
+}];
+
+const details = ...
+
+new PaymentRequest(methodData, details);
+
+
+
+```
+
 ## Payment Method Identifier
 
 The [standardized payment method identifier](https://www.w3.org/TR/payment-method-id/#standardized-payment-method-identifiers) for this specification is `tokenized-card`
@@ -83,31 +108,6 @@ dictionary TokenizedCard {
   optional DOMString       trid;          // new - some TSPs may send this value
   optional DOMString       typeOfCryptogram;   // required for Tokenized card -new - UCAF/IC
 };
-
-```
-
-### Example
-
-```Javascript
-const currencyAmount = {
-  currency: 'USD',
-  value: 250.00
-};
-
-const methodData = [{
-  supportedMethods: ["tokenized-card"],
-  data: {
-    supportedNetworks: ['mastercard','visa', 'amex', 'discover', 'jcb','unionpay'],
-    supportedTypes: ['credit','debit'],
-    keyProviderURL: 'https://pspKeyProvider.com/tokenizedCardPublicKey',
-  }
-}];
-
-const details = ...
-
-new PaymentRequest(methodData, details);
-
-
 
 ```
 
