@@ -104,9 +104,9 @@ dictionary TokenizedCard {
   required DOMString       expiryMonth;   //may be dynamic - not fit for display
   required DOMString       expiryYear;    //may be dynamic - not fit for display
   required DOMString       cryptogram;    //dynamic data
+  optional DOMString       typeOfCryptogram;   // required for Tokenized card -new - UCAF/IC
   optional DOMString       eci;           //electronic commerce indicator
   optional DOMString       trid;          // new - some TSPs may send this value
-  optional DOMString       typeOfCryptogram;   // required for Tokenized card -new - UCAF/IC
 };
 
 ```
