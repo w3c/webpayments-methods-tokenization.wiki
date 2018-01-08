@@ -23,7 +23,7 @@ Given that the this payment method provides `Network Tokenized` payment credenti
 * Payment handlers MUST be able to access the services of one or more Token Service Providers.
 * Payment handlers MAY provide add-card functionality.
 * Browser (or other mediator) add-card functionality MAY be used if available.
-* Browsers MAY discover and install default payment handlers based on [supportedNetworks](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
+* Browsers MAY discover and install default payment handlers based on [supportedNetworks](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks).
 * Tokenized payment credentials MUST be encrypted.
 * Token Service Providers MAY require KeyProviders to register/onboard.
 * Payment handler implementations MAY provide out-of-band _provisioning_ functionality.
