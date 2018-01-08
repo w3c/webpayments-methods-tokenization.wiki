@@ -28,9 +28,9 @@ Given that the this payment method provides `Network Tokenized` payment credenti
 * Token Service Providers MAY require KeyProviders to register/onboard.
 * Payment handler implementations MAY provide out-of-band _provisioning_ functionality.
 
-## `TokenizedCardRequest`
+## `TokenizedCardRequest` dictionary
 
-The payment handler can be specified using similar syntax as [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/).
+The `TokenizedCardRequest` dictionary shares `supportedNetworks` and `supportedCardTypes` with [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/).
 
 ```webidl
 dictionary TokenizedCardRequest{
