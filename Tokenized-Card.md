@@ -22,20 +22,15 @@ Given that the this payment method provides `Network Tokenized` payment credenti
 
 * Payment handler implementations MUST be able to access the services of one or more Token Service Providers.
 * Payment handler implementations MAY provide add-card functionality.
-* Mediator's add-card functionality MAY be used if available.
-* Mediators MAY discover and install default payment handlers based on [supportedNetworks](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
+* Browser (or other mediator) add-card functionality MAY be used if available.
+* Browsers MAY discover and install default payment handlers based on [supportedNetworks](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks)
 * Tokenized payment credentials MUST be encrypted.
 * TSPs MAY require KeyProviders to register/onboard.
 * Payment handler implementations MAY provide out-of-band _provisioning_ functionality.
 
-
-
-
 ## `TokenizedCardRequest`
 
 The payment handler can be specified using similar syntax as [`basic-card`](https://www.w3.org/TR/payment-method-basic-card/).
-
-
 
 ```webidl
 dictionary TokenizedCardRequest{
