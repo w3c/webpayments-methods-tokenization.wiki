@@ -138,3 +138,18 @@ While recommendations around PCI compliance are out of scope for this document, 
 * Key-providers for encryption MUST BE PCI-DSS compliant.
 
 More about PCI scope in relation to Tokenization can be found in the [PCI Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf).
+
+# Editor's notes
+
+## Changes anticipated based on [Peter Saint-Andre review](https://github.com/w3c/webpayments-methods-tokenization/issues/26)
+
+* Add links to referenced specs
+
+## Changes anticipated based on [Adrian Hope-Bailie review](https://github.com/w3c/webpayments-methods-tokenization/issues/27)
+
+* PMI 'token'
+* Change TokenizedCardRequest to TokenRequest
+* Change TokenizedCardResponse to TokenResponse
+* Change cardholderName to payerName
+* Change lastFourOfFPAN to paymentInstrumentLabel
+* Change card to payment instrument or account in flow diagram.
