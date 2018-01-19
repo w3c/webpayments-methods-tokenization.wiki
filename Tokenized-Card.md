@@ -163,6 +163,8 @@ As part of its ongoing work, the Web Payments Working Group seeks to confirm cer
 ## Changes anticipated based on [Peter Saint-Andre review](https://github.com/w3c/webpayments-methods-tokenization/issues/26)
 
 * Add links to referenced specs
+* Include BasicCardRequest by reference
+* Fix diagram terminology to align with spec text
 
 ## Changes anticipated based on [Adrian Hope-Bailie review](https://github.com/w3c/webpayments-methods-tokenization/issues/27)
 
