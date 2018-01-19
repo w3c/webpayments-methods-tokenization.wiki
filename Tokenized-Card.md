@@ -19,7 +19,7 @@ const methodData = [{
   data: {
     supportedNetworks: ['mastercard','visa', 'amex', 'discover', 'jcb','unionpay'],
     supportedTypes: ['credit','debit'],
-    keyProviderURL: 'https://pspKeyProvider.example/tokenizedCardPublicKey',
+    keyProviderURL: 'https://pspKeyProvider.example/tokenizedCardPublicKey', // See TokenizedCardRequest dictionary
   }
 }];
 
