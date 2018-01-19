@@ -137,17 +137,6 @@ Encryption is a REQUIRED feature of this payment method. We expect this proposal
 
 Discussions on key-providers for tokenized payment credentials are still underway. However, it may be necessary for the key-provider to hold separate keys for each TSP or Payment Network by onboarding with each TSP or Payment Network. Each TSP or Payment Network may have its own mechanisms and processes that the key-provider will need to adhere to. As an example, a TSP or Payment Network may require that the key be signed by the TSP or Payment Network's Certificate Authority.
 
-
-### Note on PCI Scope
-While recommendations around PCI compliance are out of scope for this document, the list below provides some indication of the impact that using this spec may have on your PCI compliance. _Please review with your organization's compliance officers_.
-
-* Payment handlers are deemed to be within the Cardholder Data Environment (CDE). Therefore, payment handler implementations MUST be PCI-DSS compliant.
-* Merchants receiving tokenized payment credentials MAY NOT need to be PCI-DSS compliant.
-* Merchants receiving encrypted tokenized payment credentials DO NOT need to be PCI-DSS compliant.
-* Key-providers for encryption MUST BE PCI-DSS compliant.
-
-More about PCI scope in relation to Tokenization can be found in the [PCI Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf).
-
 # FAQ
 
 ## How will users add and remove payment instruments to the payment handler?
@@ -158,7 +147,16 @@ That is an implementation detail, whether the browser or third-party implements 
 
 [Just-in time registration](https://github.com/w3c/payment-handler/issues/240) of payment handlers is under discussion.
 
+## What is the relation between this payment method and PCI compliance?
 
+The Web Payments Working Group does not have a formal position on the question. Please see [PCI Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf) and consult with your organization's compliance officers.
+
+As part of its ongoing work, the Web Payments Working Group seeks to confirm certain assumptions:
+
+* Payment handlers fall in the Cardholder Data Environment (CDE) and are subject to relevant rules.
+* Merchants receiving tokenized payment credentials might not need to be PCI-DSS compliant.
+* Merchants receiving encrypted tokenized payment credentials do not need to be PCI-DSS compliant.
+* Key-providers for encryption need to be PCI-DSS compliant.
 
 # Editor's notes
 
