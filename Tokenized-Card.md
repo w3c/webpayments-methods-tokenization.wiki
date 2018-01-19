@@ -144,6 +144,7 @@ More about PCI scope in relation to Tokenization can be found in the [PCI Tokeni
 ## Changes anticipated based on [Peter Saint-Andre review](https://github.com/w3c/webpayments-methods-tokenization/issues/26)
 
 * Add links to referenced specs
+* The code const details = ... could be filled in to provide more information.
 
 ## Changes anticipated based on [Adrian Hope-Bailie review](https://github.com/w3c/webpayments-methods-tokenization/issues/27)
 
