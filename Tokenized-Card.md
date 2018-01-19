@@ -13,10 +13,6 @@ This document describes a payment method that provides EMV-_like_ security in a 
 ## Example
 
 ```Javascript
-const currencyAmount = {
-  currency: 'USD',
-  value: 250.00
-};
 
 const methodData = [{
   supportedMethods: ["tokenized-card"],
@@ -27,11 +23,27 @@ const methodData = [{
   }
 }];
 
-const details = ...
+const details = {
+  displayItems: [
+    {
+      label: "Sub-total",
+      amount: { currency: "USD", value: "55.00" },
+    },
+    {
+      label: "Sales Tax",
+      amount: { currency: "USD", value: "5.00" },
+    },
+  ],
+  total: {
+    label: "Total due",
+    // The total is USD$65.00 here because we need to
+    // add shipping (below). The selected shipping
+    // costs USD$5.00.  
+    amount: { currency: "USD", value: "65.00" },
+  },
+};
 
 new PaymentRequest(methodData, details);
-
-
 
 ```
 
