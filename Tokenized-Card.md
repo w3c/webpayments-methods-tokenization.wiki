@@ -10,7 +10,7 @@ This document describes a payment method that provides EMV-_like_ security in a 
 
 > The term `Network Token` is still being discussed and may be replaced with a more informative and indicative term like `Tokenized Card`.
 
-## Example
+## Request Example
 
 ```Javascript
 
