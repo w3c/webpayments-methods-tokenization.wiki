@@ -58,8 +58,6 @@ The [standardized payment method identifier](https://www.w3.org/TR/payment-metho
 Given that the this payment method provides `Network Tokenized` payment credentials, there are certain key considerations for the various participants:
 
 * Payment handlers MUST be able to access the services of one or more Token Service Providers.
-* Payment handlers MAY provide add-card functionality.
-* Browser (or other mediator) add-card functionality MAY be used if available.
 * Browsers MAY discover and install default payment handlers based on [supportedNetworks](https://www.w3.org/TR/payment-method-basic-card/#dom-basiccardrequest-supportednetworks).
 * Tokenized payment credentials MUST be encrypted.
 * Token Service Providers MAY require KeyProviders to register/onboard.
@@ -150,6 +148,12 @@ While recommendations around PCI compliance are out of scope for this document, 
 * Key-providers for encryption MUST BE PCI-DSS compliant.
 
 More about PCI scope in relation to Tokenization can be found in the [PCI Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf).
+
+# FAQ
+
+## How will users add and remove payment instruments to the payment handler?
+
+That is an implementation detail, whether the browser or third-party implements the payment handler.
 
 # Editor's notes
 
