@@ -70,7 +70,7 @@ The `TokenizedCardRequest` dictionary shares `supportedNetworks` and `supportedC
 dictionary TokenizedCardRequest{
              sequence<DOMString>       supportedNetworks; // Defined in Basic Card
              sequence<CardType>        supportedCardTypes; // Defined in Basic Card
-             required DOMString        keyProviderURL; //Defined via the encryption specification
+             required DOMString        keyProviderURL; 
 };
 ```
 
