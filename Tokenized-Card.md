@@ -177,3 +177,7 @@ As part of its ongoing work, the Web Payments Working Group seeks to confirm cer
 * Change cardholderName to payerName
 * Change lastFourOfFPAN to paymentInstrumentLabel
 * Change card to payment instrument or account in flow diagram.
+
+## FAQs
+
+* Once stable, move to the [Payment Request FAQ](https://github.com/w3c/payment-request-info/wiki/FAQ)
