@@ -147,6 +147,10 @@ That is an implementation detail, whether the browser or third-party implements 
 
 [Just-in time registration](https://github.com/w3c/payment-handler/issues/240) of payment handlers is under discussion.
 
+## How does the payment handler communicate with the Token Service Provider?
+
+That is out of scope for this proposal (but will be necessary in the ecosystem to enhance inteorperability).
+
 ## What is the relation between this payment method and PCI compliance?
 
 The Web Payments Working Group does not have a formal position on the question. Please see [PCI Tokenization Guidelines Supplement](https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf) and consult with your organization's compliance officers.
