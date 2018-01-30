@@ -162,9 +162,10 @@ As part of its ongoing work, the Web Payments Working Group seeks to confirm cer
 * Merchants receiving encrypted tokenized payment credentials do not need to be PCI-DSS compliant.
 * Key-providers for encryption need to be PCI-DSS compliant.
 
-## How is trust established between key providers and payment app distributors or TSPs?
+## How do payment app distributors / TSPs establish trust with key providers?
 
-@@
+That is an implementation detail outside the scope of this specification. However, one approach may
+be through digital signature verification; see the [Signature proposal](https://github.com/w3c/webpayments-crypto/wiki/Signatures).
 
 # Editor's notes
 
