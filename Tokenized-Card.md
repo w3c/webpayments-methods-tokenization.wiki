@@ -171,12 +171,7 @@ As part of its ongoing work, the Web Payments Working Group seeks to confirm cer
 
 ## Changes anticipated based on [Adrian Hope-Bailie review](https://github.com/w3c/webpayments-methods-tokenization/issues/27)
 
-* PMI 'token'
-* Change TokenizedCardRequest to TokenRequest
-* Change TokenizedCardResponse to TokenResponse
-* Change cardholderName to payerName
-* Change lastFourOfFPAN to paymentInstrumentLabel
-* Change card to payment instrument or account in flow diagram.
+* (Not yet certain)
 
 ## FAQs
 
