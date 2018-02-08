@@ -139,6 +139,8 @@ Discussions on key-providers for tokenized payment credentials are still underwa
 
 # FAQ
 
+**NOTE**: Once stable, move to the [Payment Request FAQ](https://github.com/w3c/payment-request-info/wiki/FAQ)
+
 ## How will users add and remove payment instruments to the payment handler?
 
 That is an implementation detail, whether the browser or third-party implements the payment handler.
@@ -173,11 +175,3 @@ involve validation of digital signatures; see the [Signature proposal](https://g
 
 * Add links to referenced specs
 * Fix diagram terminology to align with spec text
-
-## Changes anticipated based on [Adrian Hope-Bailie review](https://github.com/w3c/webpayments-methods-tokenization/issues/27)
-
-* (Not yet certain)
-
-## FAQs
-
-* Once stable, move to the [Payment Request FAQ](https://github.com/w3c/payment-request-info/wiki/FAQ)
