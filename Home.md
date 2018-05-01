@@ -102,6 +102,8 @@ The task force has also mused about whether Payment Request API could enable 3-D
 
 
 # Meetings
+* [1 May](https://www.w3.org/2018/05/01-wpwg-minutes)
+* [3 April](https://www.w3.org/2018/04/03-wpwg-minutes)
 * [20 March](https://www.w3.org/2018/03/20-wpwg-minutes.html)
 * [6 March](https://www.w3.org/2018/03/06-wpwg-minutes.html)
 * [27 February](https://www.w3.org/2018/02/27-wpwg-minutes.html)
