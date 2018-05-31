@@ -1,6 +1,9 @@
-This is the home of the Tokenized Card Task Force of the Web Payments Working Group.
+This is the home of the Tokenized Card Task Force of the [Web Payments Working Group](https://www.w3.org/Payments/WG/). Specifications in development include:
 
-The task force meets weekly; see the [tokenized card task force call information](https://www.w3.org/2017/04/tokenization-tf.ics). The task force meets on #wpwg on irc.w3.org.
+* [Tokenized Card Payment](https://w3c.github.io/webpayments-methods-tokenization/index.html)
+* [Payment Method Encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/index.html)
+
+The task force meets approximately every 2 weeks; see the [tokenized card task force call information](https://www.w3.org/2017/04/tokenization-tf.ics). The task force meets on #wpwg on irc.w3.org.
 
 # Mission
 
