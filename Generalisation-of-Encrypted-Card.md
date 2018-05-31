@@ -1,1 +1,0 @@
-Moved to the [webpayments-crypto](https://github.com/w3c/webpayments-crypto/wiki) repo.
