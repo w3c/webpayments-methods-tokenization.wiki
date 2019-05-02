@@ -1,4 +1,4 @@
-This was the repo of the Card Payment Security Task Force (of the Web Payments WG) regarding network tokenization, which created two draft documents:
+This was the repo of the Tokenization Task Force (of the Web Payments WG) regarding tokenized card payments. The task force created two draft documents:
 
 * [Tokenized Card Payment](https://w3c.github.io/webpayments-methods-tokenization/index.html)
 * [Payment Method Encryption](https://rawgit.com/w3c/webpayments-crypto/gh-pages/index.html)
